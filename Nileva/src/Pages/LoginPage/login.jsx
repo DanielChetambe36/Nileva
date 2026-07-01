@@ -98,7 +98,7 @@ function LoginPage() {
             className={activeForm === "option" ? "active" : ""}
             onClick={() => setActiveForm("option")}
           >
-            Login
+            User Login
           </button>
 
           <button
