@@ -1,0 +1,76 @@
+.employment-page{
+
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+
+}
+
+.employment-grid{
+
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+
+}
+
+.employment-card{
+
+    background:#fff;
+    border:1px solid #e5e7eb;
+    border-radius:12px;
+    padding:24px;
+
+}
+
+.employment-card h3{
+
+    margin-bottom:20px;
+    color:#1f2937;
+
+}
+
+.employment-item{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 0;
+    border-bottom:1px solid #f1f5f9;
+
+}
+
+.employment-item:last-child{
+
+    border-bottom:none;
+
+}
+
+.employment-item label{
+
+    color:#6b7280;
+    font-size:14px;
+
+}
+
+.employment-item span{
+
+    font-weight:600;
+    color:#111827;
+
+}
+
+.performance{
+
+    padding:6px 14px;
+    border-radius:20px;
+    font-size:13px;
+
+}
+
+.performance.excellent{
+
+    background:#dcfce7;
+    color:#15803d;
+
+}

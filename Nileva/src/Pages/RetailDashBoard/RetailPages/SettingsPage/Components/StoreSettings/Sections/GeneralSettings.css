@@ -1,0 +1,359 @@
+/* ==========================================================
+   General Settings
+========================================================== */
+
+.general-settings {
+    padding: 30px;
+    background: #f5f7fb;
+    min-height: 100vh;
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* ==========================================================
+   Header
+========================================================== */
+
+.page-header {
+    margin-bottom: 25px;
+}
+
+.page-header h1 {
+    margin: 0;
+    font-size: 30px;
+    color: #1f2937;
+    font-weight: 700;
+}
+
+.page-header p {
+    margin-top: 8px;
+    color: #6b7280;
+    font-size: 15px;
+}
+
+/* ==========================================================
+   Card
+========================================================== */
+
+.settings-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.05);
+    border: 1px solid #e5e7eb;
+}
+
+.settings-card h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #ececec;
+    color: #1f2937;
+    font-size: 20px;
+}
+
+/* ==========================================================
+   Grid Layout
+========================================================== */
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px,1fr));
+    gap: 20px;
+}
+
+.upload-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 20px;
+}
+
+/* ==========================================================
+   Labels
+========================================================== */
+
+.settings-card label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #374151;
+    font-size: 14px;
+}
+
+/* ==========================================================
+   Inputs
+========================================================== */
+
+.settings-card input,
+.settings-card textarea,
+.settings-card select {
+
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: white;
+    font-size: 14px;
+    transition: .3s;
+
+}
+
+.settings-card textarea {
+
+    resize: vertical;
+    min-height: 90px;
+
+}
+
+.settings-card input:focus,
+.settings-card textarea:focus,
+.settings-card select:focus {
+
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,.15);
+
+}
+
+/* ==========================================================
+   File Upload
+========================================================== */
+
+input[type=file] {
+
+    border: 2px dashed #cbd5e1;
+    padding: 20px;
+    background: #fafafa;
+    cursor: pointer;
+
+}
+
+input[type=file]:hover {
+
+    background: #f0f9ff;
+    border-color: #3b82f6;
+
+}
+
+/* ==========================================================
+   Color Picker
+========================================================== */
+
+input[type=color] {
+
+    height: 48px;
+    cursor: pointer;
+    padding: 4px;
+
+}
+
+/* ==========================================================
+   Toggle Section
+========================================================== */
+
+.toggle-grid {
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 18px;
+
+}
+
+.toggle {
+
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    background: #f9fafb;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    cursor: pointer;
+    transition: .3s;
+
+}
+
+.toggle:hover {
+
+    background: #eef6ff;
+
+}
+
+.toggle input {
+
+    width: auto;
+    transform: scale(1.2);
+
+}
+
+/* ==========================================================
+   Business Hours
+========================================================== */
+
+.hours-table {
+
+    width: 100%;
+    border-collapse: collapse;
+
+}
+
+.hours-table td {
+
+    padding: 14px;
+    border-bottom: 1px solid #ececec;
+    color: #374151;
+
+}
+
+.hours-table tr:hover {
+
+    background: #f8fafc;
+
+}
+
+/* ==========================================================
+   Progress
+========================================================== */
+
+progress {
+
+    width: 100%;
+    height: 22px;
+    margin-top: 10px;
+    margin-bottom: 15px;
+
+}
+
+progress::-webkit-progress-bar {
+
+    background: #e5e7eb;
+    border-radius: 30px;
+
+}
+
+progress::-webkit-progress-value {
+
+    background: #16a34a;
+    border-radius: 30px;
+
+}
+
+.check-list {
+
+    list-style: none;
+    margin-top: 20px;
+    padding-left: 0;
+
+}
+
+.check-list li {
+
+    padding: 8px 0;
+    font-size: 15px;
+    color: #374151;
+
+}
+
+/* ==========================================================
+   Buttons
+========================================================== */
+
+.action-buttons {
+
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 30px;
+
+}
+
+.action-buttons button {
+
+    padding: 12px 28px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: .3s;
+
+}
+
+.reset-btn {
+
+    background: #f59e0b;
+    color: white;
+
+}
+
+.reset-btn:hover {
+
+    background: #d97706;
+
+}
+
+.cancel-btn {
+
+    background: #ef4444;
+    color: white;
+
+}
+
+.cancel-btn:hover {
+
+    background: #dc2626;
+
+}
+
+.save-btn {
+
+    background: #2563eb;
+    color: white;
+
+}
+
+.save-btn:hover {
+
+    background: #1d4ed8;
+
+}
+
+/* ==========================================================
+   Responsive
+========================================================== */
+
+@media (max-width: 768px) {
+
+    .general-settings {
+
+        padding: 20px;
+
+    }
+
+    .page-header h1 {
+
+        font-size: 24px;
+
+    }
+
+    .grid-2,
+    .upload-grid,
+    .toggle-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .action-buttons {
+
+        flex-direction: column;
+
+    }
+
+    .action-buttons button {
+
+        width: 100%;
+
+    }
+
+}

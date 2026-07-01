@@ -1,0 +1,78 @@
+.reports-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+.side-nav {
+  width: 280px;
+  background: white;
+  padding: 20px;
+  border-right: 1px solid #eee;
+}
+
+.nav-btn {
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 12px;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.nav-btn.active {
+  background: #2563eb;
+  color: white;
+}
+
+.reports-content {
+  flex: 1;
+  padding: 20px;
+}
+
+.report-section {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+.metric-card {
+  background: #f1f5f9;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.chart-container {
+  margin-top: 20px;
+  height: 300px;
+}
+
+.action-btn {
+  margin-top: 20px;
+  padding: 10px 20px;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-card {
+  width: 600px;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+}
