@@ -1,10 +1,11 @@
+import CountDown from "../../../../../Components/Component/CountDown/CountDown";
 function HeroBanner() {
   return (
     <div className="hero">
       <div className="banner">
         <div style={{display:"flex", justifyContent:"space-between", alignItems:"center"}}>
         <div className="flash">FLASH SALE 40% OFF</div>
-        <div style={{textAlign:"right"}}><small>Ends in <span>00:10:00</span></small></div>
+        <div style={{textAlign:"right"}}><small>Ends in <span><CountDown/></span></small></div>
       </div>
 
       <h1>Buy from your trusted suppliers —

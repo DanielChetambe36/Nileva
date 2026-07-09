@@ -44,15 +44,15 @@
     .small-btn{padding:6px 8px;border-radius:6px;border:1px solid #dbeefc;background:#f7fbff;cursor:pointer}
 
     .row-actions{display:flex;gap:8px}
-    .btn{display:inline-block;padding:10px 14px;border-radius:8px;border:0;cursor:pointer}
-    .btn-primary{background:var(--primary);color:#fff}
-    .btn-ghost{background:transparent;border:1px solid #191e23;background: #01274e;}
+    .btn{display:inline-block;padding:10px 14px;border-radius:8px;border:0;cursor:pointer;margin-top: 20px;}
+    .btn-primary{background:var(--primary);color:#fff; margin-top: 10px;}
+    .btn-ghost{background:transparent;border:1px solid #191e23;background: #01274e; }
 
     .flex-between{display:flex;justify-content:space-between;align-items:center}
     .muted{color:var(--muted);font-size:13px}
 
     .store-list{display:grid;gap:10px}
-    .store-item{padding:10px;border-radius:8px;border:1px solid #eef6ff;display:flex;justify-content:space-between;align-items:center}
+    .store-item{padding:10px;border-radius:8px;border:1px solid #eef6ff;display:flex;justify-content:space-between;align-items:center; gap: 50px;}
 
     .store-selected{margin-top:12px;padding:12px;border-radius:8px;background:#fbfdff;border:1px dashed #d7eefd}
 

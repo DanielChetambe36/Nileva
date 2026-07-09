@@ -1,8 +1,6 @@
 import React, { useState,} from "react";
 import "./RetailerDashboard.css";
 import { Link, useNavigate } from "react-router-dom";
-
-import DashboardHome from "./RetailPages/DashboardHome1.jsx";
 import Products from "./RetailPages/Products";
 import InventoryPage from "./RetailPages/Inventory/InventoryPage.jsx";
 import OrderManagement from "./RetailPages/OrderManagement/OrderManagement.jsx";
@@ -11,7 +9,6 @@ import PromotionPage from "./RetailPages/PromotionPage/PromotionPage.jsx";
 import SupplierPage from "./RetailPages/SupplierPage/SupplierPage.jsx";
 import DeliveryPage from "./RetailPages/Deliveries/DeliveriesPage.jsx";
 import InsightsPage from "./RetailPages/InsightsPage/InsightsPage.jsx";
-import Profile from "./RetailPages/Profile";
 import HomePage from "../HomePage/Homepage.jsx"
 import SupplierPaymentDashboard from "./RetailPages/SupplierPayment/SupplierPaymentDashBoard.jsx";
 import SupplierOffers from "./RetailPages/SupplierOffers/SupplierOffers.jsx";

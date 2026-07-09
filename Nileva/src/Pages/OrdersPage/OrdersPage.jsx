@@ -42,7 +42,7 @@ function OrdersPage() {
       : ordersData.filter(o => o.status === filter);
 
   return (
-    <div className="orders-page">
+    <div className="order-page">
 
       <h2>🛍️ My Orders</h2>
 
@@ -107,14 +107,22 @@ function OrderCard({ order }) {
       {/* RIGHT */}
       <div className="order-right">
         <button className="btn view">View Details</button>
-        <button onClick={() => navigate("/orderPage")} className="btn track">Track Order</button>
+       
 
         {order.status === "Pending" && (
           <button className="btn cancel">Cancel</button>
         )}
 
         {order.status === "Delivered" && (
+          <>
           <button className="btn reorder">Buy Again</button>
+          <button className="btn reorder">Rate Courier</button>
+          <button className="btn reorder">Write Review</button>
+          </>
+        )}
+
+         {order.status === "Shipped" && (
+          <button onClick={() => navigate("/orderPage")} className="btn track">Track Order</button>
         )}
       </div>
 

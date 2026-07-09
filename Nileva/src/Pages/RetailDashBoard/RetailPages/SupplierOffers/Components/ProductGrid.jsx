@@ -69,7 +69,7 @@ function ProductGrid() {
                 Next
               </button>
         </div>
-        <section className="similar">
+        <section className="recently">
           <div className="similarHeader">
               <h3>Featured & New Arrival</h3>
           </div>

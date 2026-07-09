@@ -81,7 +81,7 @@ function LoginPage() {
         window.location.href = "/wholesaler";
         break;
       case "admin":
-        window.location.href = "/dashboard";
+        window.location.href = "/adminPortal";
         break;
       default:
         alert("Role not recognized!");
@@ -157,6 +157,7 @@ function LoginPage() {
               <option value="supplier">Supplier</option>
               <option value="wholesaler">Wholesaler</option>
               <option value="courier">Courier</option>
+              <option value="admin">Admin</option>
             </select>
 
             <input

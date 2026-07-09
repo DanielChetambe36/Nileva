@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import "./ListPage.css"
 import demoStores from "../../data/demoStores";
 function ListPage(){
@@ -27,7 +27,6 @@ function ListPage(){
     const handleChange = (id, field, value) => {
         const updatedRows = rows.map((row) => 
         row.id === id ? {...row, [field]: value} : row);
-
         setRow(updatedRows);
     }
 
@@ -42,8 +41,15 @@ function ListPage(){
     state.selectedStoreId = id; 
     const store = demoStores.find(s=>s.id===id); 
     return store;
-   
   }
+
+  const shopsRef = useRef(null);
+  
+  const handleBuyNow = () => {
+      shopsRef.current?.scrollIntoView({
+        behavior: "smooth",
+      });
+    };
     
     return(
         <>
@@ -178,12 +184,12 @@ function ListPage(){
                         <button id="importLast" className="btn" type="button">Import from last visit</button>
                         <button id="clearList" className="btn btn-ghost" type="button"  onClick={clearTable}>Clear list</button>
                         <div className="div1"></div>
-                        <button id="toStoreSelection" className="btn btn-primary" type="button">Choose store</button>
+                        <button id="toStoreSelection" className="btn btn-primary" type="button" onClick={handleBuyNow}>Choose store</button>
                     </div>
                 </section>
 
                 
-                <section id="section-store" className="card" aria-labelledby="storeTitle">
+                <section id="section-store" className="card" aria-labelledby="storeTitle" ref={shopsRef}>
                     <div className="section-title">
                     <h3 id="storeTitle">Select your preferred store or POS location</h3>
                     <div className="muted">Step 2 — choose a store</div>
@@ -191,17 +197,16 @@ function ListPage(){
 
                     <div id="storesContainer" className="store-list" role="list">
                         {/** store items */}
-                        <div className="store-item" role="listitem">
-                            <div>
+                        <div className="" role="listitem">
                                 {
                                 demoStores.map((s) => (
-                                <>
-                                <strong>{s.name}</strong>
-                                <div className='muted'>{s.address}</div>
-                                <button className="btn-ghost" id="select" onClick={() => selectStore(s.id)}>{state.selectedStoreId===s.id ? 'Selected' : 'Select'}</button>
-                                </>
-                                ))}
-                            </div>
+                                <div className="store-item">
+                                    <strong>{s.name}</strong>
+                                    <div className='muted'>{s.address}</div>
+                                    <button className="btn-ghost" onClick={() => selectStore(s.id)}>{state.selectedStoreId===s.id ? 'Selected' : 'Select'}</button>
+                                </div>
+                                ))
+                                }
                         </div>
                     </div>
 
@@ -210,7 +215,7 @@ function ListPage(){
                     <div id="selectedStoreInfo">
                         <div>
                             <strong>{selectStore.store}</strong>
-                            <div class="muted">{selectStore.store}</div>
+                            <div className="muted">{selectStore.store}</div>
                         </div>
                     </div>
                     </div>

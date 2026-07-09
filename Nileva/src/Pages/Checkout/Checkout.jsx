@@ -74,12 +74,12 @@ const Checkout = () => {
     }
 
     setConfirmationMessage(`
-✅ Payment successful via ${paymentMethod}!
-📦 Delivery Address: ${address}
-💰 Amount Paid: KES ${grandTotal.toFixed(2)}
-Thank you for shopping with us!
-    `);
-  };
+      ✅ Payment successful via ${paymentMethod}!
+      📦 Delivery Address: ${address}
+      💰 Amount Paid: KES ${grandTotal.toFixed(2)}
+      Thank you for shopping with us!
+          `);
+    };
 
   return (
     <div className="checkout-container">
@@ -138,7 +138,7 @@ Thank you for shopping with us!
       <section className="checkout-section">
         <h2>💳 Payment Method</h2>
         <select
-          value={paymentMethod}
+          value = {paymentMethod}
           onChange={(e) => setPaymentMethod(e.target.value)}
         >
           <option value="">Select Payment Method</option>
@@ -147,6 +147,9 @@ Thank you for shopping with us!
           <option value="PayPal">PayPal</option>
         </select>
       </section>
+       {paymentMethod === "M-Pesa" && (
+              <input type="text" placeholder="Enter Mobile Number..." style={{width:"300px", marginLeft:"30px"}}  />
+            )}
 
       {/* Confirm */}
       <section className="checkout-section confirm-section">

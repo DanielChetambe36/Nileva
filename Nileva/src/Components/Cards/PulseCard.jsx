@@ -19,8 +19,9 @@ function PulseCard({id,image, brand, rate, price, description, discount,conditio
         }
       };
 
-       const [selectedProduct, setSelectedProduct] = useState(null);
-        const [showBulkOrder, setShowBulkOrder] = useState(false);
+      const [selectedProduct, setSelectedProduct] = useState(null);
+      const [showBulkOrder, setShowBulkOrder] = useState(false);
+      const stars=(rating)=>{ return "★".repeat(rating)+"☆".repeat(5-rating);}; 
     return(
       <>
         <div
@@ -51,15 +52,15 @@ function PulseCard({id,image, brand, rate, price, description, discount,conditio
                   alt={name}
                 />
 
-                <h4>{name}</h4>
+                <h4 style={{marginBottom:"-15px"}}>{name}</h4>
                 
                 <div className="pcta" style={{display: "flex", flexDirection:"column", alignItems:"center"}}>
                 <p id ="brandButton" style={{fontSize: "18px"}}> Brand:{brand}</p>
-                  <div className="rating">
-                    {"⭐".repeat(rate)}
+                  <div className="rating" style={{marginTop:"5px"}}>
+                    {stars(rate)}
                   </div>
                 <p style={{color: "#864402", fontSize:"18px", fontWeight:"700"}}>{price}</p>
-                <button id="description" title="Click for more Detailes"  style={{fontWeight:"600", background:"#fff"}} onClick={() => navigate(`/product/${item.id}`)}>{description}</button>
+                <button id="description" title="Click for more Detailes"  style={{fontWeight:"600", background:"#fff", marginBottom: "-10px"}} onClick={() => navigate(`/product/${item.id}`)}>{description}</button>
                 </div>
                 
             

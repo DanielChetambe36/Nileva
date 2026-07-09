@@ -12,7 +12,7 @@ import HeaderComponent from "./Components/Component/Header/HeaderComponent.jsx";
 import Login from "./Pages/LoginPage/login.jsx"
 import HelpPage from "./Pages/HelpPage/HelpPage.jsx"
 import MessagePage from "./Pages/NotificationPage/MessagePage.jsx"
-import Orders from "./Pages/OrdersPage/OrdersPage1.jsx"
+import Orders from "./Pages/OrdersPage/OrdersPage.jsx"
 import WishList from "./Pages/WishList/WishlistPage.jsx"
 import Nav from "./Components/Component/SideNav/SideNav.jsx";
 import CartPage from "./Pages/CartPage/CartPage.jsx";
@@ -28,6 +28,7 @@ import RetailerDashboard from "./Pages/RetailDashBoard/RetailerDashboard.jsx";
 import ReportsPage from "./Pages/ReportPage/ReportPage.jsx";
 import SettingsPage from "./Pages/RetailDashBoard/RetailPages/SettingsPage/SettingsPage.jsx";
 import SupplierOffers from "./Pages/RetailDashBoard/RetailPages/SupplierOffers/SupplierOffers.jsx";
+import AdminPortal from "./Pages/Admin/AdminPortal.jsx";
 import "./App.css"
 function App() {
   return (
@@ -51,11 +52,11 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/profile" element={<TradePulseProfile />} />
           <Route path="/editProfile" element={<EditProfile />} />
-          <Route path="/editProfile" element={<EditProfile />} />
           <Route path="/help" element={<HelpPage />} />
           <Route path="/analytics" element={<ReportsPage />} />
           <Route path="/settings" element={<SettingsPage />} />
-           <Route path="/dashBoard" element={<RetailerDashboard />} />
+          <Route path="/dashBoard" element={<RetailerDashboard />} />
+          <Route path="/adminPortal" element={<AdminPortal />} />
         </Routes>
     </BrowserRouter>
   );

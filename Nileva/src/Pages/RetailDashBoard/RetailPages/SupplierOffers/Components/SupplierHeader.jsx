@@ -27,10 +27,7 @@ function SupplierHeader() {
         </div>
       </div>
 
-      <div className="top-actions" style={{display:"flex", flexDirection:"column", marginLeft:"80px"}}>
-        <button className="btn">Login / Sign Up</button>
-        <button className="btn">Supplier Portal</button>
-
+      <div className="top-actions">
         <button className="btn">
           Cart (0)
         </button>

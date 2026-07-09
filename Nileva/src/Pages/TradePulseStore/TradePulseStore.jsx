@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import "./TradePulseStore.css";
+import "/src/styles/rootStyles.css";
 import { Section } from "lucide-react";
 import SideBar from "../../Components/Component/SideBar/SideBar.jsx";
 import { ShoppingCart, Menu, Search, User } from "lucide-react";
@@ -17,13 +18,13 @@ function TradePulseStore() {
   const [selectedBrand, setSelectedBrand] = useState("All");
   const [selectedCondition, setSelectedCondition] = useState("Brand New");
   const [sortOption, setSortOption] = useState("default");
-  const [shoppingTier, setShoppingTier] = useState("economy")
+  const [shoppingTier, setShoppingTier] = useState("Economy")
   
 
   const categories = ["All", ...new Set(products.map(p => p.category))];
   const brands = ["All", ...new Set(products.map(p => p.brand))];
   const conditions = ["Brand New", ...new Set(products.map(p=> p.condition))];
-  const tiers = ["economy", ...new Set(products.map(p => p.tier))];
+  const tiers = ["Economy", ...new Set(products.map(p => p.tier))];
 
   const filteredProducts = products.filter(product => {
     return (
@@ -33,7 +34,7 @@ function TradePulseStore() {
           product.condition === selectedCondition) &&
       (selectedBrand === "All" ||
         product.brand === selectedBrand) &&
-        (shoppingTier === "economy" || 
+        (shoppingTier === "Economy" || 
           product.tier === shoppingTier
         ) &&
       product.name.toLowerCase().includes(searchTerm.toLowerCase())
@@ -42,12 +43,12 @@ function TradePulseStore() {
 
     const [sidebarOpen, setSidebarOpen] = useState(false);
 
-      const toggleSidebar = () => {
+    const toggleSidebar = () => {
         setSidebarOpen(!sidebarOpen);
       };
 
-      const [currentPage, setCurrentPage] = useState(1);
-    const productsPerPage = 5;
+    const [currentPage, setCurrentPage] = useState(1);
+    const productsPerPage = 6;
 
     const lastIndex = currentPage * productsPerPage;
     const firstIndex = lastIndex - productsPerPage;
@@ -223,7 +224,7 @@ useEffect(() => {
               setSelectedBrand("All");
               setSearchTerm("");
               setSelectedCondition("Brand New");
-              setShoppingTier("economy");
+              setShoppingTier("Economy");
             }}
           >
             Clear Filters
@@ -298,10 +299,10 @@ useEffect(() => {
             </div>
       <section className="similar">
           <div className="similarHeader">
-              <h3>Frequently Bought Together</h3>
+              <h3>You Might Like This...</h3>
           </div>
           <div className="contents">
-              {similarProducts.map((item) => (
+              {products.map((item) => (
           
               <PulseCard
                  key={item.id}
@@ -318,12 +319,12 @@ useEffect(() => {
               ))};
           </div>
         </section>
-          <div className="recently">
+          <div className="similar">
             <div id="recentlyTop">
               <h2 id="rh2">Recently Viewed</h2>
             </div>
             <div className="recently-viewed-grid">
-              {similarProducts.map((item) => (
+              {products.map((item) => (
                <PulseCard
                  key={item.id}
                  image={item.image}

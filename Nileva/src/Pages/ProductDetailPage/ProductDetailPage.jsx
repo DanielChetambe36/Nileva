@@ -9,15 +9,9 @@ import nearbyShops from "../../data/nearbyShops.js";
 import similarProducts from "../../data/similarProducts.js";
 
 function ProductDetailPage() {
-
   const navigate = useNavigate();
-
-   const { id } = useParams();
-
-  const product = products.find(
-    (item) => item.id === Number(id)
-  );
-
+  const { id } = useParams();
+  const product = products.find((item) => item.id === Number(id));
   if (!product) {
     return <h2>Product Not Found</h2>;
   }
@@ -29,8 +23,8 @@ function ProductDetailPage() {
 
   const [selectedImage, setSelectedImage] = useState(productImages[0]);
   const [currentLocation, setCurrentLocation] = useState("");
-const [showLocationPanel, setShowLocationPanel] = useState(false);
-const [searchLocation, setSearchLocation] = useState("");
+  const [showLocationPanel, setShowLocationPanel] = useState(false);
+  const [searchLocation, setSearchLocation] = useState("");
 
   const renderStars = (rating) => {
     return "⭐".repeat(rating);
@@ -121,6 +115,8 @@ const handleLocationSearch = () => {
   const [selectedProduct, setSelectedProduct] =
   useState(null);
 
+  const stars=(rating)=>{ return "★".repeat(rating)+"☆".repeat(5-rating);}; 
+
   return (
     <>
     <div className="product-page-overlay">
@@ -163,13 +159,17 @@ const handleLocationSearch = () => {
             <h1>{product.name}</h1>
 
             <div className="rating-row">
-              <span> {"⭐".repeat(product.rating)}</span>
-              <span>(245 Reviews)</span>
+              <span> {stars(product.rating)}</span>
+              <span>(256 Reviews)</span>
             </div>
 
             <h2 className="product-price">
               {product.price}
             </h2>
+
+            <select>
+              <option>--Select Variants--</option>
+            </select>
 
             <p className="product-description">
              {product.description}
@@ -215,13 +215,6 @@ const handleLocationSearch = () => {
                 onClick={() => alert("Added to wishlist")}
               >
                 Wishlist
-              </button>
-
-              <button
-                className="outline-btn"
-                onClick={() => alert("Compare feature coming soon")}
-              >
-                Compare
               </button>
 
               <button
@@ -292,7 +285,7 @@ const handleLocationSearch = () => {
               
             </div>
            )}
-            <button>Refresh Location</button>
+          <button>Refresh Location</button>
           </div>
 
           <div className="table-container">
@@ -382,7 +375,6 @@ const handleLocationSearch = () => {
 
           <div className="section-header">
             <h2>Customer Reviews</h2>
-            <button>Write Review</button>
           </div>
 
           <div className="reviews-grid">

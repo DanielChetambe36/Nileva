@@ -14,7 +14,7 @@ function MessageList({ chats, onSelect }) {
             className="chat-item"
             onClick={() => onSelect(chat)}
           >
-            <div className="avatar">{chat.title.slice(0, 2)}</div>
+            <div className="avatars">{chat.title.slice(0, 2)}</div>
 
             <div className="chat-content">
               <h4>{chat.title}</h4>

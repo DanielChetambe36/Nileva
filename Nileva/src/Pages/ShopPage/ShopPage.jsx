@@ -1,75 +1,53 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import CountDown from "../../Components/Component/CountDown/CountDown.jsx";
 import QuickViewModal1 from "../../Components/Modals/QuickView/QuickViewModal1.jsx";
-import productsData1 from "../../data/productsData1.js";
+import DealsPage from "../Deals/DealsPage.jsx";
+import items from "../../data/products.js";
+import PulseCard from "../../Components/Cards/PulseCard.jsx";
+import Footer1 from "../../Components/Component/Footer/Footer1.jsx";
+import reviews from "../../data/reviews.js";
+import { useNavigate } from "react-router-dom";
 
 import "./ShopPage.css"
 const ShopPage = () => {
 
-  const [products] = useState(productsData1);
-  const [filtered, setFiltered] = useState(productsData1);
-  const [cart, setCart] = useState({});
+  const navigate = useNavigate();
+
+  const [products] = useState(items);
+
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
-  const [priceMax, setPriceMax] = useState(50000);
-  const [ratingFilter, setRatingFilter] = useState(0);
-  const [sortBy, setSortBy] = useState("popular");
+
+  const [currentPage, setCurrentPage] = useState(1);
+  const productsPerPage = 4;
+
+  const lastIndex = currentPage * productsPerPage;
+  const firstIndex = lastIndex - productsPerPage;
+
+
+    const totalPages = Math.ceil(
+      products.length / productsPerPage
+    );
+
+  const displayedCount = Math.min(currentPage * productsPerPage, products.length);  
+   const categories = ["All", ...new Set(products.map(p => p.category))];
   
-  useEffect(() => {
-    let list = [...products];
+  const filteredProducts = items.filter(product => {
+    return (
+      (category === "All" ||
+        product.category === category) &&
+      product.name.toLowerCase().includes(search.toLowerCase())
+    );
+  });
 
-    if (category !== "All") {
-      list = list.filter(p => p.category === category);
-    }
+   const currentProducts = filteredProducts.slice(
+      firstIndex,
+      lastIndex
+    );
 
-
-    if (search) {
-      list = list.filter(p =>
-        (p.title + p.desc).toLowerCase().includes(search.toLowerCase())
-      );
-    }
-
-    list = list.filter(p => p.price <= priceMax);
-
-    if (ratingFilter > 0) {
-      list = list.filter(p => p.rating >= ratingFilter);
-    }
-
-    if (sortBy === "price-asc") list.sort((a,b)=>a.price-b.price);
-    if (sortBy === "price-desc") list.sort((a,b)=>b.price-a.price);
-    if (sortBy === "rating") list.sort((a,b)=>b.rating-a.rating);
-   
-    setFiltered(list);
-
-  }, [search, category, priceMax, ratingFilter, sortBy, products]);
-
-
-  // ADD TO CART
-  const addToCart = (product) => {
-    if (product.stock === 0) return;
-
-    setCart(prev => ({
-      ...prev,
-      [product.id]: (prev[product.id] || 0) + 1
-    }));
+   const renderStars = (rating) => {
+    return "⭐".repeat(rating);
   };
-
-  const cartCount = Object.values(cart).reduce((a,b)=>a+b,0);
-
-  const formatNumber = (n) =>{ return n.toLocaleString('en-KE'); }
-
-  const [selectedProduct, setSelectedProduct] = useState(null);
-
-  const handleQuickView = (product) => {
-    setSelectedProduct(product);
-    setIsOpen(true);
-  };
-
-  const closeModal = () => {
-    setIsOpen(false);
-    setSelectedProduct(null);
-  };
-
 
   return (
       <div className="container">
@@ -100,21 +78,19 @@ const ShopPage = () => {
         </nav>
       </header>
 
-       <div className="container" id="div1">
+      
           <div className="categories" role="navigation" aria-label="shop categories" id="categories">
-             {["All","Phones","Audio","Computing","Accessories","Gaming","Electronics","Fashion","Groceries"].map(cat => (
+             {categories.map(cat => (
           <button 
             key={cat}
             className={category === cat ? "active" : ""}
-            onClick={()=>setCategory(cat)
-            }
+            onClick={()=>setCategory(cat)}
             id="cat"
           >
             {cat}
           </button>
         ))}
           </div>
-        </div>
 
         <section className="hero" aria-labelledby="heroTitle">
             <div className="hero-left">
@@ -145,7 +121,7 @@ const ShopPage = () => {
                   </div>
                 </div>
                 <div id="div7">
-                  <div id="div8">Ends in</div>
+                  <div id="div8">Ends in: <CountDown/></div>
                   <div id="countdown" ><span><CountDown/></span></div>
                 </div>
               </div>
@@ -154,7 +130,7 @@ const ShopPage = () => {
 
          <main className="main" role="main">
 
-            <aside className="sidebar1" aria-label="Filters and shop info">
+            <aside aria-label="Filters and shop info">
               <h3>Shop Overview</h3>
               <p className="muted">Short description: Electronics shop with 10+ years experience. Warranty on selected items. Payment: M-Pesa, Cards.</p>
 
@@ -179,12 +155,12 @@ const ShopPage = () => {
 
                 <label id="label1">Price (max): <span id="priceValue">KES 50000</span></label>
                 <div className="range-input">
-                  <input id="priceRange" type="range" min="100" max="50000" value="50000" onChange={(e)=>setPriceMax(e.target.value)}/>
+                  <input id="priceRange" type="range" min="100" max="50000" value="50000"/>
                 </div>
 
                 <div id="div9">
                   <label for="ratingFilter" id="label2">Min Rating</label>
-                  <select id="ratingFilter" onChange={(e)=>setRatingFilter(e.target.value)}>
+                  <select id="ratingFilter">
                     <option value="0">Any</option>
                     <option value="4">4 stars & up</option>
                     <option value="4.5">4.5 & up</option>
@@ -193,7 +169,7 @@ const ShopPage = () => {
 
                 <div id="div10">
                   <label for="sortSelect" id="label3">Sort By</label>
-                  <select id="sortSelect"  onChange={(e)=>setSortBy(e.target.value)}>
+                  <select id="sortSelect">
                     <option value="popular">Popularity</option>
                     <option value="new">New arrivals</option>
                     <option value="price-asc">Price: Low to High</option>
@@ -246,73 +222,47 @@ const ShopPage = () => {
             </aside>
 
             <section>
+              <div id="div20">
+              <div id="div21">Showing</div>
+              <div className="muted">{displayedCount} / {products.length + ' results'}</div>
+            </div>
 
-              <div id="div19">
-                <div id="div20">
-                  <div id="div21">Showing</div>
-                  <div className="muted">{filtered.length + ' results'}</div>
-                </div>
-
-                <div id="div22">
-                  <button id="toggleGrid" className="small-btn" title="Toggle grid">Grid</button>
-                  <button id="toggleList" className="small-btn" title="Toggle list">List</button>
-                </div>
+              <div className="products" aria-live="polite" aria-label="Products list">
+                {currentProducts.map((item) => (
+                  <PulseCard
+                    key={item.id}
+                    image={item.image}
+                    brand={item.brand}
+                    rate={item.rating}
+                    price={item.price}
+                    description={item.description}
+                    discount={item.discount}
+                    condition={item.condition}
+                    name={item.name}
+                    item={item}
+                  />
+               ))}
               </div>
 
-              <div className="products" id="products" aria-live="polite" aria-label="Products list">
-                {filtered.map(p => (
-                    <div key={p.id} className="product" product={p} onQuickView={() => setSelectedProduct(p)}>
+              <div className="pagination">
+              <button
+                disabled={currentPage === 1}
+                onClick={() => setCurrentPage(currentPage - 1)}
+              >
+                Previous
+              </button>
 
-                      <div className="img" aria-hidden="true">{p.images}</div>
-                      <div id="div41"> 
-                          <div id="div42">{p.title}</div>
-                          <div className="tag">{p.tags}</div>
-                      </div>
-                        <div className="meta">
-                            <div><span class="price">KES ${formatNumber(p.price)}</span> <span class="old-price">KES ${formatNumber(p.old)}</span></div>
-                          <div className="muted">⭐ {p.rating}</div>
-                        </div>
-                        <div id="div43">{p.desc}</div>
-                        <div className="actions">
-                          <button class="small-btn quick-view" onClick={() => handleQuickView(p)}>Quick view</button>
-                          <button className="small-btn add" onClick={()=>addToCart(p)} >Add</button>
-                          <button className="small-btn wishlist">♡</button>
-                        </div>
-                        
-                         {selectedProduct && (
-                                <QuickViewModal
-                                  product={selectedProduct}
-                                  products={products}
-                                  onClose={() => setSelectedProduct(null)}
-                                  onSelectProduct={setSelectedProduct}
-                                />
-                              )}
-                    </div>
-                  ))}
-              </div>
+              <span>
+                Page {currentPage} of {totalPages}
+              </span>
 
-              <div className="shop-details">
-                <h3>Customer Reviews</h3>
-                <div id="div23">
-                  <div id="div24">4.7</div>
-                  <div className="muted">Based on 2,300+ reviews</div>
-                </div>
-
-                <div id="div25">
-                  <div id="div26">
-                    <div id="div27">John K.</div>
-                    <div>
-                      <div id="div28">Great phone — fast delivery</div>
-                      <div className="muted" id="div29">Delivered within 24 hours. Good packaging. Battery life excellent.</div>
-                    </div>
-                  </div>
-                </div>
-
-                <hr/>
-
-                <h3>Q & A</h3>
-                <div className="muted">Ask shop a question about products, warranty, or delivery</div>
-              </div>
+              <button
+                disabled={currentPage === totalPages}
+                onClick={() => setCurrentPage(currentPage + 1)}
+              >
+                Next
+              </button>
+            </div>
             </section>
           </main>
 
@@ -323,11 +273,27 @@ const ShopPage = () => {
             <a href="#policiesTitle">Policies</a>
           </nav>
 
-    <a href="shoppingcart.html"><button id="cartCTA" class="cart-cta" aria-label="Open cart">
+     <button className="cart-cta" aria-label="Open cart" onClick={() => navigate("/cart")}>
       <div>🛒 Cart</div>
-      <div className="cart-count" id="cartCount"> {cartCount}</div>
-    </button></a>
+      <div className="cart-count" id="cartCount"> {0}</div>
+    </button>
+    <div className="muted"><h1>Example - Shop Deals</h1></div>
+    <DealsPage/>
+    <div className="muted" style={{fontSize:"20px"}}>Customers Reviews</div>
+    <div className="reviews-grid">
+            {reviews.map((review) => (
+              <div key={review.id} className="review-card">
 
+                <div className="review-top">
+                  <h4>{review.name}</h4>
+                  <span>{renderStars(review.rating)}</span>
+                </div>
+
+                <p>{review.comment}</p>
+              </div>
+            ))}
+          </div>
+    <Footer1/>
       </div>
   );
 };

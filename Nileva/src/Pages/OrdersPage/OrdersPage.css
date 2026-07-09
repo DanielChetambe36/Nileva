@@ -98,7 +98,7 @@
   margin: auto;
 }
 
-.circle.active {
+.circle .active {
   background: #28a745;
 }
 
