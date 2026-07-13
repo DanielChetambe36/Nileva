@@ -36,6 +36,11 @@
 
 .details {
   padding: 15px;
+  border: none;
+}
+
+.details:hover{
+  background-color:rgb(249, 251, 253);
 }
 
 .details h3 {

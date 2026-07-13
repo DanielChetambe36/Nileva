@@ -24,6 +24,20 @@ function WishlistPage() {
       image: "/images/watch.jpg",
       stock: 5,
     },
+    {
+      id: 4,
+      name: "Smart Watch Series 9",
+      price: 680,
+      image: "/images/watch.jpg",
+      stock: 10,
+    },
+    {
+      id: 5,
+      name: "Smart Watch Series 11",
+      price: 780,
+      image: "/images/watch.jpg",
+      stock: 15,
+    },
   ]);
 
   const removeItem = (id) => {

@@ -160,6 +160,7 @@ const handleLocationSearch = () => {
 
             <div className="rating-row">
               <span> {stars(product.rating)}</span>
+              <span className="muted">{product.brand}</span>
               <span>(256 Reviews)</span>
             </div>
 

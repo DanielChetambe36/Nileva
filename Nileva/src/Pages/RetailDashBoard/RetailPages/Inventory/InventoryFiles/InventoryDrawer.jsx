@@ -21,6 +21,7 @@ function InventoryDrawer({
 
   const stockValue = form.costPrice * form.quantity;
   const expectedRevenue = form.sellingPrice * form.quantity;
+  const [condition, setCondition] = useState("");
   const profitMargin =
     form.sellingPrice > 0
       ? (
@@ -39,6 +40,12 @@ function InventoryDrawer({
           : e.target.value,
     });
   };
+
+  const handleConditionChange = (e) =>{
+    if(e.target.name === "condition"){
+      setCondition(e.target.value);
+    }
+  }
 
   const chooseSupplier = (supplier) => {
     setForm({
@@ -172,6 +179,37 @@ function InventoryDrawer({
             </label>
 
             <label>
+              Condition
+
+              <select name="condition" onChange={handleConditionChange}>
+               <option value={"perishable"}>Perishable</option>
+               <option value={"nonPerishable"}>Non-Perishable</option>
+              </select>
+               {condition === "perishable" && (
+                    <div>
+                      <div>
+                        <label>Date of Manufacture</label>
+
+                        <input
+                          type="date"
+                          name="dateOfBirth"
+                        />
+                      </div>
+
+                       <div>
+                        <label>Best Before:</label>
+
+                        <input
+                          type="date"
+                          name="dateOfBirth"
+                        />
+                      </div>
+                    </div>
+                )}
+
+            </label>
+
+            <label>
               Supplier
 
               <select
@@ -192,7 +230,6 @@ function InventoryDrawer({
             </label>
 
           </div>
-
           <label>
 
             Notes

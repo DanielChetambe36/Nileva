@@ -87,11 +87,16 @@ function AddInventoryModal({
 
           <hr />
 
+          <select>
+            <option>--Select Variant--</option>
+          </select>
+
           <div className="form-group">
             <label>Selling Price</label>
 
             <input
               type="number"
+              min={0}
               name="sellingPrice"
               value={inventoryData.sellingPrice}
               onChange={handleChange}
@@ -103,6 +108,7 @@ function AddInventoryModal({
 
             <input
               type="number"
+              min={0}
               name="quantity"
               value={inventoryData.quantity}
               onChange={handleChange}
@@ -114,6 +120,7 @@ function AddInventoryModal({
 
             <input
               type="number"
+              min={0}
               name="reorderLevel"
               value={inventoryData.reorderLevel}
               onChange={handleChange}

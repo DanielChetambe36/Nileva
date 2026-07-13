@@ -76,7 +76,7 @@ function ProductCatalog({
                 Bulk Load ({selectedProducts.length})
               </button>
               <div className="options">
-              <label>Categories</label>
+              <label>Categories:</label>
               <select className="selection" value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
               >
@@ -85,7 +85,7 @@ function ProductCatalog({
                 ))}
               </select>
               
-              <label>Brands</label>
+              <label>Brands:</label>
               <select className="selection"
                 value={selectedBrand}
                 onChange={(e) => setSelectedBrand(e.target.value)}
@@ -95,7 +95,7 @@ function ProductCatalog({
                 ))}
               </select>
 
-              <label>Condition</label>
+              <label>Condition:</label>
               <select className="selection"
                 value={selectedCondition}
                 onChange={(e) => setSelectedCondition(e.target.value)}
@@ -105,7 +105,7 @@ function ProductCatalog({
                 ))}
               </select>
 
-              <label>Status</label>
+              <label>Status:</label>
               <select className="selection"
                 value={status}
                 onChange={(e) => setStatus(e.target.value)}
@@ -115,7 +115,7 @@ function ProductCatalog({
                 ))}
               </select>
 
-              <label>Tiers</label>
+              <label>Tiers:</label>
               <select className="selection"
                 value={shoppingTier}
                 onChange={(e) => setShoppingTier(e.target.value)}

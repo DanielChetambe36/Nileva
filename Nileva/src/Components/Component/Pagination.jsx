@@ -1,38 +1,90 @@
-import { useState } from "react";
-export default function Pagination({products, productPerpage}){
-     const [currentPage, setCurrentPage] = useState(1);
-     const productsPerPage = productPerpage;
+import "./Pagination.css";
 
-     const lastIndex = currentPage * productsPerPage;
-     const firstIndex = lastIndex - productsPerPage;
-        
-     const currentProducts = products.slice(
-              firstIndex,
-              lastIndex
-            );
-        
-    const totalPages = Math.ceil(
-              products.length / productsPerPage
-            );
-    return(
-      <div className="pagination">
-              <button
-                disabled={currentPage === 1}
-                onClick={() => setCurrentPage(currentPage - 1)}
-              >
-                Previous
-              </button>
+export default function Pagination({
+  totalItems,
+  itemsPerPage,
+  currentPage,
+  onPageChange,
+}) {
+  const totalPages = Math.ceil(totalItems / itemsPerPage);
 
-              <span>
-                Page {currentPage} of {totalPages}
-              </span>
+  if (totalPages <= 1) return null;
 
-              <button
-                disabled={currentPage === totalPages}
-                onClick={() => setCurrentPage(currentPage + 1)}
-              >
-                Next
-              </button>
-        </div>
-    );
+  const pageNumbers = [];
+
+  for (let i = 1; i <= totalPages; i++) {
+    pageNumbers.push(i);
+  }
+
+  return (
+    <div className="pagination">
+      <button
+        className="pagination-btn"
+        disabled={currentPage === 1}
+        onClick={() => onPageChange(currentPage - 1)}
+      >
+        Previous
+      </button>
+
+      <div className="pagination-pages">
+        {pageNumbers.map((page) => (
+          <button
+            key={page}
+            className={`page-btn ${
+              currentPage === page ? "active" : ""
+            }`}
+            onClick={() => onPageChange(page)}
+          >
+            {page}
+          </button>
+        ))}
+      </div>
+
+      <button
+        className="pagination-btn"
+        disabled={currentPage === totalPages}
+        onClick={() => onPageChange(currentPage + 1)}
+      >
+        Next
+      </button>
+    </div>
+  );
 }
+
+/**
+ * Usage
+ * 
+ * import { useState } from "react";
+import Pagination from "../components/Pagination";
+
+export default function ProductsPage() {
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const productsPerPage = 10;
+
+  const lastIndex = currentPage * productsPerPage;
+  const firstIndex = lastIndex - productsPerPage;
+
+  const currentProducts = products.slice(firstIndex, lastIndex);
+
+  return (
+    <>
+      <div className="products-grid">
+        {currentProducts.map((product) => (
+          <ProductCard
+            key={product.id}
+            product={product}
+          />
+        ))}
+      </div>
+
+      <Pagination
+        totalItems={products.length}
+        itemsPerPage={productsPerPage}
+        currentPage={currentPage}
+        onPageChange={setCurrentPage}
+      />
+    </>
+  );
+}
+ */

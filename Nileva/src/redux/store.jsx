@@ -1,8 +1,78 @@
 import { configureStore } from "@reduxjs/toolkit";
-import cartReducer from "./cartSlice";
 
-export const store = configureStore({
+// ==============================
+// Product
+// ==============================
+import productReducer from "./slices/product/productSlice";
+import productDetailReducer from "./slices/productDetail/productDetailSlice";
+
+// ==============================
+// Shopping
+// ==============================
+import cartReducer from "./slices/cart/cartSlice";
+import wishlistReducer from "./slices/wishlist/wishlistSlice";
+
+// ==============================
+// Authentication
+// ==============================
+import authReducer from "./slices/auth/authSlice";
+
+// ==============================
+// Checkout & Payments
+// ==============================
+import checkoutReducer from "./slices/checkout/checkoutSlice";
+import paymentReducer from "./slices/payment/paymentSlice";
+
+// ==============================
+// Orders
+// ==============================
+import orderReducer from "./slices/order/orderSlice";
+
+// ==============================
+// Notifications
+// ==============================
+import notificationReducer from "./slices/notification/notificationSlice";
+
+// ==============================
+// Custom Middleware
+// ==============================
+import logger from "./middleware/logger";
+import analytics from "./middleware/analytics";
+import persistence from "./middleware/persistence";
+
+// ==============================
+// Configure Store
+// ==============================
+const store = configureStore({
   reducer: {
+    // Marketplace
+    product: productReducer,
+    productDetail: productDetailReducer,
+
+    // Shopping
     cart: cartReducer,
+    wishlist: wishlistReducer,
+
+    // Authentication
+    auth: authReducer,
+
+    // Checkout
+    checkout: checkoutReducer,
+    payment: paymentReducer,
+
+    // Orders
+    order: orderReducer,
+
+    // Notifications
+    notification: notificationReducer,
   },
+
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware({
+      serializableCheck: false,
+    }).concat(logger, analytics, persistence),
+
+  devTools: import.meta.env.DEV,
 });
+
+export default store;

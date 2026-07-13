@@ -93,7 +93,13 @@ function CartPage() {
 
       {/* ================= BODY ================= */}
       <div className="container">
-        <div className="cart-layout">
+        {cartItems.length === 0 ? (
+          <div className="empty">
+          <h3>Your  🛒 Cart is empty</h3>
+          <p>Start adding items!</p>
+        </div>
+        ) : (
+          <div className="cart-layout">
 
           {/* CART ITEMS */}
           <div className="cart-items">
@@ -145,14 +151,14 @@ function CartPage() {
 
             {/* Buttons */}
             <button
-              className="checkout-btn"
+              className="action-btn"
               onClick={() => navigate("/checkout")}
             >
               Proceed to Checkout
             </button>
 
             <button
-              className="continue-btn"
+              className="action-btn"
               onClick={() => navigate("/shop")}
             >
               Continue Shopping
@@ -160,6 +166,7 @@ function CartPage() {
           </div>
 
         </div>
+        )}
       </div>
     </>
   );

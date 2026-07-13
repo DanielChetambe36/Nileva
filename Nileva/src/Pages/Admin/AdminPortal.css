@@ -2,26 +2,32 @@
 
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial, Helvetica, sans-serif;}
 body{background:#eef2f6;}
-.user-page{width:100%;min-height:100vh;padding:25px;}
+.user-page{width:100%;min-height:100vh;padding:10px;}
 
 /* Top Navigation */
 .top-nav{display:flex; gap:20px; margin-bottom:25px;}
-.top-nav button{ padding:12px 30px; border:none; cursor:pointer; background:white; border-radius:8px;font-size:15px; font-weight:600;transition:.3s;box-shadow:0 2px 8px rgba(0,0,0,.08);}
-.top-nav button:hover{ background:#0d6efd; color:white;}
-.top-nav .active{ background:#0d6efd;color:white;}
+.top-nav button{ padding:12px 30px; border:none; cursor:pointer; background:rgb(206, 203, 203); border-radius:8px;font-size:15px; font-weight:600;transition:.3s;box-shadow:0 2px 8px rgba(0,0,0,.08);}
+.top-nav button:hover{ background:#6f96d2; color:rgb(209, 212, 227);}
 
 /* Summary */
-.summary{ display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:20px; margin-bottom:25px;}
-.card{background:white;border-radius:12px;padding:25px;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.08);}
+.summary{ display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:20px;}
+.card{background:white;border-radius:12px;padding:5px;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.08);}
 .card h2{color:#0d6efd; margin-bottom:10px;font-size:25px;}
-.card p{color:#666;font-size:17px;}
+.card span{color:#666;font-size:17px;}
+
+/*userSection*/
+.userSection{display:flex;flex-direction: row; height: 400px;}
+
+/*userPerformance*/
+.userPerformance{
+    width:600px; background: white; height: 350px; max-width: 100%;border-radius: 10px;box-shadow:0 3px 10px rgba(0,0,0,.08);}
 
 /* Search */
 .search-section{margin-bottom:20px;margin-right: 10px;}
 .search-section input, select{width:250px;padding:12px;border-radius:8px;border:1px solid #ccc;font-size:15px;margin-right: 20px;margin-bottom: 10px;}
 
 /* Table */
-.table-container{background:white;border-radius:10px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.08);}
+.table-container{background:white;border-radius:10px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.08); height: 400px; overflow-y: auto;}
 table{width:100%;border-collapse:collapse;}
 thead{background:#0d6efd;color:white;}
 th{padding:16px;text-align:left;font-size:15px;}
@@ -47,6 +53,14 @@ tbody tr:hover{background:#e3e4e4;}
     }
     .table-container{
         overflow-x:auto;
+    }
+    .userSection{
+        flex-direction: column;
+        flex-wrap: wrap;
+        height: auto;
+    }
+    .userPerformance{
+        width: 100%;
     }
 }
 

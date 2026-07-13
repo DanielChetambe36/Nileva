@@ -32,44 +32,57 @@ const filterUsers = users.filter(user => {
       {/* Top Navigation */}
 
       <div className="top-nav">
-        <button>Home</button>
-        <button className="active">User Management</button>
+        <button className="active">Home</button>
+        <button>User Management</button>
         <button>Product Management</button>
       </div>
-
+    <section className="userSection">
       {/* Summary Cards */}
-
       <div className="summary">
-
         <div className="card">
           <h2>Retailers</h2>
           <div style={{display: "flex", flexDirection:"column"}}>
             <span>Pending:320</span>
           </div>
         </div>
-
         <div className="card">
           <h2>Couriers</h2>
           <div style={{display: "flex", flexDirection:"column"}}>
             <span>Pending:120</span>
           </div>
         </div>
-
         <div className="card">
           <h2>Suppliers</h2>
           <div style={{display: "flex", flexDirection:"column"}}>
             <span>Pending:200</span>
           </div>
         </div>
-
         <div className="card">
           <h2>Producers</h2>
           <div style={{display: "flex", flexDirection:"column"}}>
             <span>Pending:20</span>
           </div>
         </div>
-
       </div>
+      <div className="userPerformance">
+        <div style={{marginLeft:"-20px", marginBottom:"-20px"}}><h3>Top Performing Customers</h3></div>
+        <div>
+          <table>
+            <thead>
+              <tr>
+                <th>User Name</th>
+                <th>Orders</th>
+                <th>Products Revied</th>
+                <th>Products Rated</th>
+                <th> Retailers Rated</th>
+                <th>Couriers Rated</th>
+              </tr>
+            </thead>
+          </table>
+        </div>
+       
+      </div>
+      </section>
 
       {/* Search */}
 
@@ -105,13 +118,9 @@ const filterUsers = users.filter(user => {
       {/* Table */}
 
       <div className="table-container">
-
         <table>
-
           <thead>
-
             <tr>
-
               <th>User ID</th>
               <th>Name</th>
               <th>Phone</th>
@@ -119,24 +128,16 @@ const filterUsers = users.filter(user => {
               <th>Status</th>
               <th>Address</th>
               <th>Profile</th>
-
             </tr>
-
           </thead>
-
           <tbody>
-
             {filterUsers.map((user) => (
-
               <tr key={user.id}>
-
                 <td>{user.id}</td>
                 <td>{user.name}</td>
                 <td>{user.phone}</td>
                 <td>{user.role}</td>
-
                 <td>
-
                   <span
                     className={
                       user.status === "Active"
@@ -146,11 +147,8 @@ const filterUsers = users.filter(user => {
                   >
                     {user.status}
                   </span>
-
                 </td>
-
                 <td>{user.address}</td>
-
                 <td>
 
                   <button
@@ -159,17 +157,11 @@ const filterUsers = users.filter(user => {
                 >
                     View Profile
                 </button>
-
                 </td>
-
               </tr>
-
             ))}
-
           </tbody>
-
         </table>
-
       </div>
 
       <UserProfileModal
