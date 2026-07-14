@@ -128,7 +128,7 @@ useEffect(() => {
       {/* SECOND NAVBAR */}
       <div className="sub-navbar">
         <Link to="/home"><p>Home</p></Link>
-        <Link to="/shops"><p>Shops</p></Link>
+        <Link to="/browseShop"><p>Shops</p></Link>
         <Link to="/deals"><p>Deals</p></Link>
         <Link to="/services"><p>Services</p></Link>
         <Link to="/list"><p>Create List</p></Link>

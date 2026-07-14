@@ -39,6 +39,10 @@ import notificationReducer from "./slices/notification/notificationSlice";
 import logger from "./middleware/logger";
 import analytics from "./middleware/analytics";
 import persistence from "./middleware/persistence";
+import loadPersistedState from "./middleware/loadPersistedstate";
+import listenerMiddleware from "./middleware/listenerMiddleware";
+
+const preloadedState = loadPersistedState();
 
 // ==============================
 // Configure Store
@@ -67,10 +71,13 @@ const store = configureStore({
     notification: notificationReducer,
   },
 
+  preloadedState,
+
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
       serializableCheck: false,
-    }).concat(logger, analytics, persistence),
+    }) .prepend(listenerMiddleware.middleware)
+    .concat(logger, analytics, persistence),
 
   devTools: import.meta.env.DEV,
 });
