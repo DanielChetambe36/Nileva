@@ -39,43 +39,12 @@ export const FILE_TYPES = {
 */
 
 export const formatFileSize = (bytes = 0) => {
+    if (bytes === 0) { return "0 Bytes"; }
 
-    if (bytes === 0) {
+    const sizes = ["Bytes","KB","MB","GB","TB" ];
+    const index = Math.floor( Math.log(bytes) / Math.log(1024) );
 
-        return "0 Bytes";
-
-    }
-
-    const sizes = [
-
-        "Bytes",
-
-        "KB",
-
-        "MB",
-
-        "GB",
-
-        "TB"
-
-    ];
-
-    const index = Math.floor(
-
-        Math.log(bytes) /
-
-        Math.log(1024)
-
-    );
-
-    return `${(
-
-        bytes /
-
-        Math.pow(1024, index)
-
-    ).toFixed(2)} ${sizes[index]}`;
-
+    return `${( bytes / Math.pow(1024, index) ).toFixed(2)} ${sizes[index]}`;
 };
 
 /*
@@ -83,23 +52,10 @@ export const formatFileSize = (bytes = 0) => {
 | Validate Type
 |--------------------------------------------------------------------------
 */
-
-export const isValidFileType = (
-
-    file,
-
-    allowedTypes = []
-
-) => {
-
-    if (!file) {
-
-        return false;
-
-    }
+export const isValidFileType = ( file, allowedTypes = [] ) => {
+    if (!file) { return false; }
 
     return allowedTypes.includes(file.type);
-
 };
 
 /*
@@ -108,32 +64,10 @@ export const isValidFileType = (
 |--------------------------------------------------------------------------
 */
 
-export const isValidFileSize = (
+export const isValidFileSize = ( file, maxSizeMB = 10 ) => {
+    if (!file) { return false; }
 
-    file,
-
-    maxSizeMB = 10
-
-) => {
-
-    if (!file) {
-
-        return false;
-
-    }
-
-    return (
-
-        file.size <=
-
-        maxSizeMB *
-
-        1024 *
-
-        1024
-
-    );
-
+    return ( file.size <= maxSizeMB * 1024 * 1024 );
 };
 
 /*
@@ -142,50 +76,12 @@ export const isValidFileSize = (
 |--------------------------------------------------------------------------
 */
 
-export const validateFile = (
+export const validateFile = ( file, { allowedTypes = [], maxSizeMB = 10 } = {} ) => {
+    const validType = isValidFileType( file, allowedTypes );
 
-    file,
+    const validSize = isValidFileSize( file, maxSizeMB );
 
-    {
-
-        allowedTypes = [],
-
-        maxSizeMB = 10
-
-    } = {}
-
-) => {
-
-    const validType =
-
-        isValidFileType(
-
-            file,
-
-            allowedTypes
-
-        );
-
-    const validSize =
-
-        isValidFileSize(
-
-            file,
-
-            maxSizeMB
-
-        );
-
-    return {
-
-        valid: validType && validSize,
-
-        validType,
-
-        validSize
-
-    };
-
+    return { valid: validType && validSize, validType, validSize };
 };
 
 /*
@@ -194,19 +90,7 @@ export const validateFile = (
 |--------------------------------------------------------------------------
 */
 
-export const getFileExtension = (
-
-    filename = ""
-
-) =>
-
-    filename
-
-        .split(".")
-
-        .pop()
-
-        .toLowerCase();
+export const getFileExtension = ( filename = "" ) =>filename.split(".").pop().toLowerCase();
 
 /*
 |--------------------------------------------------------------------------
@@ -214,17 +98,7 @@ export const getFileExtension = (
 |--------------------------------------------------------------------------
 */
 
-export const getFileName = (
-
-    path = ""
-
-) =>
-
-    path
-
-        .split("/")
-
-        .pop();
+export const getFileName = ( path = "" ) => path.split("/").pop();
 
 /*
 |--------------------------------------------------------------------------
@@ -232,35 +106,11 @@ export const getFileName = (
 |--------------------------------------------------------------------------
 */
 
-export const getMimeCategory = (
-
-    mime = ""
-
-) => {
-
-    if (mime.startsWith("image/")) {
-
-        return "image";
-
-    }
-
-    if (mime.startsWith("video/")) {
-
-        return "video";
-
-    }
-
-    if (mime.startsWith("audio/")) {
-
-        return "audio";
-
-    }
-
-    if (mime === "application/pdf") {
-
-        return "pdf";
-
-    }
+export const getMimeCategory = ( mime = "" ) => {
+    if (mime.startsWith("image/")) { return "image"; }
+    if (mime.startsWith("video/")) { return "video"; }
+    if (mime.startsWith("audio/")) { return "audio"; }
+    if (mime === "application/pdf") { return "pdf"; }
 
     return "document";
 
@@ -271,29 +121,13 @@ export const getMimeCategory = (
 | Download File
 |--------------------------------------------------------------------------
 */
-
-export const downloadFile = (
-
-    url,
-
-    filename = "download"
-
-) => {
-
-    const link =
-
-        document.createElement("a");
-
+export const downloadFile = ( url, filename = "download" ) => {
+    const link = document.createElement("a");
     link.href = url;
-
     link.download = filename;
-
     document.body.appendChild(link);
-
     link.click();
-
     document.body.removeChild(link);
-
 };
 
 /*
@@ -302,50 +136,10 @@ export const downloadFile = (
 |--------------------------------------------------------------------------
 */
 
-export const buildFileSummary = (
-
-    files = []
-
-) => {
-
+export const buildFileSummary = (files = [] ) => {
     return {
-
-        totalFiles:
-
-            files.length,
-
-        totalSize:
-
-            files.reduce(
-
-                (sum, file) =>
-
-                    sum +
-
-                    (file.size || 0),
-
-                0
-
-            ),
-
-        formattedSize:
-
-            formatFileSize(
-
-                files.reduce(
-
-                    (sum, file) =>
-
-                        sum +
-
-                        (file.size || 0),
-
-                    0
-
-                )
-
-            )
-
+        totalFiles: files.length,
+        totalSize: files.reduce((sum, file) => sum + (file.size || 0), 0 ),
+        formattedSize: formatFileSize( files.reduce( (sum, file) => sum + (file.size || 0), 0  ))
     };
-
 };

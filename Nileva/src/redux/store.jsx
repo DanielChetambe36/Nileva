@@ -28,6 +28,9 @@ import paymentReducer from "./slices/payment/paymentSlice";
 // ==============================
 import orderReducer from "./slices/order/orderSlice";
 
+/**Shops */
+import shopReducer from "./slices/shops/shopSlice";
+
 // ==============================
 // Notifications
 // ==============================
@@ -54,6 +57,7 @@ const store = configureStore({
     productDetail: productDetailReducer,
 
     // Shopping
+    shops: shopReducer,
     cart: cartReducer,
     wishlist: wishlistReducer,
 

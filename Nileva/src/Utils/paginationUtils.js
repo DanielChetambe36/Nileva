@@ -4,22 +4,9 @@
 |--------------------------------------------------------------------------
 */
 
-export const getTotalPages = (
-
-    totalItems,
-
-    itemsPerPage
-
-) => {
-
-    if (itemsPerPage <= 0) {
-
-        return 0;
-
-    }
-
+export const getTotalPages = ( totalItems, itemsPerPage) => {
+    if (itemsPerPage <= 0) { return 0; }
     return Math.ceil(totalItems / itemsPerPage);
-
 };
 
 /*
@@ -27,63 +14,21 @@ export const getTotalPages = (
 | Paginate Data
 |--------------------------------------------------------------------------
 */
-
-export const paginate = (
-
-    data = [],
-
-    currentPage = 1,
-
-    itemsPerPage = 10
-
-) => {
-
+export const paginate = ( data = [], currentPage = 1, itemsPerPage = 10 ) => {
     const totalItems = data.length;
-
-    const totalPages = getTotalPages(
-
-        totalItems,
-
-        itemsPerPage
-
-    );
-
-    const startIndex =
-
-        (currentPage - 1) *
-
-        itemsPerPage;
-
-    const endIndex =
-
-        startIndex +
-
-        itemsPerPage;
+    const totalPages = getTotalPages( totalItems, itemsPerPage );
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    const endIndex = startIndex + itemsPerPage;
 
     return {
-
-        data: data.slice(
-
-            startIndex,
-
-            endIndex
-
-        ),
-
+        data: data.slice( startIndex, endIndex ),
         currentPage,
-
         itemsPerPage,
-
         totalItems,
-
         totalPages,
-
         startIndex,
-
         endIndex
-
     };
-
 };
 
 /*
@@ -91,42 +36,16 @@ export const paginate = (
 | Next Page
 |--------------------------------------------------------------------------
 */
-
-export const nextPage = (
-
-    currentPage,
-
-    totalPages
-
-) =>
-
-    Math.min(
-
-        currentPage + 1,
-
-        totalPages
-
-    );
+export const nextPage = ( currentPage, totalPages ) =>
+    Math.min( currentPage + 1, totalPages );
 
 /*
 |--------------------------------------------------------------------------
 | Previous Page
 |--------------------------------------------------------------------------
 */
-
-export const previousPage = (
-
-    currentPage
-
-) =>
-
-    Math.max(
-
-        currentPage - 1,
-
-        1
-
-    );
+export const previousPage = ( currentPage ) =>
+  Math.max( currentPage - 1, 1 );
 
 /*
 |--------------------------------------------------------------------------
@@ -142,11 +61,7 @@ export const firstPage = () => 1;
 |--------------------------------------------------------------------------
 */
 
-export const lastPage = (
-
-    totalPages
-
-) => totalPages;
+export const lastPage = ( totalPages ) => totalPages;
 
 /*
 |--------------------------------------------------------------------------
@@ -154,15 +69,7 @@ export const lastPage = (
 |--------------------------------------------------------------------------
 */
 
-export const hasNextPage = (
-
-    currentPage,
-
-    totalPages
-
-) =>
-
-    currentPage < totalPages;
+export const hasNextPage = ( currentPage, totalPages ) => currentPage < totalPages;
 
 /*
 |--------------------------------------------------------------------------
@@ -170,13 +77,7 @@ export const hasNextPage = (
 |--------------------------------------------------------------------------
 */
 
-export const hasPreviousPage = (
-
-    currentPage
-
-) =>
-
-    currentPage > 1;
+export const hasPreviousPage = ( currentPage ) => currentPage > 1;
 
 /*
 |--------------------------------------------------------------------------
@@ -184,76 +85,14 @@ export const hasPreviousPage = (
 |--------------------------------------------------------------------------
 */
 
-export const getVisiblePages = (
-
-    currentPage,
-
-    totalPages,
-
-    maxVisible = 5
-
-) => {
-
+export const getVisiblePages = ( currentPage, totalPages, maxVisible = 5 ) => {
     const pages = [];
+    let start = Math.max( 1, currentPage - Math.floor(maxVisible / 2) );
+    let end = Math.min( totalPages, start + maxVisible - 1 );
 
-    let start = Math.max(
-
-        1,
-
-        currentPage -
-
-        Math.floor(maxVisible / 2)
-
-    );
-
-    let end = Math.min(
-
-        totalPages,
-
-        start +
-
-        maxVisible -
-
-        1
-
-    );
-
-    if (
-
-        end - start + 1 <
-
-        maxVisible
-
-    ) {
-
-        start = Math.max(
-
-            1,
-
-            end -
-
-            maxVisible +
-
-            1
-
-        );
-
-    }
-
-    for (
-
-        let i = start;
-
-        i <= end;
-
-        i++
-
-    ) {
-
-        pages.push(i);
-
-    }
+    if ( end - start + 1 < maxVisible ) { start = Math.max( 1, end - maxVisible + 1 ); }
+    for ( let i = start; i <= end; i++ ) {
+        pages.push(i); }
 
     return pages;
-
 };

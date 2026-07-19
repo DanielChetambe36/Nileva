@@ -22,6 +22,7 @@
     cursor:pointer;
     outline:none;
     transition:.25s;
+    width: 200px;
 }
 
 .filter-row select:hover,

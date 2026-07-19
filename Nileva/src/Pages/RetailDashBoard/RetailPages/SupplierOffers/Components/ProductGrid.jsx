@@ -8,7 +8,7 @@ import DealsCard from "../../../../../Components/Cards/Deals/DealsCard";
 function ProductGrid() {
   const [currentPage, setCurrentPage] = useState(1);
   const productsPerPage = 6;
-  const dealPerPage = 5;
+  const dealPerPage = 4;
       
   const lastIndex = currentPage * productsPerPage;
   const lastDealIndex = currentPage * dealPerPage
@@ -83,10 +83,10 @@ function ProductGrid() {
           </div>
         </section>  
         <section className="">
-          <div className="deals-grid">
-            <div className="similarHeader">
+          <div className="similarHeader">
               <h3>Deals & Coupons</h3>
           </div>
+          <div className="deals-grid">
           {currentDeal.map((deal) => (
             <DealsCard key={deal.id} deal={deal} />
           ))}

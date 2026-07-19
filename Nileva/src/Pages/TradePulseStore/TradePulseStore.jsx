@@ -10,6 +10,8 @@ import products from "../../data/products";
 import Footer1 from "../../Components/Component/Footer/Footer1";
 import BulkOrderModal from "../../Components/Modals/BulkOrder/BulkOrderModel";
 import similarProducts from "../../data/similarProducts.js"
+import ShopGrid from "../ShopBrowsing/Components/ShopGrid.jsx";
+import shopOptions from "./shopOptions.jsx";
 
 
 function TradePulseStore() {
@@ -89,6 +91,8 @@ useEffect(() => {
   setCurrentPage(1);
 }, [sortOption, ]);
 
+ const [activeTab, setActiveTab] = useState("main");
+
   return (
 
     <div className="store-container">
@@ -115,7 +119,7 @@ useEffect(() => {
         </div>
 
         <div className="nav-links">
-          <Link to="/login"><p>Hello, User</p></Link>
+          <Link to="/"><p>Hello, User</p></Link>
           <Link to="/orders"><p>Orders</p></Link>
           <Link to="/cart"><p>Cart 🛒</p></Link>
           <Link to="/wishlist"><p>Wishlist</p></Link>
@@ -134,22 +138,17 @@ useEffect(() => {
         <Link to="/list"><p>Create List</p></Link>
         <Link to="/agent"><p>Nileva Shopping Agent</p></Link>
         <Link to="/help"><p>Help</p></Link>
-        <p className="option">
-          <label style={{background: "white",
-             color: "#06000b", fontSize: "18px",
-             paddingTop:"8px", fontStyle:"bold",
-             borderRadius: "5px", marginBottom: "15px", fontWeight:"500"}}>Choose where to shop: </label>
-          <select style={{marginBottom:"10px", background:"#ffff"}}>
-            <option value="">--Select Shop Type--</option>
-            <option value="local">Local Stores</option>
-            <option value="general">General Shop</option>
-            <option value="dedicated">Dedicated Shops</option>
-            <option value="minimarket">Minimarket</option>
-            <option value="supermarket">Supermarket</option>
-            <option value="retailers">Retail Shop</option>
-            <option value="wholesalers">Wholesale Shop</option>
-          </select>
-        </p>
+        <label>Choose where to Shop: </label>
+        <select style={{marginTop : "15px", background:"#ffff"}}>
+          <option>All Categories</option>
+          <option>Supermarket</option>
+          <option>Wholesale</option>
+          <option>Pharmacy</option>
+          <option>Electronics</option>
+          <option>Fashion</option>
+          <option>Hardware</option>
+          <option>Beauty</option>
+        </select>
       </div>
 
       {/* MAIN CONTENT */}
@@ -277,7 +276,8 @@ useEffect(() => {
             ))}
           </div>
         </section>
-      </div>
+        </div>
+
       <div className="pagination">
               <button
                 disabled={currentPage === 1}
@@ -296,7 +296,7 @@ useEffect(() => {
               >
                 Next
               </button>
-            </div>
+       </div>
       <section className="similar">
           <div className="similarHeader">
               <h3>You Might Like This...</h3>

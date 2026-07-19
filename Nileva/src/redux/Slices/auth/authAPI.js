@@ -6,14 +6,11 @@ import apiClient from "../apiClient";
 |--------------------------------------------------------------------------
 */
 
-export const login = (credentials) =>
-  apiClient.post("/auth/login", credentials);
+export const login = (credentials) => apiClient.post("/auth/login", credentials);
 
-export const register = (userData) =>
-  apiClient.post("/auth/register", userData);
+export const register = (userData) => apiClient.post("/auth/register", userData);
 
-export const logout = () =>
-  apiClient.post("/auth/logout");
+export const logout = () => apiClient.post("/auth/logout");
 
 /*
 |--------------------------------------------------------------------------
@@ -21,10 +18,7 @@ export const logout = () =>
 |--------------------------------------------------------------------------
 */
 
-export const refreshToken = (refreshToken) =>
-  apiClient.post("/auth/refresh", {
-    refreshToken,
-  });
+export const refreshToken = (refreshToken) => apiClient.post("/auth/refresh", { refreshToken,});
 
 /*
 |--------------------------------------------------------------------------
@@ -32,16 +26,9 @@ export const refreshToken = (refreshToken) =>
 |--------------------------------------------------------------------------
 */
 
-export const forgotPassword = (email) =>
-  apiClient.post("/auth/forgot-password", {
-    email,
-  });
+export const forgotPassword = (email) => apiClient.post("/auth/forgot-password", { email, });
 
-export const resetPassword = (payload) =>
-  apiClient.post(
-    "/auth/reset-password",
-    payload
-  );
+export const resetPassword = (payload) => apiClient.post( "/auth/reset-password", payload );
 
 /*
 |--------------------------------------------------------------------------
@@ -49,18 +36,9 @@ export const resetPassword = (payload) =>
 |--------------------------------------------------------------------------
 */
 
-export const verifyEmail = (token) =>
-  apiClient.post("/auth/verify-email", {
-    token,
-  });
+export const verifyEmail = (token) => apiClient.post("/auth/verify-email", { token, });
 
-export const resendVerification = (email) =>
-  apiClient.post(
-    "/auth/resend-verification",
-    {
-      email,
-    }
-  );
+export const resendVerification = (email) => apiClient.post( "/auth/resend-verification", { email, });
 
 /*
 |--------------------------------------------------------------------------
@@ -68,14 +46,9 @@ export const resendVerification = (email) =>
 |--------------------------------------------------------------------------
 */
 
-export const getProfile = () =>
-  apiClient.get("/users/profile");
+export const getProfile = () => apiClient.get("/users/profile");
 
-export const updateProfile = (profile) =>
-  apiClient.put(
-    "/users/profile",
-    profile
-  );
+export const updateProfile = (profile) => apiClient.put( "/users/profile", profile );
 
 /*
 |--------------------------------------------------------------------------

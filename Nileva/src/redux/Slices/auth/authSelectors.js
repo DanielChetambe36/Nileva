@@ -13,7 +13,6 @@ const selectAuthState = (state) => state.auth;
 | Authentication
 |--------------------------------------------------------------------------
 */
-
 export const selectIsAuthenticated = (state) =>
     selectAuthState(state).isAuthenticated;
 
@@ -190,20 +189,10 @@ export const selectAuthSummary = createSelector(
         selectIsAuthenticated
     ],
 
-    (
-        user,
-        activeRole,
-        storeCount,
-        authenticated
-    ) => ({
-
+    ( user, activeRole, storeCount, authenticated ) => ({
         authenticated,
-
         user,
-
         activeRole,
-
         storeCount
-
     })
 );

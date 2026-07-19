@@ -95,13 +95,13 @@ cursor:pointer;
 .tableCard{
 background:white;
 border-radius:15px;
-overflow:hidden;
 box-shadow:0 5px 15px rgba(0,0,0,.05);
 }
 
 table{
 width:100%;
 border-collapse:collapse;
+overflow-x: auto;
 }
 
 th{
@@ -131,6 +131,10 @@ display:flex;
 align-items:center;
 justify-content:center;
 font-weight:bold;
+}
+
+.employee-avatar-placeholder{
+    width: 22px; height:22px;
 }
 
 .employee small{

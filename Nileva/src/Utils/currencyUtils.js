@@ -14,19 +14,8 @@ const DEFAULT_LOCALE = "en-KE";
 |--------------------------------------------------------------------------
 */
 
-export const roundCurrency = (
-
-    amount,
-
-    decimals = 2
-
-) =>
-
-    Number(
-
-        Number(amount).toFixed(decimals)
-
-    );
+export const roundCurrency = ( amount, decimals = 2 ) =>
+    Number(Number(amount).toFixed(decimals) );
 
 /*
 |--------------------------------------------------------------------------
@@ -34,29 +23,8 @@ export const roundCurrency = (
 |--------------------------------------------------------------------------
 */
 
-export const formatMoney = (
-
-    amount,
-
-    currency = DEFAULT_CURRENCY,
-
-    locale = DEFAULT_LOCALE
-
-) =>
-
-    new Intl.NumberFormat(
-
-        locale,
-
-        {
-
-            style: "currency",
-
-            currency
-
-        }
-
-    ).format(amount);
+export const formatMoney = ( amount, currency = DEFAULT_CURRENCY, locale = DEFAULT_LOCALE) =>
+    new Intl.NumberFormat(locale, { style: "currency", currency } ).format(amount);
 
 /*
 |--------------------------------------------------------------------------
@@ -64,21 +32,8 @@ export const formatMoney = (
 |--------------------------------------------------------------------------
 */
 
-export const calculateVAT = (
-
-    amount,
-
-    rate = 16
-
-) =>
-
-    roundCurrency(
-
-        amount *
-
-        (rate / 100)
-
-    );
+export const calculateVAT = ( amount, rate = 16 ) =>
+    roundCurrency( amount * (rate / 100) );
 
 /*
 |--------------------------------------------------------------------------
@@ -86,21 +41,8 @@ export const calculateVAT = (
 |--------------------------------------------------------------------------
 */
 
-export const calculateDiscount = (
-
-    amount,
-
-    discountPercentage = 0
-
-) =>
-
-    roundCurrency(
-
-        amount *
-
-        (discountPercentage / 100)
-
-    );
+export const calculateDiscount = ( amount, discountPercentage = 0 ) =>
+    roundCurrency( amount * (discountPercentage / 100) );
 
 /*
 |--------------------------------------------------------------------------
@@ -108,27 +50,8 @@ export const calculateDiscount = (
 |--------------------------------------------------------------------------
 */
 
-export const applyDiscount = (
-
-    amount,
-
-    discountPercentage = 0
-
-) =>
-
-    roundCurrency(
-
-        amount -
-
-        calculateDiscount(
-
-            amount,
-
-            discountPercentage
-
-        )
-
-    );
+export const applyDiscount = ( amount, discountPercentage = 0 ) =>
+    roundCurrency( amount - calculateDiscount( amount, discountPercentage ) );
 
 /*
 |--------------------------------------------------------------------------
@@ -136,21 +59,8 @@ export const applyDiscount = (
 |--------------------------------------------------------------------------
 */
 
-export const calculateShipping = (
-
-    subtotal,
-
-    shippingFee = 0
-
-) =>
-
-    roundCurrency(
-
-        subtotal +
-
-        shippingFee
-
-    );
+export const calculateShipping = ( subtotal, shippingFee = 0 ) =>
+    roundCurrency( subtotal + shippingFee );
 
 /*
 |--------------------------------------------------------------------------
@@ -158,29 +68,8 @@ export const calculateShipping = (
 |--------------------------------------------------------------------------
 */
 
-export const calculateGrandTotal = ({
-
-    subtotal = 0,
-
-    shipping = 0,
-
-    tax = 0,
-
-    discount = 0
-
-}) =>
-
-    roundCurrency(
-
-        subtotal +
-
-        shipping +
-
-        tax -
-
-        discount
-
-    );
+export const calculateGrandTotal = ({ subtotal = 0, shipping = 0, tax = 0, discount = 0 }) =>
+    roundCurrency( subtotal + shipping + tax - discount );
 
 /*
 |--------------------------------------------------------------------------
@@ -188,21 +77,8 @@ export const calculateGrandTotal = ({
 |--------------------------------------------------------------------------
 */
 
-export const convertCurrency = (
-
-    amount,
-
-    exchangeRate
-
-) =>
-
-    roundCurrency(
-
-        amount *
-
-        exchangeRate
-
-    );
+export const convertCurrency = ( amount, exchangeRate ) =>
+    roundCurrency( amount * exchangeRate );
 
 /*
 |--------------------------------------------------------------------------
@@ -210,38 +86,10 @@ export const convertCurrency = (
 |--------------------------------------------------------------------------
 */
 
-export const calculateProfitMargin = (
-
-    costPrice,
-
-    sellingPrice
-
-) => {
-
-    if (
-
-        costPrice <= 0
-
-    ) {
-
-        return 0;
-
-    }
-
+export const calculateProfitMargin = ( costPrice, sellingPrice ) => {
+    if ( costPrice <= 0 ) { return 0; }
     return roundCurrency(
-
-        (
-
-            (sellingPrice - costPrice)
-
-            /
-
-            costPrice
-
-        ) * 100
-
-    );
-
+        ( (sellingPrice - costPrice) / costPrice ) * 100 );
 };
 
 /*
@@ -249,22 +97,8 @@ export const calculateProfitMargin = (
 | Calculate Profit
 |--------------------------------------------------------------------------
 */
-
-export const calculateProfit = (
-
-    costPrice,
-
-    sellingPrice
-
-) =>
-
-    roundCurrency(
-
-        sellingPrice -
-
-        costPrice
-
-    );
+export const calculateProfit = ( costPrice, sellingPrice ) =>
+    roundCurrency( sellingPrice - costPrice );
 
 /*
 |--------------------------------------------------------------------------
@@ -272,26 +106,6 @@ export const calculateProfit = (
 |--------------------------------------------------------------------------
 */
 
-export const calculateMarkup = (
-
-    costPrice,
-
-    markupPercentage
-
-) =>
-
-    roundCurrency(
-
-        costPrice +
-
-        (
-
-            costPrice *
-
-            markupPercentage /
-
-            100
-
-        )
-
-    );
+export const calculateMarkup = ( costPrice, markupPercentage ) =>
+    roundCurrency( costPrice +
+        ( costPrice * markupPercentage / 100 ) );

@@ -5,7 +5,6 @@
 */
 
 export const APP = {
-
     NAME: "TradePulse",
 
     VERSION: "1.0.0",
@@ -15,7 +14,6 @@ export const APP = {
     DEFAULT_CURRENCY: "KES",
 
     SUPPORT_EMAIL: "support@tradepulse.com"
-
 };
 
 /*
@@ -23,13 +21,9 @@ export const APP = {
 | API
 |--------------------------------------------------------------------------
 */
-
 export const API = {
-
     BASE_URL: import.meta.env.VITE_API_BASE_URL,
-
     TIMEOUT: 30000
-
 };
 
 /*
@@ -39,7 +33,6 @@ export const API = {
 */
 
 export const USER_ROLES = {
-
     ADMIN: "ADMIN",
 
     SUPER_ADMIN: "SUPER_ADMIN",
@@ -57,7 +50,6 @@ export const USER_ROLES = {
     CUSTOMER: "CUSTOMER",
 
     COURIER: "COURIER"
-
 };
 
 /*
@@ -67,7 +59,6 @@ export const USER_ROLES = {
 */
 
 export const PERMISSIONS = {
-
     VIEW_PRODUCTS: "VIEW_PRODUCTS",
 
     CREATE_PRODUCTS: "CREATE_PRODUCTS",
@@ -85,7 +76,6 @@ export const PERMISSIONS = {
     MANAGE_PAYMENTS: "MANAGE_PAYMENTS",
 
     MANAGE_INVENTORY: "MANAGE_INVENTORY"
-
 };
 
 /*
@@ -95,7 +85,6 @@ export const PERMISSIONS = {
 */
 
 export const PRODUCT_STATUS = {
-
     ACTIVE: "ACTIVE",
 
     INACTIVE: "INACTIVE",
@@ -105,7 +94,6 @@ export const PRODUCT_STATUS = {
     LOW_STOCK: "LOW_STOCK",
 
     DISCONTINUED: "DISCONTINUED"
-
 };
 
 /*
@@ -115,7 +103,6 @@ export const PRODUCT_STATUS = {
 */
 
 export const STOCK_LEVEL = {
-
     NORMAL: "NORMAL",
 
     LOW: "LOW",
@@ -123,7 +110,6 @@ export const STOCK_LEVEL = {
     CRITICAL: "CRITICAL",
 
     OUT: "OUT"
-
 };
 
 /*
@@ -133,7 +119,6 @@ export const STOCK_LEVEL = {
 */
 
 export const ORDER_STATUS = {
-
     PENDING: "PENDING",
 
     CONFIRMED: "CONFIRMED",
@@ -151,7 +136,6 @@ export const ORDER_STATUS = {
     CANCELLED: "CANCELLED",
 
     RETURNED: "RETURNED"
-
 };
 
 /*
@@ -161,7 +145,6 @@ export const ORDER_STATUS = {
 */
 
 export const PAYMENT_STATUS = {
-
     PENDING: "PENDING",
 
     SUCCESS: "SUCCESS",
@@ -169,11 +152,9 @@ export const PAYMENT_STATUS = {
     FAILED: "FAILED",
 
     REFUNDED: "REFUNDED"
-
 };
 
 export const PAYMENT_METHODS = {
-
     MPESA: "MPESA",
 
     CARD: "CARD",
@@ -183,7 +164,6 @@ export const PAYMENT_METHODS = {
     BANK_TRANSFER: "BANK_TRANSFER",
 
     WALLET: "WALLET"
-
 };
 
 /*
@@ -193,7 +173,6 @@ export const PAYMENT_METHODS = {
 */
 
 export const NOTIFICATION_TYPES = {
-
     SUCCESS: "success",
 
     INFO: "info",
@@ -201,11 +180,9 @@ export const NOTIFICATION_TYPES = {
     WARNING: "warning",
 
     ERROR: "error"
-
 };
 
 export const NOTIFICATION_CATEGORY = {
-
     ORDER: "ORDER",
 
     PAYMENT: "PAYMENT",
@@ -215,7 +192,6 @@ export const NOTIFICATION_CATEGORY = {
     PROMOTION: "PROMOTION",
 
     SYSTEM: "SYSTEM"
-
 };
 
 /*
@@ -225,13 +201,11 @@ export const NOTIFICATION_CATEGORY = {
 */
 
 export const PAGINATION = {
-
     DEFAULT_PAGE: 1,
 
     DEFAULT_PAGE_SIZE: 20,
 
     MAX_PAGE_SIZE: 100
-
 };
 
 /*
@@ -241,11 +215,9 @@ export const PAGINATION = {
 */
 
 export const THEME = {
-
     LIGHT: "light",
 
     DARK: "dark"
-
 };
 
 /*
@@ -255,7 +227,6 @@ export const THEME = {
 */
 
 export const STORAGE_KEYS = {
-
     AUTH: "tradepulse_auth",
 
     CART: "tradepulse_cart",
@@ -267,7 +238,6 @@ export const STORAGE_KEYS = {
     THEME: "tradepulse_theme",
 
     LANGUAGE: "tradepulse_language"
-
 };
 
 /*
@@ -277,7 +247,6 @@ export const STORAGE_KEYS = {
 */
 
 export const ROUTES = {
-
     HOME: "/",
 
     LOGIN: "/login",
@@ -299,5 +268,4 @@ export const ROUTES = {
     SETTINGS: "/settings",
 
     ADMIN: "/admin"
-
 };

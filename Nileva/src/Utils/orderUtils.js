@@ -11,22 +11,15 @@ import { ORDER_STATUS } from "./constants";
  * Example: TP-20260714-ABC12345
  */
 export const generateOrderNumber = () => {
-
     const date = new Date();
-
     const datePart =
         date.getFullYear().toString() +
         String(date.getMonth() + 1).padStart(2, "0") +
         String(date.getDate()).padStart(2, "0");
 
-    const randomPart =
-        Math.random()
-            .toString(36)
-            .substring(2, 10)
-            .toUpperCase();
+    const randomPart = Math.random().toString(36).substring(2, 10).toUpperCase();
 
     return `TP-${datePart}-${randomPart}`;
-
 };
 
 /*
@@ -34,51 +27,13 @@ export const generateOrderNumber = () => {
 | Order Totals
 |--------------------------------------------------------------------------
 */
-
-export const calculateOrderSubtotal = (
-    items = []
-) => {
-
-    return items.reduce(
-
-        (total, item) =>
-
-            total +
-
-            (Number(item.price || 0) *
-
-                Number(item.quantity || 0)),
-
-        0
-
-    );
-
+export const calculateOrderSubtotal = ( items = [] ) => {
+    return items.reduce((total, item) => 
+         total + (Number(item.price || 0) * Number(item.quantity || 0)), 0 );
 };
 
-export const calculateOrderTotal = ({
-
-    subtotal = 0,
-
-    shipping = 0,
-
-    tax = 0,
-
-    discount = 0
-
-}) => {
-
-    return (
-
-        subtotal +
-
-        shipping +
-
-        tax -
-
-        discount
-
-    );
-
+export const calculateOrderTotal = ({ subtotal = 0, shipping = 0, tax = 0, discount = 0 }) => {
+    return ( subtotal + shipping + tax - discount );
 };
 
 /*
@@ -87,21 +42,13 @@ export const calculateOrderTotal = ({
 |--------------------------------------------------------------------------
 */
 
-export const isCompleted = (status) =>
+export const isCompleted = (status) => status === ORDER_STATUS.DELIVERED;
 
-    status === ORDER_STATUS.DELIVERED;
+export const isCancelled = (status) => status === ORDER_STATUS.CANCELLED;
 
-export const isCancelled = (status) =>
+export const isPending = (status) => status === ORDER_STATUS.PENDING;
 
-    status === ORDER_STATUS.CANCELLED;
-
-export const isPending = (status) =>
-
-    status === ORDER_STATUS.PENDING;
-
-export const isProcessing = (status) =>
-
-    [
+export const isProcessing = (status) => [
         ORDER_STATUS.CONFIRMED,
         ORDER_STATUS.PROCESSING,
         ORDER_STATUS.PACKED,
@@ -116,58 +63,27 @@ export const isProcessing = (status) =>
 */
 
 const STATUS_FLOW = {
+    [ORDER_STATUS.PENDING]: [ ORDER_STATUS.CONFIRMED, ORDER_STATUS.CANCELLED ],
 
-    [ORDER_STATUS.PENDING]: [
-        ORDER_STATUS.CONFIRMED,
-        ORDER_STATUS.CANCELLED
-    ],
+    [ORDER_STATUS.CONFIRMED]: [ ORDER_STATUS.PROCESSING, ORDER_STATUS.CANCELLED ],
 
-    [ORDER_STATUS.CONFIRMED]: [
-        ORDER_STATUS.PROCESSING,
-        ORDER_STATUS.CANCELLED
-    ],
+    [ORDER_STATUS.PROCESSING]: [ ORDER_STATUS.PACKED, ORDER_STATUS.CANCELLED ],
 
-    [ORDER_STATUS.PROCESSING]: [
-        ORDER_STATUS.PACKED,
-        ORDER_STATUS.CANCELLED
-    ],
+    [ORDER_STATUS.PACKED]: [ ORDER_STATUS.SHIPPED ],
 
-    [ORDER_STATUS.PACKED]: [
-        ORDER_STATUS.SHIPPED
-    ],
+    [ORDER_STATUS.SHIPPED]: [ ORDER_STATUS.OUT_FOR_DELIVERY ],
 
-    [ORDER_STATUS.SHIPPED]: [
-        ORDER_STATUS.OUT_FOR_DELIVERY
-    ],
+    [ORDER_STATUS.OUT_FOR_DELIVERY]: [ ORDER_STATUS.DELIVERED ],
 
-    [ORDER_STATUS.OUT_FOR_DELIVERY]: [
-        ORDER_STATUS.DELIVERED
-    ],
-
-    [ORDER_STATUS.DELIVERED]: [
-        ORDER_STATUS.RETURNED
-    ],
+    [ORDER_STATUS.DELIVERED]: [ ORDER_STATUS.RETURNED ],
 
     [ORDER_STATUS.CANCELLED]: [],
 
     [ORDER_STATUS.RETURNED]: []
-
 };
 
-export const canTransitionTo = (
-
-    currentStatus,
-
-    nextStatus
-
-) => {
-
-    return (
-
-        STATUS_FLOW[currentStatus] || []
-
-    ).includes(nextStatus);
-
+export const canTransitionTo = ( currentStatus, nextStatus) => {
+    return ( STATUS_FLOW[currentStatus] || [] ).includes(nextStatus);
 };
 
 /*
@@ -176,26 +92,11 @@ export const canTransitionTo = (
 |--------------------------------------------------------------------------
 */
 
-export const estimateDeliveryDate = (
-
-    orderDate,
-
-    deliveryDays = 2
-
-) => {
-
+export const estimateDeliveryDate = ( orderDate, deliveryDays = 2 ) => {
     const date = new Date(orderDate);
-
-    date.setDate(
-
-        date.getDate() +
-
-        deliveryDays
-
-    );
+    date.setDate( date.getDate() + deliveryDays );
 
     return date;
-
 };
 
 /*
@@ -204,34 +105,16 @@ export const estimateDeliveryDate = (
 |--------------------------------------------------------------------------
 */
 
-export const splitOrdersByRetailer = (
-
-    items = []
-
-) => {
-
+export const splitOrdersByRetailer = ( items = []) => {
     return items.reduce(
-
         (groups, item) => {
-
             const retailerId = item.retailerId;
-
-            if (!groups[retailerId]) {
-
-                groups[retailerId] = [];
-
-            }
+            if (!groups[retailerId]) { groups[retailerId] = []; }
 
             groups[retailerId].push(item);
 
             return groups;
-
-        },
-
-        {}
-
-    );
-
+        }, {} );
 };
 
 /*
@@ -239,83 +122,25 @@ export const splitOrdersByRetailer = (
 | Order Summary
 |--------------------------------------------------------------------------
 */
-
-export const buildOrderSummary = (
-
-    order
-
-) => {
-
-    const subtotal =
-
-        calculateOrderSubtotal(
-
-            order.items
-
-        );
-
-    const total =
-
-        calculateOrderTotal({
-
+export const buildOrderSummary = ( order ) => {
+    const subtotal = calculateOrderSubtotal( order.items );
+    const total = calculateOrderTotal({
             subtotal,
-
-            shipping:
-
-                order.shipping || 0,
-
-            tax:
-
-                order.tax || 0,
-
-            discount:
-
-                order.discount || 0
-
+            shipping: order.shipping || 0,
+            tax: order.tax || 0,
+            discount: order.discount || 0
         });
 
     return {
-
-        orderNumber:
-
-            order.orderNumber,
-
+        orderNumber: order.orderNumber,
         subtotal,
-
-        shipping:
-
-            order.shipping || 0,
-
-        tax:
-
-            order.tax || 0,
-
-        discount:
-
-            order.discount || 0,
-
+        shipping: order.shipping || 0,
+        tax: order.tax || 0,
+        discount: order.discount || 0,
         total,
-
-        totalItems:
-
-            order.items.length,
-
-        totalQuantity:
-
-            order.items.reduce(
-
-                (sum, item) =>
-
-                    sum +
-
-                    Number(item.quantity || 0),
-
-                0
-
-            )
-
+        totalItems: order.items.length,
+        totalQuantity: order.items.reduce( (sum, item) => sum + Number(item.quantity || 0), 0 )
     };
-
 };
 
 /*
@@ -323,15 +148,8 @@ export const buildOrderSummary = (
 | Track Progress
 |--------------------------------------------------------------------------
 */
-
-export const getOrderProgress = (
-
-    status
-
-) => {
-
+export const getOrderProgress = ( status ) => {
     const progress = {
-
         [ORDER_STATUS.PENDING]: 10,
 
         [ORDER_STATUS.CONFIRMED]: 25,
@@ -349,9 +167,7 @@ export const getOrderProgress = (
         [ORDER_STATUS.CANCELLED]: 0,
 
         [ORDER_STATUS.RETURNED]: 100
-
     };
 
     return progress[status] || 0;
-
 };

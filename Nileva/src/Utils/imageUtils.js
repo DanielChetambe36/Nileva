@@ -28,28 +28,9 @@ export const DEFAULT_IMAGES = {
  * Returns image if available,
  * otherwise returns placeholder.
  */
-export const getImage = (
-
-    image,
-
-    fallback = DEFAULT_IMAGES.PRODUCT
-
-) => {
-
-    if (
-
-        !image ||
-
-        image.trim() === ""
-
-    ) {
-
-        return fallback;
-
-    }
-
+export const getImage = ( image, fallback = DEFAULT_IMAGES.PRODUCT ) => {
+    if (!image || image.trim() === "" ) { return fallback; }
     return image;
-
 };
 
 /*
@@ -62,34 +43,11 @@ export const getImage = (
  * Convert relative image paths
  * into absolute URLs.
  */
-export const normalizeImageUrl = (
-
-    image,
-
-    baseUrl = ""
-
-) => {
-
-    if (!image) {
-
-        return "";
-
-    }
-
-    if (
-
-        image.startsWith("http://") ||
-
-        image.startsWith("https://")
-
-    ) {
-
-        return image;
-
-    }
+export const normalizeImageUrl = ( image, baseUrl = "") => {
+    if (!image) { return ""; }
+    if ( image.startsWith("http://") || image.startsWith("https://") ) { return image; }
 
     return `${baseUrl}${image}`;
-
 };
 
 /*
@@ -97,51 +55,17 @@ export const normalizeImageUrl = (
 | Thumbnail
 |--------------------------------------------------------------------------
 */
-
-export const getThumbnail = (
-
-    image,
-
-    fallback = DEFAULT_IMAGES.PRODUCT
-
-) =>
-
-    getImage(image, fallback);
+export const getThumbnail = ( image, fallback = DEFAULT_IMAGES.PRODUCT ) => getImage(image, fallback);
 
 /*
 |--------------------------------------------------------------------------
 | Gallery
 |--------------------------------------------------------------------------
 */
+export const getGalleryImages = ( images = [], fallback = DEFAULT_IMAGES.PRODUCT ) => {
+    if ( !images || images.length === 0 ) { return [fallback]; }
 
-export const getGalleryImages = (
-
-    images = [],
-
-    fallback = DEFAULT_IMAGES.PRODUCT
-
-) => {
-
-    if (
-
-        !images ||
-
-        images.length === 0
-
-    ) {
-
-        return [fallback];
-
-    }
-
-    return images.map(
-
-        image =>
-
-            getImage(image, fallback)
-
-    );
-
+    return images.map( image => getImage(image, fallback));
 };
 
 /*
@@ -150,32 +74,12 @@ export const getGalleryImages = (
 |--------------------------------------------------------------------------
 */
 
-const ALLOWED_TYPES = [
+const ALLOWED_TYPES = [ "image/jpeg", "image/png", "image/webp", "image/gif" ];
 
-    "image/jpeg",
-
-    "image/png",
-
-    "image/webp",
-
-    "image/gif"
-
-];
-
-export const isValidImageType = (
-
-    file
-
-) => {
-
-    if (!file) {
-
-        return false;
-
-    }
+export const isValidImageType = ( file ) => {
+    if (!file) { return false; }
 
     return ALLOWED_TYPES.includes(file.type);
-
 };
 
 /*
@@ -184,30 +88,11 @@ export const isValidImageType = (
 |--------------------------------------------------------------------------
 */
 
-export const isValidImageSize = (
-
-    file,
-
-    maxSizeMB = 5
-
-) => {
-
-    if (!file) {
-
-        return false;
-
-    }
-
-    const maxBytes =
-
-        maxSizeMB *
-
-        1024 *
-
-        1024;
+export const isValidImageSize = ( file, maxSizeMB = 5 ) => {
+    if (!file) { return false; }
+    const maxBytes = maxSizeMB * 1024 * 1024;
 
     return file.size <= maxBytes;
-
 };
 
 /*
@@ -216,30 +101,12 @@ export const isValidImageSize = (
 |--------------------------------------------------------------------------
 */
 
-export const validateImageUpload = (
-
-    file
-
-) => {
-
+export const validateImageUpload = ( file ) => {
     return {
-
-        validType:
-
-            isValidImageType(file),
-
-        validSize:
-
-            isValidImageSize(file),
-
-        valid:
-
-            isValidImageType(file) &&
-
-            isValidImageSize(file)
-
+        validType: isValidImageType(file),
+        validSize: isValidImageSize(file),
+        valid: isValidImageType(file) && isValidImageSize(file)
     };
-
 };
 
 /*
@@ -248,20 +115,8 @@ export const validateImageUpload = (
 |--------------------------------------------------------------------------
 */
 
-export const getImageExtension = (
-
-    filename = ""
-
-) => {
-
-    return filename
-
-        .split(".")
-
-        .pop()
-
-        .toLowerCase();
-
+export const getImageExtension = ( filename = "" ) => {
+    return filename.split(".").pop().toLowerCase();
 };
 
 /*
@@ -269,19 +124,8 @@ export const getImageExtension = (
 | File Name
 |--------------------------------------------------------------------------
 */
-
-export const getImageName = (
-
-    path = ""
-
-) => {
-
-    return path
-
-        .split("/")
-
-        .pop();
-
+export const getImageName = ( path = "" ) => {
+    return path.split("/").pop();
 };
 
 /*
@@ -289,31 +133,10 @@ export const getImageName = (
 | Summary
 |--------------------------------------------------------------------------
 */
-
-export const buildImageSummary = (
-
-    images = []
-
-) => {
-
+export const buildImageSummary = ( images = [] ) => {
     return {
-
-        totalImages:
-
-            images.length,
-
-        validImages:
-
-            images.filter(Boolean).length,
-
-        missingImages:
-
-            images.filter(
-
-                image => !image
-
-            ).length
-
+        totalImages: images.length,
+        validImages: images.filter(Boolean).length,
+        missingImages: images.filter( image => !image ).length
     };
-
 };

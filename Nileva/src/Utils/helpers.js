@@ -7,13 +7,7 @@
 /**
  * Pause execution
  */
-export const sleep = (ms) =>
-
-    new Promise((resolve) =>
-
-        setTimeout(resolve, ms)
-
-    );
+export const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms) );
 
 /*
 |--------------------------------------------------------------------------
@@ -25,30 +19,12 @@ export const sleep = (ms) =>
  * Delay function execution until
  * user stops calling it.
  */
-export const debounce = (
-
-    callback,
-
-    delay = 500
-
-) => {
-
+export const debounce = (callback, delay = 500 ) => {
     let timer;
-
     return (...args) => {
-
         clearTimeout(timer);
-
-        timer = setTimeout(
-
-            () => callback(...args),
-
-            delay
-
-        );
-
+        timer = setTimeout( () => callback(...args), delay );
     };
-
 };
 
 /*
@@ -61,32 +37,14 @@ export const debounce = (
  * Execute once within
  * specified interval.
  */
-export const throttle = (
-
-    callback,
-
-    delay = 500
-
-) => {
-
+export const throttle = ( callback, delay = 500 ) => {
     let waiting = false;
-
     return (...args) => {
-
         if (waiting) return;
-
         callback(...args);
-
         waiting = true;
-
-        setTimeout(() => {
-
-            waiting = false;
-
-        }, delay);
-
+        setTimeout(() => {waiting = false; }, delay);
     };
-
 };
 
 /*
@@ -98,92 +56,42 @@ export const throttle = (
 /**
  * Generate random ID
  */
-export const generateId = (
-
-    prefix = ""
-
-) =>
-
-    `${prefix}${Date.now()}${Math.floor(
-
-        Math.random() * 10000
-
-    )}`;
+export const generateId = (prefix = "") =>
+    `${prefix}${Date.now()}${Math.floor( Math.random() * 10000)}`;
 
 /*
 |--------------------------------------------------------------------------
 | Deep Clone
 |--------------------------------------------------------------------------
 */
-
-export const deepClone = (value) =>
-
-    structuredClone(value);
+export const deepClone = (value) => structuredClone(value);
 
 /*
 |--------------------------------------------------------------------------
 | Group By
 |--------------------------------------------------------------------------
 */
-
-export const groupBy = (
-
-    array,
-
-    key
-
-) =>
-
+export const groupBy = ( array, key ) =>
     array.reduce((groups, item) => {
-
         const value = item[key];
-
-        groups[value] =
-
-            groups[value] || [];
-
+        groups[value] = groups[value] || [];
         groups[value].push(item);
 
-        return groups;
-
-    }, {});
+        return groups; }, {});
 
 /*
 |--------------------------------------------------------------------------
 | Sort By
 |--------------------------------------------------------------------------
 */
-
-export const sortBy = (
-
-    array,
-
-    key,
-
-    order = "asc"
-
-) => {
-
+export const sortBy = ( array, key, order = "asc" ) => {
     return [...array].sort((a, b) => {
-
         if (order === "asc") {
-
-            return a[key] > b[key]
-
-                ? 1
-
-                : -1;
-
+            return a[key] > b[key] ? 1 : -1;
         }
 
-        return a[key] < b[key]
-
-            ? 1
-
-            : -1;
-
+        return a[key] < b[key] ? 1 : -1;
     });
-
 };
 
 /*
@@ -191,29 +99,10 @@ export const sortBy = (
 | Unique
 |--------------------------------------------------------------------------
 */
-
-export const unique = (
-
-    array,
-
-    key
-
-) =>
-
+export const unique = ( array, key ) =>
     [...new Map(
-
         array.map(
-
-            item => [
-
-                item[key],
-
-                item
-
-            ]
-
-        )
-
+            item => [ item[key], item ] )
     ).values()];
 
 /*
@@ -221,24 +110,8 @@ export const unique = (
 | Random Item
 |--------------------------------------------------------------------------
 */
-
-export const randomItem = (
-
-    array = []
-
-) =>
-
-    array[
-
-        Math.floor(
-
-            Math.random() *
-
-            array.length
-
-        )
-
-    ];
+export const randomItem = ( array = [] ) => array[
+        Math.floor(Math.random() * array.length ) ];
 
 /*
 |--------------------------------------------------------------------------
@@ -246,42 +119,14 @@ export const randomItem = (
 |--------------------------------------------------------------------------
 */
 
-export const chunk = (
-
-    array,
-
-    size
-
-) => {
-
+export const chunk = ( array, size ) => {
     const chunks = [];
 
-    for (
-
-        let i = 0;
-
-        i < array.length;
-
-        i += size
-
-    ) {
-
-        chunks.push(
-
-            array.slice(
-
-                i,
-
-                i + size
-
-            )
-
-        );
-
+    for ( let i = 0; i < array.length; i += size ) {
+        chunks.push( array.slice( i, i + size ) );
     }
 
     return chunks;
-
 };
 
 /*
@@ -291,23 +136,13 @@ export const chunk = (
 */
 
 export const removeEmpty = (obj) =>
-
     Object.fromEntries(
-
         Object.entries(obj)
-
-            .filter(
-
-                ([, value]) =>
-
+            .filter( ([, value]) =>
                     value !== null &&
-
                     value !== undefined &&
-
                     value !== ""
-
             )
-
     );
 
 /*
@@ -315,29 +150,16 @@ export const removeEmpty = (obj) =>
 | Is Empty
 |--------------------------------------------------------------------------
 */
-
 export const isEmpty = (value) => {
-
-    if (value == null) {
-
-        return true;
-
-    }
-
+    if (value == null) { return true; }
     if (Array.isArray(value)) {
-
         return value.length === 0;
-
     }
-
     if (typeof value === "object") {
-
         return Object.keys(value).length === 0;
-
     }
 
     return String(value).trim() === "";
-
 };
 
 /*
@@ -346,30 +168,5 @@ export const isEmpty = (value) => {
 |--------------------------------------------------------------------------
 */
 
-export const range = (
-
-    start,
-
-    end
-
-) =>
-
-    Array.from(
-
-        {
-
-            length:
-
-                end -
-
-                start +
-
-                1
-
-        },
-
-        (_, index) =>
-
-            start + index
-
-    );
+export const range = ( start, end ) =>
+    Array.from( { length: end - start + 1 }, (_, index) => start + index);

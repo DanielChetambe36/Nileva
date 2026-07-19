@@ -10,7 +10,6 @@
 export const calculateItemTotal = (item) => {
     const price = Number(item.price || 0);
     const quantity = Number(item.quantity || 0);
-
     return price * quantity;
 };
 
@@ -24,10 +23,7 @@ export const calculateItemTotal = (item) => {
  * Calculate subtotal for all cart items.
  */
 export const calculateSubtotal = (items = []) => {
-    return items.reduce(
-        (total, item) => total + calculateItemTotal(item),
-        0
-    );
+    return items.reduce((total, item) => total + calculateItemTotal(item), 0 );
 };
 
 /*
@@ -40,10 +36,7 @@ export const calculateSubtotal = (items = []) => {
  * Total quantity across all items.
  */
 export const calculateTotalQuantity = (items = []) => {
-    return items.reduce(
-        (total, item) => total + Number(item.quantity || 0),
-        0
-    );
+    return items.reduce((total, item) => total + Number(item.quantity || 0), 0);
 };
 
 /*
@@ -65,10 +58,7 @@ export const calculateUniqueProducts = (items = []) => {
 |--------------------------------------------------------------------------
 */
 
-export const calculateTax = (
-    subtotal,
-    taxRate = 16
-) => {
+export const calculateTax = ( subtotal, taxRate = 1 ) => {
     return subtotal * (taxRate / 100);
 };
 
@@ -78,14 +68,8 @@ export const calculateTax = (
 |--------------------------------------------------------------------------
 */
 
-export const calculateShippingFee = (
-    items = [],
-    defaultFee = 0
-) => {
-    if (items.length === 0) {
-        return 0;
-    }
-
+export const calculateShippingFee = ( items = [], defaultFee = 0 ) => {
+    if (items.length === 0) { return 0; }
     return defaultFee;
 };
 
@@ -95,10 +79,7 @@ export const calculateShippingFee = (
 |--------------------------------------------------------------------------
 */
 
-export const calculateDiscount = (
-    subtotal,
-    discountPercent = 0
-) => {
+export const calculateDiscount = ( subtotal, discountPercent = 0 ) => {
     return subtotal * (discountPercent / 100);
 };
 
@@ -108,18 +89,8 @@ export const calculateDiscount = (
 |--------------------------------------------------------------------------
 */
 
-export const calculateGrandTotal = ({
-    subtotal = 0,
-    shipping = 0,
-    tax = 0,
-    discount = 0
-}) => {
-    return (
-        subtotal +
-        shipping +
-        tax -
-        discount
-    );
+export const calculateGrandTotal = ({ subtotal = 0, shipping = 0, tax = 0, discount = 0 }) => {
+    return ( subtotal + shipping + tax - discount );
 };
 
 /*
@@ -128,26 +99,15 @@ export const calculateGrandTotal = ({
 |--------------------------------------------------------------------------
 */
 
-export const groupCartByRetailer = (
-    items = []
-) => {
-
+export const groupCartByRetailer = ( items = [] ) => {
     return items.reduce((groups, item) => {
-
         const retailerId = item.retailerId;
-
-        if (!groups[retailerId]) {
-
-            groups[retailerId] = [];
-
-        }
+        if (!groups[retailerId]) { groups[retailerId] = []; }
 
         groups[retailerId].push(item);
 
         return groups;
-
     }, {});
-
 };
 
 /*
@@ -156,14 +116,8 @@ export const groupCartByRetailer = (
 |--------------------------------------------------------------------------
 */
 
-export const hasOutOfStockItems = (
-    items = []
-) => {
-
-    return items.some(
-        item =>
-            item.quantity >
-            item.availableStock
+export const hasOutOfStockItems = ( items = [] ) => {
+    return items.some( item => item.quantity > item.availableStock
     );
 
 };
@@ -174,15 +128,8 @@ export const hasOutOfStockItems = (
 |--------------------------------------------------------------------------
 */
 
-export const canCheckout = (
-    items = []
-) => {
-
-    if (items.length === 0) {
-
-        return false;
-
-    }
+export const canCheckout = ( items = []) => {
+    if (items.length === 0) { return false; }
 
     return !hasOutOfStockItems(items);
 
@@ -194,72 +141,22 @@ export const canCheckout = (
 |--------------------------------------------------------------------------
 */
 
-export const buildCartSummary = (
-    items = [],
-    {
-        taxRate = 16,
-        shippingFee = 0,
-        discountPercent = 0
-    } = {}
-) => {
+export const buildCartSummary = ( 
+    items = [], {taxRate = 16, shippingFee = 0, discountPercent = 0 } = {} ) => {
 
-    const subtotal =
-        calculateSubtotal(items);
+    const subtotal = calculateSubtotal(items);
 
-    const tax =
-        calculateTax(
-            subtotal,
-            taxRate
-        );
+    const tax = calculateTax( subtotal, taxRate );
 
-    const discount =
-        calculateDiscount(
-            subtotal,
-            discountPercent
-        );
+    const discount = calculateDiscount( subtotal, discountPercent );
 
-    const shipping =
-        calculateShippingFee(
-            items,
-            shippingFee
-        );
+    const shipping = calculateShippingFee( items, shippingFee );
 
-    const total =
-        calculateGrandTotal({
+    const total = calculateGrandTotal({ subtotal, shipping, tax, discount });
 
-            subtotal,
-
-            shipping,
-
-            tax,
-
-            discount
-
-        });
-
-    return {
-
-        items,
-
-        subtotal,
-
-        tax,
-
-        shipping,
-
-        discount,
-
-        total,
-
-        totalQuantity:
-            calculateTotalQuantity(items),
-
-        uniqueProducts:
-            calculateUniqueProducts(items),
-
-        checkoutReady:
-            canCheckout(items)
-
+    return { items, subtotal, tax, shipping, discount, total, 
+        totalQuantity: calculateTotalQuantity(items),
+        uniqueProducts: calculateUniqueProducts(items),
+        checkoutReady: canCheckout(items)
     };
-
 };

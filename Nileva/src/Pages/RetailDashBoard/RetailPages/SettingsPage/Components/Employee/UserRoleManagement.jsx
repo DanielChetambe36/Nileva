@@ -105,7 +105,7 @@ export default function RoleManagement() {
                                                 {emp.image ? (
                                                 <img
                                                     src={emp.image}
-                                                    alt={emp.name}
+                                                    alt={emp.name.charAt(0)}
                                                     className="employee-avatar"
                                                 />
                                             ) : (

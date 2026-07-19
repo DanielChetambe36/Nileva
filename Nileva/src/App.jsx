@@ -30,19 +30,21 @@ import SettingsPage from "./Pages/RetailDashBoard/RetailPages/SettingsPage/Setti
 import SupplierOffers from "./Pages/RetailDashBoard/RetailPages/SupplierOffers/SupplierOffers.jsx";
 import AdminPortal from "./Pages/Admin/AdminPortal.jsx";
 import ShopBrowsingPage from "./Pages/ShopBrowsing/ShopBrowsingPage.jsx";
+import ProtectedRoute from "./routes/ProtectedRoute.jsx";
 import "./App.css"
 function App() {
   return (
     <BrowserRouter>
         <Routes>
-          <Route path="/" element={<TradePulseStore/>} />
+          <Route path="/" element={ <TradePulseStore/> } />
+          <Route path="/acount" element={<TradePulseStore />} />
           <Route path="/product/:id" element={<ProductDetailPage />} />
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/shop" element={<ShopPage />} />
-          <Route path="/notification" element={<MessagePage />} />
-          <Route path="/wishlist" element={<WishList/>} />
+          <Route path="/notification" element={<ProtectedRoute> <MessagePage /> </ProtectedRoute>} />
+          <Route path="/wishlist" element={ <ProtectedRoute> <WishList/> </ProtectedRoute>} />
           <Route path="/cart" element={<CartPage />} />
-          <Route path="/orders" element={<Orders />} />
+          <Route path="/orders" element={ <ProtectedRoute> <Orders /> </ProtectedRoute>} />
           <Route path="/agent" element={<AIShopper />} />
           <Route path="/services" element={<ServicePage />} />
           <Route path="/deals" element={<DealsPage />} />
@@ -51,7 +53,7 @@ function App() {
           <Route path="/home" element={<SupplierOffers />} />
           <Route path="/orderPage" element={<OrderTrack />} />
           <Route path="/login" element={<Login />} />
-          <Route path="/profile" element={<TradePulseProfile />} />
+          <Route path="/profile" element={<TradePulseProfile />}></Route>
           <Route path="/editProfile" element={<EditProfile />} />
           <Route path="/help" element={<HelpPage />} />
           <Route path="/analytics" element={<ReportsPage />} />

@@ -72,7 +72,7 @@ class ApiClient {
     });
   }
 
-  delete(endpoint) {
+  delete(endpoint) { 
     return this.request(endpoint, {
       method: "DELETE",
     });
