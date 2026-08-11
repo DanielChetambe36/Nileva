@@ -10,33 +10,32 @@ const selectCartState = (state) => state.cart;
 
 /*
 |--------------------------------------------------------------------------
-| Basic Selectors
+| Basic State
 |--------------------------------------------------------------------------
 */
 
-export const selectShops = (state) =>
-  selectCartState(state).shops;
+export const selectCart = selectCartState;
 
-export const selectSubtotal = (state) =>
-  selectCartState(state).subtotal;
+export const selectShops = (state) => selectCartState(state).shops ?? [];
 
-export const selectTaxes = (state) =>
-  selectCartState(state).taxes;
+export const selectSubtotal = (state) => selectCartState(state).subtotal ?? 0;
+
+export const selectTaxes = (state) => selectCartState(state).taxes ?? 0;
 
 export const selectShippingFee = (state) =>
-  selectCartState(state).shippingFee;
+  selectCartState(state).shippingFee ?? 0;
 
 export const selectDiscount = (state) =>
-  selectCartState(state).discount;
+  selectCartState(state).discount ?? 0;
 
 export const selectCoupon = (state) =>
   selectCartState(state).coupon;
 
 export const selectGrandTotal = (state) =>
-  selectCartState(state).grandTotal;
+  selectCartState(state).grandTotal ?? 0;
 
 export const selectTotalItems = (state) =>
-  selectCartState(state).totalItems;
+  selectCartState(state).totalItems ?? 0;
 
 export const selectCartLoading = (state) =>
   selectCartState(state).loading;
@@ -46,142 +45,241 @@ export const selectCartError = (state) =>
 
 /*
 |--------------------------------------------------------------------------
-| Derived Selectors
+| Server State
 |--------------------------------------------------------------------------
 */
 
-/**
- * Number of shops in the cart
- */
+export const selectLastSynced = (state) =>
+  selectCartState(state).lastSynced;
+
+export const selectSyncStatus = (state) =>
+  selectCartState(state).syncStatus;
+
+export const selectInventoryValidated = (state) =>
+  selectCartState(state).inventoryValidated;
+
+export const selectShippingEstimate = (state) =>
+  selectCartState(state).shippingEstimate;
+
+/*
+|--------------------------------------------------------------------------
+| Derived Collections
+|--------------------------------------------------------------------------
+*/
+
 export const selectShopCount = createSelector(
   [selectShops],
   (shops) => shops.length
 );
 
-/**
- * Flatten all cart items
- */
 export const selectCartItems = createSelector(
   [selectShops],
-  (shops) => shops.flatMap((shop) => shop.items)
+  (shops) =>
+    shops.flatMap((shop) => shop.items ?? [])
 );
 
-/**
- * Total number of unique cart items
- */
 export const selectUniqueItemCount = createSelector(
   [selectCartItems],
   (items) => items.length
 );
 
-/**
- * Check if the cart is empty
- */
+export const selectTotalQuantity = createSelector(
+  [selectCartItems],
+  (items) =>
+    items.reduce(
+      (sum, item) => sum + item.quantity,
+      0
+    )
+);
+
 export const selectIsCartEmpty = createSelector(
   [selectCartItems],
   (items) => items.length === 0
 );
 
-/**
- * Find a shop by ID
- */
+/*
+|--------------------------------------------------------------------------
+| Price Calculations
+|--------------------------------------------------------------------------
+*/
+
+export const selectAverageItemPrice =
+  createSelector(
+    [selectCartItems],
+    (items) => {
+      if (!items.length) return 0;
+
+      const total = items.reduce(
+        (sum, item) =>
+          sum + item.price * item.quantity,
+        0
+      );
+
+      const qty = items.reduce(
+        (sum, item) => sum + item.quantity,
+        0
+      );
+
+      return qty ? total / qty : 0;
+    }
+  );
+
+export const selectSavings = createSelector(
+  [selectDiscount],
+  (discount) => discount
+);
+
+/*
+|--------------------------------------------------------------------------
+| Shop Helpers
+|--------------------------------------------------------------------------
+*/
+
 export const selectShopById = (shopId) =>
-  createSelector([selectShops], (shops) =>
-    shops.find((shop) => shop.shopId === shopId)
+  createSelector(
+    [selectShops],
+    (shops) =>
+      shops.find(
+        (shop) => shop.shopId === shopId
+      )
   );
 
-/**
- * Get all items for a shop
- */
 export const selectItemsByShop = (shopId) =>
-  createSelector([selectShops], (shops) => {
-    const shop = shops.find((s) => s.shopId === shopId);
+  createSelector(
+    [selectShopById(shopId)],
+    (shop) => shop?.items ?? []
+  );
 
-    return shop ? shop.items : [];
-  });
-
-/**
- * Shop subtotal
- */
 export const selectShopSubtotal = (shopId) =>
-  createSelector([selectShops], (shops) => {
-    const shop = shops.find((s) => s.shopId === shopId);
-
-    return shop ? shop.subtotal : 0;
-  });
-
-/**
- * Find a cart item by its ID
- */
-export const selectCartItemById = (cartItemId) =>
-  createSelector([selectCartItems], (items) =>
-    items.find((item) => item.cartItemId === cartItemId)
+  createSelector(
+    [selectShopById(shopId)],
+    (shop) => shop?.subtotal ?? 0
   );
 
-/**
- * Check if a product is already in the cart
- */
-export const selectIsProductInCart = (
-  productId,
-  sellerId,
-  variantId
-) =>
-  createSelector([selectCartItems], (items) =>
-    items.some(
-      (item) =>
-        item.productId === productId &&
-        item.sellerId === sellerId &&
-        item.variant?.id === variantId
-    )
+export const selectShopItemCount = (shopId) =>
+  createSelector(
+    [selectItemsByShop(shopId)],
+    (items) =>
+      items.reduce(
+        (sum, item) => sum + item.quantity,
+        0
+      )
   );
 
-/**
- * Total quantity of a specific product
- */
-export const selectProductQuantity = (
-  productId,
-  sellerId,
-  variantId
-) =>
-  createSelector([selectCartItems], (items) => {
-    const item = items.find(
-      (cartItem) =>
-        cartItem.productId === productId &&
-        cartItem.sellerId === sellerId &&
-        cartItem.variant?.id === variantId
+/*
+|--------------------------------------------------------------------------
+| Item Helpers
+|--------------------------------------------------------------------------
+*/
+
+export const selectCartItemById =
+  (cartItemId) =>
+    createSelector(
+      [selectCartItems],
+      (items) =>
+        items.find(
+          (item) =>
+            item.cartItemId === cartItemId
+        )
     );
 
-    return item ? item.quantity : 0;
-  });
+export const selectIsProductInCart =
+  (productId, sellerId, variantId) =>
+    createSelector(
+      [selectCartItems],
+      (items) =>
+        items.some(
+          (item) =>
+            item.productId === productId &&
+            item.sellerId === sellerId &&
+            item.variant?.id === variantId
+        )
+    );
 
-/**
- * Cart summary
- */
-export const selectCartSummary = createSelector(
-  [
-    selectSubtotal,
-    selectTaxes,
-    selectShippingFee,
-    selectDiscount,
-    selectGrandTotal,
-    selectTotalItems,
-    selectShopCount,
-  ],
-  (
-    subtotal,
-    taxes,
-    shippingFee,
-    discount,
-    grandTotal,
-    totalItems,
-    shopCount
-  ) => ({
-    subtotal,
-    taxes,
-    shippingFee,
-    discount,
-    grandTotal,
-    totalItems,
-    shopCount,
-  })
+export const selectProductQuantity =
+  (productId, sellerId, variantId) =>
+    createSelector(
+      [selectCartItems],
+      (items) => {
+        const item = items.find(
+          (cartItem) =>
+            cartItem.productId === productId &&
+            cartItem.sellerId === sellerId &&
+            cartItem.variant?.id === variantId
+        );
+
+        return item?.quantity ?? 0;
+      }
+    );
+
+/*
+|--------------------------------------------------------------------------
+| Analytics
+|--------------------------------------------------------------------------
+*/
+
+export const selectMostExpensiveItem =
+  createSelector(
+    [selectCartItems],
+    (items) =>
+      items.reduce(
+        (max, item) =>
+          !max ||
+          item.price > max.price
+            ? item
+            : max,
+        null
+      )
+  );
+
+export const selectCartValue = createSelector(
+  [selectCartItems],
+  (items) =>
+    items.reduce(
+      (sum, item) =>
+        sum + item.price * item.quantity,
+      0
+    )
 );
+
+/*
+|--------------------------------------------------------------------------
+| Summary
+|--------------------------------------------------------------------------
+*/
+
+export const selectCartSummary =
+  createSelector(
+    [
+      selectSubtotal,
+      selectTaxes,
+      selectShippingFee,
+      selectDiscount,
+      selectGrandTotal,
+      selectTotalItems,
+      selectShopCount,
+      selectUniqueItemCount,
+      selectTotalQuantity,
+    ],
+    (
+      subtotal,
+      taxes,
+      shippingFee,
+      discount,
+      grandTotal,
+      totalItems,
+      shopCount,
+      uniqueItems,
+      totalQuantity
+    ) => ({
+      subtotal,
+      taxes,
+      shippingFee,
+      discount,
+      grandTotal,
+      totalItems,
+      shopCount,
+      uniqueItems,
+      totalQuantity,
+    })
+  );

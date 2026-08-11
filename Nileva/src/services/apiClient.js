@@ -1,32 +1,21 @@
 const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL ||
-  "http://localhost:8080/api";
+  import.meta.env.VITE_API_BASE_URL || "http://localhost:8081/api";
 
 class ApiClient {
-  constructor() {
-    this.baseURL = API_BASE_URL;
-  }
+  constructor() { this.baseURL = API_BASE_URL; }
 
-  getToken() {
-    return localStorage.getItem("accessToken");
-  }
+  getToken() { return localStorage.getItem("accessToken"); }
 
   async request(endpoint, options = {}) {
     const token = this.getToken();
-
     const response = await fetch(
       `${this.baseURL}${endpoint}`,
       {
         headers: {
           "Content-Type": "application/json",
-
-          ...(token && {
-            Authorization: `Bearer ${token}`,
-          }),
-
+          ...(token && { Authorization: `Bearer ${token}`, }),
           ...options.headers,
         },
-
         ...options,
       }
     );
@@ -34,7 +23,6 @@ class ApiClient {
     if (!response.ok) {
       const error =
         await response.json().catch(() => ({}));
-
       throw new Error(
         error.message || "Request failed."
       );

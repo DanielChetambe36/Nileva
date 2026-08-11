@@ -1,107 +1,329 @@
-const BASE_URL = "http://localhost:8080/api/products";
+// src/redux/product/productAPI.js
+
+import apiClient from "../../services/apiClient";
+
+const BASE_URL = "/products";
+
+/* ============================================================
+   PRODUCER PRODUCT MANAGEMENT
+   (Producer/Admin Only)
+============================================================ */
 
 /**
- * Fetch all products
+ * Create Product
  */
-export const getProducts = async () => {
-  const response = await fetch(BASE_URL);
-
-  if (!response.ok) {
-    throw new Error("Failed to fetch products.");
-  }
-
-  return response.json();
+export const createProductAPI = async (productData) => {
+  const { data } = await apiClient.post(BASE_URL, productData);
+  return data;
 };
 
 /**
- * Fetch product by ID
+ * Update Product
  */
-export const getProductById = async (id) => {
-  const response = await fetch(`${BASE_URL}/${id}`);
-
-  if (!response.ok) {
-    throw new Error("Product not found.");
-  }
-
-  return response.json();
-};
-
-/**
- * Search products
- */
-export const searchProducts = async (keyword) => {
-  const response = await fetch(
-    `${BASE_URL}/search?keyword=${encodeURIComponent(keyword)}`
+export const updateProductAPI = async (productId, productData) => {
+  const { data } = await apiClient.put(
+    `${BASE_URL}/${productId}`,
+    productData
   );
 
-  if (!response.ok) {
-    throw new Error("Search failed.");
-  }
-
-  return response.json();
+  return data;
 };
 
 /**
- * Fetch categories
+ * Delete Product
  */
-export const getCategories = async () => {
-  const response = await fetch(`${BASE_URL}/categories`);
-
-  if (!response.ok) {
-    throw new Error("Failed to load categories.");
-  }
-
-  return response.json();
+export const deleteProductAPI = async (productId) => {
+  const { data } = await apiClient.delete(`${BASE_URL}/${productId}`);
+  return data;
 };
 
 /**
- * Fetch brands
+ * Publish Product
  */
-export const getBrands = async () => {
-  const response = await fetch(`${BASE_URL}/brands`);
+export const publishProductAPI = async (productId) => {
+  const { data } = await apiClient.patch(
+    `${BASE_URL}/${productId}/publish`
+  );
 
-  if (!response.ok) {
-    throw new Error("Failed to load brands.");
-  }
-
-  return response.json();
+  return data;
 };
 
 /**
- * Featured products
+ * Archive Product
  */
-export const getFeaturedProducts = async () => {
-  const response = await fetch(`${BASE_URL}/featured`);
+export const archiveProductAPI = async (productId) => {
+  const { data } = await apiClient.patch(
+    `${BASE_URL}/${productId}/archive`
+  );
 
-  if (!response.ok) {
-    throw new Error("Failed to fetch featured products.");
-  }
-
-  return response.json();
+  return data;
 };
 
 /**
- * Trending products
+ * Upload Product Images
  */
-export const getTrendingProducts = async () => {
-  const response = await fetch(`${BASE_URL}/trending`);
+export const uploadProductImagesAPI = async (
+  productId,
+  formData
+) => {
+  const { data } = await apiClient.post(
+    `${BASE_URL}/${productId}/images`,
+    formData,
+    {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    }
+  );
 
-  if (!response.ok) {
-    throw new Error("Failed to fetch trending products.");
-  }
-
-  return response.json();
+  return data;
 };
 
 /**
- * Recommended products
+ * Delete Product Image
  */
-export const getRecommendedProducts = async () => {
-  const response = await fetch(`${BASE_URL}/recommended`);
+export const deleteProductImageAPI = async (
+  productId,
+  imageId
+) => {
+  const { data } = await apiClient.delete(
+    `${BASE_URL}/${productId}/images/${imageId}`
+  );
 
-  if (!response.ok) {
-    throw new Error("Failed to fetch recommendations.");
-  }
+  return data;
+};
 
-  return response.json();
+/**
+ * Producer Products
+ */
+export const getMyProductsAPI = async () => {
+  const { data } = await apiClient.get(
+    `${BASE_URL}/my-products`
+  );
+
+  return data;
+};
+
+/* ============================================================
+   PRODUCT DISCOVERY
+   (Everyone)
+============================================================ */
+
+/**
+ * Browse Products
+ */
+export const getProductsAPI = async (params = {}) => {
+  const { data } = await apiClient.get(BASE_URL, {
+    params,
+  });
+
+  return data;
+};
+
+/**
+ * Product Details
+ */
+export const getProductByIdAPI = async (productId) => {
+  const { data } = await apiClient.get(
+    `${BASE_URL}/${productId}`
+  );
+
+  return data;
+};
+
+/**
+ * Search Products
+ */
+export const searchProductsAPI = async (keyword) => {
+  const { data } = await apiClient.get(
+    `${BASE_URL}/search`,
+    {
+      params: {
+        keyword,
+      },
+    }
+  );
+
+  return data;
+};
+
+/**
+ * Featured Products
+ */
+export const getFeaturedProductsAPI = async () => {
+  const { data } = await apiClient.get(
+    `${BASE_URL}/featured`
+  );
+
+  return data;
+};
+
+/**
+ * Trending Products
+ */
+export const getTrendingProductsAPI = async () => {
+  const { data } = await apiClient.get(
+    `${BASE_URL}/trending`
+  );
+
+  return data;
+};
+
+/**
+ * Recommended Products
+ */
+export const getRecommendedProductsAPI = async () => {
+  const { data } = await apiClient.get(
+    `${BASE_URL}/recommended`
+  );
+
+  return data;
+};
+
+/**
+ * New Arrivals
+ */
+export const getNewArrivalsAPI = async () => {
+  const { data } = await apiClient.get(
+    `${BASE_URL}/new-arrivals`
+  );
+
+  return data;
+};
+
+/**
+ * Product Categories
+ */
+export const getCategoriesAPI = async () => {
+  const { data } = await apiClient.get(
+    `${BASE_URL}/categories`
+  );
+
+  return data;
+};
+
+/**
+ * Product Brands
+ */
+export const getBrandsAPI = async () => {
+  const { data } = await apiClient.get(
+    `${BASE_URL}/brands`
+  );
+
+  return data;
+};
+
+/**
+ * Products by Category
+ */
+export const getProductsByCategoryAPI = async (
+  categoryId
+) => {
+  const { data } = await apiClient.get(
+    `${BASE_URL}/category/${categoryId}`
+  );
+
+  return data;
+};
+
+/**
+ * Products by Brand
+ */
+export const getProductsByBrandAPI = async (
+  brandId
+) => {
+  const { data } = await apiClient.get(
+    `${BASE_URL}/brand/${brandId}`
+  );
+
+  return data;
+};
+
+/**
+ * Lookup Product by Barcode
+ */
+export const getProductByBarcodeAPI = async (
+  barcode
+) => {
+  const { data } = await apiClient.get(
+    `${BASE_URL}/barcode/${barcode}`
+  );
+
+  return data;
+};
+
+/**
+ * Lookup Product by SKU
+ */
+export const getProductBySkuAPI = async (sku) => {
+  const { data } = await apiClient.get(
+    `${BASE_URL}/sku/${sku}`
+  );
+
+  return data;
+};
+
+/**
+ * Similar Products
+ */
+export const getSimilarProductsAPI = async (
+  productId
+) => {
+  const { data } = await apiClient.get(
+    `${BASE_URL}/${productId}/similar`
+  );
+
+  return data;
+};
+
+/**
+ * Product Reviews
+ */
+export const getProductReviewsAPI = async (
+  productId
+) => {
+  const { data } = await apiClient.get(
+    `${BASE_URL}/${productId}/reviews`
+  );
+
+  return data;
+};
+
+/**
+ * Product Rating
+ */
+export const getProductRatingAPI = async (
+  productId
+) => {
+  const { data } = await apiClient.get(
+    `${BASE_URL}/${productId}/rating`
+  );
+
+  return data;
+};
+
+/**
+ * Product Specifications
+ */
+export const getProductSpecificationsAPI = async (
+  productId
+) => {
+  const { data } = await apiClient.get(
+    `${BASE_URL}/${productId}/specifications`
+  );
+
+  return data;
+};
+
+/**
+ * Product Images
+ */
+export const getProductImagesAPI = async (
+  productId
+) => {
+  const { data } = await apiClient.get(
+    `${BASE_URL}/${productId}/images`
+  );
+
+  return data;
 };

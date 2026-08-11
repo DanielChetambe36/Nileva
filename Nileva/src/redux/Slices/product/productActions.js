@@ -7,133 +7,332 @@
 └── productAPI.js           ← Backend communication
  */
 
+// src/redux/product/productActions.js
+
 import { createAsyncThunk } from "@reduxjs/toolkit";
 
 import {
-  getProducts,
-  getCategories,
-  getBrands,
-  getFeaturedProducts,
-  getTrendingProducts,
-  getRecommendedProducts,
-  searchProducts,
+  /* Producer Management */
+  createProductAPI,
+  updateProductAPI,
+  deleteProductAPI,
+  publishProductAPI,
+  archiveProductAPI,
+  uploadProductImagesAPI,
+  deleteProductImageAPI,
+  getMyProductsAPI,
+
+  /* Discovery */
+  getProductsAPI,
+  getProductByIdAPI,
+  searchProductsAPI,
+  getFeaturedProductsAPI,
+  getTrendingProductsAPI,
+  getRecommendedProductsAPI,
+  getNewArrivalsAPI,
+  getCategoriesAPI,
+  getBrandsAPI,
+  getProductsByCategoryAPI,
+  getProductsByBrandAPI,
+  getProductByBarcodeAPI,
+  getProductBySkuAPI,
+  getSimilarProductsAPI,
+  getProductReviewsAPI,
+  getProductRatingAPI,
+  getProductSpecificationsAPI,
+  getProductImagesAPI,
 } from "./productAPI";
 
-/*
-|--------------------------------------------------------------------------
-| Products
-|--------------------------------------------------------------------------
-*/
+/* ==========================================================
+   PRODUCER MANAGEMENT
+========================================================== */
+
+export const createProduct = createAsyncThunk(
+  "product/createProduct",
+  async (productData, thunkAPI) => {
+    try {
+      return await createProductAPI(productData);
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.response?.data || error.message);
+    }
+  }
+);
+
+export const updateProduct = createAsyncThunk(
+  "product/updateProduct",
+  async ({ productId, productData }, thunkAPI) => {
+    try {
+      return await updateProductAPI(productId, productData);
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.response?.data || error.message);
+    }
+  }
+);
+
+export const deleteProduct = createAsyncThunk(
+  "product/deleteProduct",
+  async (productId, thunkAPI) => {
+    try {
+      return await deleteProductAPI(productId);
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.response?.data || error.message);
+    }
+  }
+);
+
+export const publishProduct = createAsyncThunk(
+  "product/publishProduct",
+  async (productId, thunkAPI) => {
+    try {
+      return await publishProductAPI(productId);
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.response?.data || error.message);
+    }
+  }
+);
+
+export const archiveProduct = createAsyncThunk(
+  "product/archiveProduct",
+  async (productId, thunkAPI) => {
+    try {
+      return await archiveProductAPI(productId);
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.response?.data || error.message);
+    }
+  }
+);
+
+export const uploadProductImages = createAsyncThunk(
+  "product/uploadImages",
+  async ({ productId, formData }, thunkAPI) => {
+    try {
+      return await uploadProductImagesAPI(productId, formData);
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.response?.data || error.message);
+    }
+  }
+);
+
+export const deleteProductImage = createAsyncThunk(
+  "product/deleteImage",
+  async ({ productId, imageId }, thunkAPI) => {
+    try {
+      return await deleteProductImageAPI(productId, imageId);
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.response?.data || error.message);
+    }
+  }
+);
+
+export const fetchMyProducts = createAsyncThunk(
+  "product/fetchMyProducts",
+  async (_, thunkAPI) => {
+    try {
+      return await getMyProductsAPI();
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.response?.data || error.message);
+    }
+  }
+);
+
+/* ==========================================================
+   PRODUCT DISCOVERY
+========================================================== */
 
 export const fetchProducts = createAsyncThunk(
   "product/fetchProducts",
-  async (_, { rejectWithValue }) => {
+  async (params, thunkAPI) => {
     try {
-      return await getProducts();
+      return await getProductsAPI(params);
     } catch (error) {
-      return rejectWithValue(error.message);
+      return thunkAPI.rejectWithValue(error.response?.data || error.message);
     }
   }
 );
 
-/*
-|--------------------------------------------------------------------------
-| Categories
-|--------------------------------------------------------------------------
-*/
-
-export const fetchCategories = createAsyncThunk(
-  "product/fetchCategories",
-  async (_, { rejectWithValue }) => {
+export const fetchProductById = createAsyncThunk(
+  "product/fetchProductById",
+  async (productId, thunkAPI) => {
     try {
-      return await getCategories();
+      return await getProductByIdAPI(productId);
     } catch (error) {
-      return rejectWithValue(error.message);
+      return thunkAPI.rejectWithValue(error.response?.data || error.message);
     }
   }
 );
 
-/*
-|--------------------------------------------------------------------------
-| Brands
-|--------------------------------------------------------------------------
-*/
-
-export const fetchBrands = createAsyncThunk(
-  "product/fetchBrands",
-  async (_, { rejectWithValue }) => {
+export const searchProducts = createAsyncThunk(
+  "product/searchProducts",
+  async (keyword, thunkAPI) => {
     try {
-      return await getBrands();
+      return await searchProductsAPI(keyword);
     } catch (error) {
-      return rejectWithValue(error.message);
+      return thunkAPI.rejectWithValue(error.response?.data || error.message);
     }
   }
 );
-
-/*
-|--------------------------------------------------------------------------
-| Featured Products
-|--------------------------------------------------------------------------
-*/
 
 export const fetchFeaturedProducts = createAsyncThunk(
   "product/fetchFeaturedProducts",
-  async (_, { rejectWithValue }) => {
+  async (_, thunkAPI) => {
     try {
-      return await getFeaturedProducts();
+      return await getFeaturedProductsAPI();
     } catch (error) {
-      return rejectWithValue(error.message);
+      return thunkAPI.rejectWithValue(error.response?.data || error.message);
     }
   }
 );
-
-/*
-|--------------------------------------------------------------------------
-| Trending Products
-|--------------------------------------------------------------------------
-*/
 
 export const fetchTrendingProducts = createAsyncThunk(
   "product/fetchTrendingProducts",
-  async (_, { rejectWithValue }) => {
+  async (_, thunkAPI) => {
     try {
-      return await getTrendingProducts();
+      return await getTrendingProductsAPI();
     } catch (error) {
-      return rejectWithValue(error.message);
+      return thunkAPI.rejectWithValue(error.response?.data || error.message);
     }
   }
 );
-
-/*
-|--------------------------------------------------------------------------
-| Recommended Products
-|--------------------------------------------------------------------------
-*/
 
 export const fetchRecommendedProducts = createAsyncThunk(
   "product/fetchRecommendedProducts",
-  async (_, { rejectWithValue }) => {
+  async (_, thunkAPI) => {
     try {
-      return await getRecommendedProducts();
+      return await getRecommendedProductsAPI();
     } catch (error) {
-      return rejectWithValue(error.message);
+      return thunkAPI.rejectWithValue(error.response?.data || error.message);
     }
   }
 );
 
-/*
-|--------------------------------------------------------------------------
-| Search Products
-|--------------------------------------------------------------------------
-*/
-
-export const fetchSearchResults = createAsyncThunk(
-  "product/fetchSearchResults",
-  async (keyword, { rejectWithValue }) => {
+export const fetchNewArrivals = createAsyncThunk(
+  "product/fetchNewArrivals",
+  async (_, thunkAPI) => {
     try {
-      return await searchProducts(keyword);
+      return await getNewArrivalsAPI();
     } catch (error) {
-      return rejectWithValue(error.message);
+      return thunkAPI.rejectWithValue(error.response?.data || error.message);
+    }
+  }
+);
+
+export const fetchCategories = createAsyncThunk(
+  "product/fetchCategories",
+  async (_, thunkAPI) => {
+    try {
+      return await getCategoriesAPI();
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.response?.data || error.message);
+    }
+  }
+);
+
+export const fetchBrands = createAsyncThunk(
+  "product/fetchBrands",
+  async (_, thunkAPI) => {
+    try {
+      return await getBrandsAPI();
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.response?.data || error.message);
+    }
+  }
+);
+
+export const fetchProductsByCategory = createAsyncThunk(
+  "product/fetchProductsByCategory",
+  async (categoryId, thunkAPI) => {
+    try {
+      return await getProductsByCategoryAPI(categoryId);
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.response?.data || error.message);
+    }
+  }
+);
+
+export const fetchProductsByBrand = createAsyncThunk(
+  "product/fetchProductsByBrand",
+  async (brandId, thunkAPI) => {
+    try {
+      return await getProductsByBrandAPI(brandId);
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.response?.data || error.message);
+    }
+  }
+);
+
+export const fetchProductByBarcode = createAsyncThunk(
+  "product/fetchProductByBarcode",
+  async (barcode, thunkAPI) => {
+    try {
+      return await getProductByBarcodeAPI(barcode);
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.response?.data || error.message);
+    }
+  }
+);
+
+export const fetchProductBySku = createAsyncThunk(
+  "product/fetchProductBySku",
+  async (sku, thunkAPI) => {
+    try {
+      return await getProductBySkuAPI(sku);
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.response?.data || error.message);
+    }
+  }
+);
+
+export const fetchSimilarProducts = createAsyncThunk(
+  "product/fetchSimilarProducts",
+  async (productId, thunkAPI) => {
+    try {
+      return await getSimilarProductsAPI(productId);
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.response?.data || error.message);
+    }
+  }
+);
+
+export const fetchProductReviews = createAsyncThunk(
+  "product/fetchProductReviews",
+  async (productId, thunkAPI) => {
+    try {
+      return await getProductReviewsAPI(productId);
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.response?.data || error.message);
+    }
+  }
+);
+
+export const fetchProductRating = createAsyncThunk(
+  "product/fetchProductRating",
+  async (productId, thunkAPI) => {
+    try {
+      return await getProductRatingAPI(productId);
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.response?.data || error.message);
+    }
+  }
+);
+
+export const fetchProductSpecifications = createAsyncThunk(
+  "product/fetchProductSpecifications",
+  async (productId, thunkAPI) => {
+    try {
+      return await getProductSpecificationsAPI(productId);
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.response?.data || error.message);
+    }
+  }
+);
+
+export const fetchProductImages = createAsyncThunk(
+  "product/fetchProductImages",
+  async (productId, thunkAPI) => {
+    try {
+      return await getProductImagesAPI(productId);
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.response?.data || error.message);
     }
   }
 );

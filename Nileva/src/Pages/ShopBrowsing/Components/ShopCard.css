@@ -156,7 +156,7 @@
    Stats
 ========================================== */
 
-.stats-grid {
+.stats-grid1 {
     display: grid;
     grid-template-columns: repeat(4,1fr);
     gap: 14px;
@@ -166,7 +166,7 @@
     border-bottom: 1px solid #eef2f7;
 }
 
-.stats-grid div {
+.stats-grid1 div {
     text-align: center;
 }
 

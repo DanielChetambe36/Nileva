@@ -1,9 +1,23 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./Login.css";
+import { useDispatch, useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import { loginUser, registerUser } from "../../redux/slices/auth/authActions";
+import { selectIsAuthenticated, selectAuthLoading, selectActiveRole, selectAuthErrors } from "../../redux/slices/auth/authSelectors";
 
 function LoginPage() {
-  const [activeForm, setActiveForm] = useState("option");
-  const [role, setRole] = useState("");
+
+const dispatch = useDispatch();
+const navigate = useNavigate();
+
+const isAuthenticated = useSelector(selectIsAuthenticated);
+const loading = useSelector(selectAuthLoading).login;
+const error = useSelector(selectAuthErrors).login;
+const registerLoading = useSelector(selectAuthLoading).register;
+const registerError = useSelector(selectAuthErrors).register;
+const activeRole = useSelector(selectActiveRole);
+const [activeForm, setActiveForm] = useState("option");
+
 
   const [loginData, setLoginData] = useState({
     email: "",
@@ -12,81 +26,98 @@ function LoginPage() {
 
   const [registerData, setRegisterData] = useState({
     role: "",
-    name: "",
+    firstName: "",
+    lastName: "",
     email: "",
+    phone:"",
     password: "",
     confirmPassword: "",
-    address: "",
   });
 
   // HANDLE INPUTS
   const handleLoginChange = (e) => {
-    setLoginData({ ...loginData, [e.target.name]: e.target.value });
+    setLoginData((prev) => ({
+    ...prev,
+    [e.target.name]: e.target.value,
+}));
   };
 
   const handleRegisterChange = (e) => {
-    setRegisterData({ ...registerData, [e.target.name]: e.target.value });
-
-    if (e.target.name === "role") {
-      setRole(e.target.value);
-    }
-  };
+    setRegisterData((prev) => ({
+    ...prev,
+    [e.target.name]: e.target.value,
+}));
+  }
 
   // REGISTER
-  const handleRegisterSubmit = (e) => {
+  const handleRegisterSubmit = async(e) => {
     e.preventDefault();
 
-    if (registerData.password !== registerData.confirmPassword) {
-      alert("Passwords do not match!");
-      return;
-    }
+      if (registerData.password !== registerData.confirmPassword) {
+           alert("Passwords do not match.");
+            return;}
 
-    const user = {
+      const user = {
       role: registerData.role,
-      name: registerData.name,
+      firstName: registerData.first_name,
+      lastName: registerData.last_name,
       email: registerData.email,
+      phone: registerData.phone,
       password: registerData.password,
-      address: registerData.address
-    };
+    };      
 
-    localStorage.setItem(registerData.email, JSON.stringify(user));
-
-    alert("Registration successful!");
-    setActiveForm("login");
-  };
+      try {
+          await dispatch(registerUser(user)).unwrap();
+          alert("Registration successful!");
+          setActiveForm("login");
+      } catch (err) {
+          console.error(err);
+      }
+    }
 
   // LOGIN
-  const handleLoginSubmit = (e) => {
+ const handleLoginSubmit = async (e) => {
     e.preventDefault();
 
-    const storedUser = JSON.parse(localStorage.getItem(loginData.email));
-
-    if (!storedUser || storedUser.password !== loginData.password) {
-      alert("Invalid credentials!");
-      return;
-    }
+   try {
+    await dispatch(loginUser(loginData)).unwrap();
+   } catch (err) {
+    console.error(err);
+   }
+};
 
     // ROLE BASED REDIRECT
-    switch (storedUser.role) {
-      case "customer":
-        window.location.href = "/acount";
-        break;
-      case "retailer":
-        window.location.href = "/dashBoard";
-        break;
-      case "supplier":
-        window.location.href = "/supplier";
-        break;
-      case "wholesaler":
-        window.location.href = "/wholesaler";
-        break;
-      case "admin":
-        window.location.href = "/adminPortal";
-        break;
-      default:
-        alert("Role not recognized!");
+   useEffect(() => {
+
+    if (!isAuthenticated) return;
+
+    switch (activeRole) {
+
+        case "customer":
+            navigate("/acount");
+            break;
+
+        case "retailer":
+            navigate("/dashboard");
+            break;
+
+        case "supplier":
+            navigate("/supplier");
+            break;
+
+        case "wholesaler":
+            navigate("/wholesaler");
+            break;
+
+        case "admin":
+            navigate("/adminPortal");
+            break;
+
+        default:
+            navigate("/acount");
     }
-  };
+
+  }, [isAuthenticated, activeRole, navigate]);
 
   return (
     <div className="container">
@@ -118,6 +149,7 @@ function LoginPage() {
               type="email"
               name="email"
               placeholder="Email"
+              value={loginData.email}
               required
               onChange={handleLoginChange}
             />
@@ -126,11 +158,14 @@ function LoginPage() {
               type="password"
               name="password"
               placeholder="Password"
+              value={loginData.password}
               required
               onChange={handleLoginChange}
             />
 
-            <button type="submit">Login</button>
+           <button type="submit" disabled={loading}>
+              {loading ? "Logging in..." : "Login"}
+          </button>
 
             <p className="message">
               Don't have an account?
@@ -145,33 +180,61 @@ function LoginPage() {
         {activeForm === "register" && (
           <form className="form active" onSubmit={handleRegisterSubmit}>
             <h2>Register</h2>
+           {error && (
+            <div className="error-message">
+              {typeof error === "string"
+                ? error
+                : JSON.stringify(error)}
+            </div>
+          )}
 
             <select
               name="role"
+              value={registerData.role}
               required
               onChange={handleRegisterChange}
             >
               <option value="">Select Role</option>
-              <option value="customer">Customer</option>
-              <option value="retailer">Retailer</option>
-              <option value="supplier">Supplier</option>
-              <option value="wholesaler">Wholesaler</option>
-              <option value="courier">Courier</option>
-              <option value="admin">Admin</option>
+              <option value="CUSTOMER">Customer</option>
+              <option value="RETAILER">Retailer</option>
+              <option value="SUPPLIER">Supplier</option>
+              <option value="WHOLESALER">Wholesaler</option>
+              <option value="COURIER">Courier</option>
+              <option value="ADMIN">Admin</option>
             </select>
 
             <input
               type="text"
-              name="name"
-              placeholder="Full Name / Business Name"
+              name="first_name"
+              placeholder="firstName"
+              value={registerData.first_name || ""}
               required
               onChange={handleRegisterChange}
             />
 
             <input
+              type="text"
+              name="last_name"
+              placeholder="lastName"
+              value={registerData.last_name || ""}
+              required
+              onChange={handleRegisterChange}
+            />
+
+             <input
               type="email"
               name="email"
               placeholder="Email"
+              value={registerData.email || ""}
+              required
+              onChange={handleRegisterChange}
+            />
+
+            <input
+              type="text"
+              name="phone"
+              placeholder="Phone_Number"
+              value={registerData.phone || ""}
               required
               onChange={handleRegisterChange}
             />
@@ -180,6 +243,7 @@ function LoginPage() {
               type="password"
               name="password"
               placeholder="Password"
+              value={registerData.password || ""}
               required
               onChange={handleRegisterChange}
             />
@@ -188,41 +252,19 @@ function LoginPage() {
               type="password"
               name="confirmPassword"
               placeholder="Confirm Password"
+              value={registerData.confirmPassword || ""}
               required
               onChange={handleRegisterChange}
             />
 
-            {/* DYNAMIC ROLE FIELDS (React version of innerHTML) */}
-            {role === "customer" && (
-              <input type="text" placeholder="Home Address" required onChange={handleRegisterChange} />
-            )}
-
-            {role === "retailer" && (
-              <>
-                <input type="text" placeholder="Shop Name" required  onChange={handleRegisterChange}/>
-                <input type="text" placeholder="Shop Location" required  onChange={handleRegisterChange}/>
-                <input type="text" placeholder="+254 700 000 000" required  onChange={handleRegisterChange}/>
-              </>
-            )}
-
-            {role === "supplier" && (
-              <>
-                <input type="text" placeholder="Company Name" required  onChange={handleRegisterChange}/>
-                <input type="text" placeholder="Products Supplied" required  onChange={handleRegisterChange}/>
-                <input type="text" placeholder="+254 700 000 000" required  onChange={handleRegisterChange}/>
-              </>
-            )}
-
-            {role === "wholesaler" && (
-              <>
-              <input type="text" placeholder="Shop Name" required  onChange={handleRegisterChange}/>
-              <input type="text" placeholder="Shop Location" required  onChange={handleRegisterChange}/>
-              <input type="text" placeholder="+254 700 000 000" required  onChange={handleRegisterChange}/>
-              </>
-            )}
-
-             <button type="register">Submit</button>
-
+           <button disabled={registerLoading}>
+              {registerLoading ? "Registering..." : "Submit"}
+          </button>
+          {registerError && (
+              <div className="error-message">
+                  {registerError}
+              </div>
+          )}
             <p className="message">
               Already have an account?
               <span onClick={() => setActiveForm("login")}>
@@ -232,54 +274,20 @@ function LoginPage() {
           </form>
         )}
 
-        {/* LOGIN FORM */}
-        {activeForm === "LoginToStore" && (
-          <form className="form active" onSubmit={handleLoginSubmit}>
-            <h2> Store Login</h2>
-
-             <input
-              type="email"
-              name="email"
-              placeholder="Email"
-              required
-              onChange={handleLoginChange}
-            />
-
-             <input
-              type="password"
-              name="password"
-              placeholder="Password"
-              required
-              onChange={handleLoginChange}
-            />
-
-             <input
-              type="secretCode"
-              name="secretCode"
-              placeholder="Store Code"
-              required
-              onChange={handleLoginChange}
-            />
-
-            <button type="submit">Login</button>
-
-            <p className="message">  
-               {" "}Don't have an account?
-              <span onClick={() => setActiveForm("register")}>
-                {" "}Register
-              </span>
-            </p>
-          </form>
-        )}
 
          {/* LOGIN FORM */}
         {activeForm === "option" && (
           <form className="form active" onSubmit={handleLoginSubmit}>
             <h2> Login</h2>
-
-            <button type="submit" onClick={() => setActiveForm("login")}>Login as User</button>
-            <button type="submit" onClick={() => setActiveForm("LoginToStore")}>Login as Merchant</button>
-
+           {error && (
+            <div className="error-message">
+              {typeof error === "string"
+                ? error
+                : JSON.stringify(error)}
+            </div>
+          )}
+            <button type="button" onClick={() => setActiveForm("login")}>Login</button>
+           
             <p className="message">  
                {" "}Don't have an account?
               <span onClick={() => setActiveForm("register")}>
@@ -291,6 +299,5 @@ function LoginPage() {
       </div>
     </div>
   );
-}
-
+ };
 export default LoginPage;

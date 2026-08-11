@@ -59,7 +59,7 @@ function PulseCard({id,image, brand, rate, price, description, discount,conditio
                   <div className="rating" style={{marginTop:"5px"}}>
                     {stars(rate)}
                   </div>
-                <p style={{color: "#864402", fontSize:"18px", fontWeight:"700"}}>{price}</p>
+                <p style={{color: "#8e4903", fontSize:"18px", fontWeight:"700"}}>{price}</p>
                 <button id="description" title="Click for more Detailes"  style={{fontWeight:"600", background:"#fff", marginBottom: "-10px"}} onClick={() => navigate(`/product/${item.id}`)}>{description}</button>
                 </div>
                 

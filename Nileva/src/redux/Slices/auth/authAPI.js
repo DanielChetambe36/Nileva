@@ -1,61 +1,26 @@
-import apiClient from "../apiClient";
+import apiClient from "../../../services/apiClient";
 
-/*
-|--------------------------------------------------------------------------
-| Authentication
-|--------------------------------------------------------------------------
-*/
-
+/* Authentication */
 export const login = (credentials) => apiClient.post("/auth/login", credentials);
-
 export const register = (userData) => apiClient.post("/auth/register", userData);
-
 export const logout = () => apiClient.post("/auth/logout");
 
-/*
-|--------------------------------------------------------------------------
-| Tokens
-|--------------------------------------------------------------------------
-*/
+/* Tokens */
+export const refreshToken = (refreshToken) => apiClient.post("/auth/refresh", { refreshToken });
 
-export const refreshToken = (refreshToken) => apiClient.post("/auth/refresh", { refreshToken,});
-
-/*
-|--------------------------------------------------------------------------
-| Password
-|--------------------------------------------------------------------------
-*/
-
-export const forgotPassword = (email) => apiClient.post("/auth/forgot-password", { email, });
-
+/* Password */
+export const forgotPassword = (email) => apiClient.post("/auth/forgot-password", { email });
 export const resetPassword = (payload) => apiClient.post( "/auth/reset-password", payload );
 
-/*
-|--------------------------------------------------------------------------
-| Email Verification
-|--------------------------------------------------------------------------
-*/
+/* Email Verification */
+export const verifyEmail = (token) => apiClient.post("/auth/verify-email", { token });
+export const resendVerification = (email) => apiClient.post( "/auth/resend-verification", { email });
 
-export const verifyEmail = (token) => apiClient.post("/auth/verify-email", { token, });
-
-export const resendVerification = (email) => apiClient.post( "/auth/resend-verification", { email, });
-
-/*
-|--------------------------------------------------------------------------
-| Profile
-|--------------------------------------------------------------------------
-*/
-
+/* Profile */
 export const getProfile = () => apiClient.get("/users/profile");
-
 export const updateProfile = (profile) => apiClient.put( "/users/profile", profile );
 
-/*
-|--------------------------------------------------------------------------
-| Security
-|--------------------------------------------------------------------------
-*/
-
+/* Security */
 export const changePassword = (payload) =>
   apiClient.post(
     "/users/change-password",
@@ -67,3 +32,13 @@ export const enableTwoFactor = () =>
 
 export const disableTwoFactor = () =>
   apiClient.post("/users/2fa/disable");
+
+/**SeleniumExpress */
+/**Ai agent should prompt the user the exactly current location to enable filtering features  */
+/**The key distinction is:
+
+Product Service owns what the product is.
+Supplier Service owns what a supplier offers.
+Shop Service owns which shop exists.
+Inventory Service owns how much stock the shop currently has.
+SupplyOffer connects the supplier's commercial terms to a product. */

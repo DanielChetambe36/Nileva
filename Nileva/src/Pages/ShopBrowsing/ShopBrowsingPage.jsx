@@ -23,51 +23,33 @@ const ShopBrowsingPage = () => {
 
   return (
     <div className="shopBrowsingPage">
-
       {/* Hero */}
       <section className="shopsHero">
-
         <div className="heroContent">
           <h1>Browse Trusted Retail Stores</h1>
-
           <p>
             Discover nearby supermarkets, wholesalers, pharmacies,
             electronics stores and more. Compare ratings, delivery,
             prices and browse thousands of products.
           </p>
-
           <ShopSearchBar
             value={searchTerm}
             onChange={setSearchTerm}
           />
         </div>
-
       </section>
-
       {/* Filters */}
-
       <ShopFilters />
-
       {/* Featured Shops */}
-
       <FeaturedShops shops={shops.slice(0,5)} />
-
       {/* Grid */}
-
       <section className="shopSection">
-
         <div className="sectionHeader">
-
           <h2>Nearby Shops</h2>
-
           <span>{filteredShops.length} Stores Found</span>
-
         </div>
-
         <ShopGrid shops={filteredShops} />
-
       </section>
-
     </div>
   );
 };

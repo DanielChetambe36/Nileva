@@ -1,203 +1,286 @@
-import { createSelector } from "@reduxjs/toolkit";
+// src/redux/product/productSelectors.js
 
-/*
-|--------------------------------------------------------------------------
-| Base Selector
-|--------------------------------------------------------------------------
-*/
+/* ==========================================================
+   ROOT SELECTOR
+========================================================== */
 
-const selectProductState = (state) => state.product;
+export const selectProductState = (state) => state.product;
 
-/*
-|--------------------------------------------------------------------------
-| Basic Selectors
-|--------------------------------------------------------------------------
-*/
+/* ==========================================================
+   GENERAL
+========================================================== */
 
-export const selectProducts = (state) =>
-  selectProductState(state).products;
+export const selectProductLoading = (state) => state.product.loading;
+
+export const selectProductError = (state) => state.product.error;
+
+export const selectProductSuccess = (state) => state.product.success;
+
+/* ==========================================================
+   PRODUCT COLLECTIONS
+========================================================== */
+
+export const selectProducts = (state) => state.product.products;
+
+export const selectMyProducts = (state) => state.product.myProducts;
 
 export const selectFeaturedProducts = (state) =>
-  selectProductState(state).featuredProducts;
+  state.product.featuredProducts;
 
 export const selectTrendingProducts = (state) =>
-  selectProductState(state).trendingProducts;
+  state.product.trendingProducts;
 
 export const selectRecommendedProducts = (state) =>
-  selectProductState(state).recommendedProducts;
+  state.product.recommendedProducts;
 
-export const selectRecentlyViewed = (state) =>
-  selectProductState(state).recentlyViewed;
+export const selectNewArrivals = (state) =>
+  state.product.newArrivals;
+
+export const selectSearchResults = (state) =>
+  state.product.searchResults;
+
+export const selectCategoryProducts = (state) =>
+  state.product.categoryProducts;
+
+export const selectBrandProducts = (state) =>
+  state.product.brandProducts;
+
+export const selectSimilarProducts = (state) =>
+  state.product.similarProducts;
+
+/* ==========================================================
+   SINGLE PRODUCT
+========================================================== */
+
+export const selectSelectedProduct = (state) =>
+  state.product.selectedProduct;
+
+export const selectBarcodeProduct = (state) =>
+  state.product.barcodeProduct;
+
+export const selectSkuProduct = (state) =>
+  state.product.skuProduct;
+
+/* ==========================================================
+   PRODUCT DETAILS
+========================================================== */
+
+export const selectProductReviews = (state) =>
+  state.product.reviews;
+
+export const selectProductRating = (state) =>
+  state.product.rating;
+
+export const selectProductSpecifications = (state) =>
+  state.product.specifications;
+
+export const selectProductImages = (state) =>
+  state.product.images;
+
+/* ==========================================================
+   METADATA
+========================================================== */
 
 export const selectCategories = (state) =>
-  selectProductState(state).categories;
+  state.product.categories;
 
 export const selectBrands = (state) =>
-  selectProductState(state).brands;
+  state.product.brands;
 
-export const selectSearch = (state) =>
-  selectProductState(state).search;
+/* ==========================================================
+   PAGINATION
+========================================================== */
 
-export const selectFilters = (state) =>
-  selectProductState(state).filters;
+export const selectProductPage = (state) =>
+  state.product.page;
 
-export const selectSorting = (state) =>
-  selectProductState(state).sorting;
+export const selectProductSize = (state) =>
+  state.product.size;
 
-export const selectPagination = (state) =>
-  selectProductState(state).pagination;
+export const selectProductTotalPages = (state) =>
+  state.product.totalPages;
 
-export const selectLoading = (state) =>
-  selectProductState(state).loading;
+export const selectProductTotalElements = (state) =>
+  state.product.totalElements;
 
-export const selectError = (state) =>
-  selectProductState(state).error;
+/* ==========================================================
+   DERIVED SELECTORS
+========================================================== */
 
-/*
-|--------------------------------------------------------------------------
-| Filtered Products
-|--------------------------------------------------------------------------
-*/
+export const selectHasProducts = (state) =>
+  state.product.products.length > 0;
 
-export const selectFilteredProducts = createSelector(
-  [
-    selectProducts,
-    selectSearch,
-    selectFilters,
-  ],
-  (products, search, filters) => {
-    return products.filter((product) => {
-      const matchesSearch =
-        search === "" ||
-        product.name.toLowerCase().includes(search.toLowerCase()) ||
-        product.brand?.toLowerCase().includes(search.toLowerCase()) ||
-        product.category?.toLowerCase().includes(search.toLowerCase());
+export const selectHasMyProducts = (state) =>
+  state.product.myProducts.length > 0;
 
-      const matchesCategory =
-        !filters.category ||
-        product.category === filters.category;
+export const selectHasSearchResults = (state) =>
+  state.product.searchResults.length > 0;
 
-      const matchesBrand =
-        !filters.brand ||
-        product.brand === filters.brand;
+export const selectHasFeaturedProducts = (state) =>
+  state.product.featuredProducts.length > 0;
 
-      const matchesPrice =
-        product.price >= filters.minPrice &&
-        product.price <= filters.maxPrice;
+export const selectHasTrendingProducts = (state) =>
+  state.product.trendingProducts.length > 0;
 
-      const matchesRating =
-        product.rating >= filters.rating;
+export const selectHasRecommendedProducts = (state) =>
+  state.product.recommendedProducts.length > 0;
 
-      const matchesAvailability =
-        filters.availability === "all" ||
-        product.availability === filters.availability;
+export const selectHasNewArrivals = (state) =>
+  state.product.newArrivals.length > 0;
 
-      return (
-        matchesSearch &&
-        matchesCategory &&
-        matchesBrand &&
-        matchesPrice &&
-        matchesRating &&
-        matchesAvailability
-      );
-    });
-  }
-);
+export const selectHasCategories = (state) =>
+  state.product.categories.length > 0;
 
-/*
-|--------------------------------------------------------------------------
-| Sorted Products
-|--------------------------------------------------------------------------
-*/
+export const selectHasBrands = (state) =>
+  state.product.brands.length > 0;
 
-export const selectSortedProducts = createSelector(
-  [
-    selectFilteredProducts,
-    selectSorting,
-  ],
-  (products, sorting) => {
-    const sorted = [...products];
+export const selectHasReviews = (state) =>
+  state.product.reviews.length > 0;
 
-    sorted.sort((a, b) => {
-      switch (sorting.field) {
-        case "price":
-          return sorting.direction === "asc"
-            ? a.price - b.price
-            : b.price - a.price;
+export const selectHasImages = (state) =>
+  state.product.images.length > 0;
 
-        case "rating":
-          return sorting.direction === "asc"
-            ? a.rating - b.rating
-            : b.rating - a.rating;
+export const selectIsProductSelected = (state) =>
+  state.product.selectedProduct !== null;
 
-        case "name":
-          return sorting.direction === "asc"
-            ? a.name.localeCompare(b.name)
-            : b.name.localeCompare(a.name);
+export const selectIsProductLoading = (state) =>
+  state.product.loading;
 
-        default:
-          return 0;
-      }
-    });
+export const selectIsProductEmpty = (state) =>
+  state.product.products.length === 0;
 
-    return sorted;
-  }
-);
+/* ==========================================================
+   FILTER SELECTORS
+========================================================== */
 
-/*
-|--------------------------------------------------------------------------
-| Paginated Products
-|--------------------------------------------------------------------------
-*/
+export const selectPublishedProducts = (state) =>
+  state.product.products.filter(
+    (product) => product.status === "PUBLISHED"
+  );
 
-export const selectPaginatedProducts = createSelector(
-  [
-    selectSortedProducts,
-    selectPagination,
-  ],
-  (products, pagination) => {
-    const start =
-      (pagination.currentPage - 1) * pagination.pageSize;
+export const selectArchivedProducts = (state) =>
+  state.product.products.filter(
+    (product) => product.status === "ARCHIVED"
+  );
 
-    const end = start + pagination.pageSize;
+export const selectDraftProducts = (state) =>
+  state.product.products.filter(
+    (product) => product.status === "DRAFT"
+  );
 
-    return products.slice(start, end);
-  }
-);
+export const selectAvailableProducts = (state) =>
+  state.product.products.filter(
+    (product) => product.stockQuantity > 0
+  );
 
-/*
-|--------------------------------------------------------------------------
-| Product Count
-|--------------------------------------------------------------------------
-*/
+export const selectOutOfStockProducts = (state) =>
+  state.product.products.filter(
+    (product) => product.stockQuantity <= 0
+  );
 
-export const selectProductCount = createSelector(
-  [selectFilteredProducts],
-  (products) => products.length
-);
+export const selectLowStockProducts = (threshold = 10) => (state) =>
+  state.product.products.filter(
+    (product) =>
+      product.stockQuantity > 0 &&
+      product.stockQuantity <= threshold
+  );
 
-/*
-|--------------------------------------------------------------------------
-| Available Categories
-|--------------------------------------------------------------------------
-*/
+/* ==========================================================
+   SORT SELECTORS
+========================================================== */
 
-export const selectAvailableCategories = createSelector(
-  [selectProducts],
-  (products) => [
-    ...new Set(products.map((p) => p.category)),
-  ]
-);
+export const selectProductsSortedByPriceAsc = (state) =>
+  [...state.product.products].sort((a, b) => a.price - b.price);
 
-/*
-|--------------------------------------------------------------------------
-| Available Brands
-|--------------------------------------------------------------------------
-*/
+export const selectProductsSortedByPriceDesc = (state) =>
+  [...state.product.products].sort((a, b) => b.price - a.price);
 
-export const selectAvailableBrands = createSelector(
-  [selectProducts],
-  (products) => [
-    ...new Set(products.map((p) => p.brand)),
-  ]
-);
+export const selectProductsSortedByName = (state) =>
+  [...state.product.products].sort((a, b) =>
+    a.name.localeCompare(b.name)
+  );
+
+export const selectProductsSortedByRating = (state) =>
+  [...state.product.products].sort(
+    (a, b) => (b.averageRating || 0) - (a.averageRating || 0)
+  );
+
+export const selectProductsSortedByNewest = (state) =>
+  [...state.product.products].sort(
+    (a, b) =>
+      new Date(b.createdAt).getTime() -
+      new Date(a.createdAt).getTime()
+  );
+
+/* ==========================================================
+   LOOKUP SELECTORS
+========================================================== */
+
+export const selectProductById = (productId) => (state) =>
+  state.product.products.find((product) => product.id === productId);
+
+export const selectProductBySku = (sku) => (state) =>
+  state.product.products.find((product) => product.sku === sku);
+
+export const selectProductByBarcode = (barcode) => (state) =>
+  state.product.products.find(
+    (product) => product.barcode === barcode
+  );
+
+export const selectProductsByCategoryId = (categoryId) => (state) =>
+  state.product.products.filter(
+    (product) => product.categoryId === categoryId
+  );
+
+export const selectProductsByBrandId = (brandId) => (state) =>
+  state.product.products.filter(
+    (product) => product.brandId === brandId
+  );
+
+export const selectProductsByProducer = (producerId) => (state) =>
+  state.product.products.filter(
+    (product) => product.producerId === producerId
+  );
+
+/* ==========================================================
+   STATISTICS
+========================================================== */
+
+export const selectTotalProducts = (state) =>
+  state.product.products.length;
+
+export const selectTotalMyProducts = (state) =>
+  state.product.myProducts.length;
+
+export const selectTotalCategories = (state) =>
+  state.product.categories.length;
+
+export const selectTotalBrands = (state) =>
+  state.product.brands.length;
+
+export const selectAverageProductRating = (state) => {
+  const products = state.product.products;
+
+  if (!products.length) return 0;
+
+  const total = products.reduce(
+    (sum, product) => sum + (product.averageRating || 0),
+    0
+  );
+
+  return total / products.length;
+};
+
+export const selectTotalInventoryValue = (state) =>
+  state.product.products.reduce(
+    (total, product) =>
+      total + (product.price || 0) * (product.stockQuantity || 0),
+    0
+  );
+
+export const selectTotalStockQuantity = (state) =>
+  state.product.products.reduce(
+    (total, product) =>
+      total + (product.stockQuantity || 0),
+    0
+  );

@@ -5,7 +5,7 @@ import { Section } from "lucide-react";
 import SideBar from "../../Components/Component/SideBar/SideBar.jsx";
 import { ShoppingCart, Menu, Search, User } from "lucide-react";
 import PulseCard from "../../Components/Cards/PulseCard";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import products from "../../data/products";
 import Footer1 from "../../Components/Component/Footer/Footer1";
 import BulkOrderModal from "../../Components/Modals/BulkOrder/BulkOrderModel";
@@ -15,6 +15,7 @@ import shopOptions from "./shopOptions.jsx";
 
 
 function TradePulseStore() {
+  const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedBrand, setSelectedBrand] = useState("All");
@@ -91,7 +92,6 @@ useEffect(() => {
   setCurrentPage(1);
 }, [sortOption, ]);
 
- const [activeTab, setActiveTab] = useState("main");
 
   return (
 
@@ -119,7 +119,7 @@ useEffect(() => {
         </div>
 
         <div className="nav-links">
-          <Link to="/"><p>Hello, User</p></Link>
+          <p onClick={() => navigate("/login")}>Hello, User</p>
           <Link to="/orders"><p>Orders</p></Link>
           <Link to="/cart"><p>Cart 🛒</p></Link>
           <Link to="/wishlist"><p>Wishlist</p></Link>

@@ -6,7 +6,7 @@ const products = [
     brand: "LogiTech",
     price: "KES 2,500",
     tier: "elite",
-    rating: 5,
+    rating: 4,
     condition: "Brand New",
     discount: 10,
     description: "Ergonomic wireless mouse with smooth tracking and long battery life.",

@@ -8,6 +8,11 @@ import { createSelector } from "@reduxjs/toolkit";
 
 const selectAuthState = (state) => state.auth;
 
+export const selectLoginLoading = (state) => state.auth.loading.login;
+export const selectRegisterLoading = (state) => state.auth.loading.register;
+
+export const selectLoginError = (state) => state.auth.error.login;
+export const selectRegisterError = (state) => state.auth.error.register;
 /*
 |--------------------------------------------------------------------------
 | Authentication

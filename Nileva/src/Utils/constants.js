@@ -6,13 +6,9 @@
 
 export const APP = {
     NAME: "TradePulse",
-
     VERSION: "1.0.0",
-
     DEFAULT_LANGUAGE: "en",
-
     DEFAULT_CURRENCY: "KES",
-
     SUPPORT_EMAIL: "support@tradepulse.com"
 };
 
@@ -34,21 +30,13 @@ export const API = {
 
 export const USER_ROLES = {
     ADMIN: "ADMIN",
-
     SUPER_ADMIN: "SUPER_ADMIN",
-
     PRODUCER: "PRODUCER",
-
     SUPPLIER: "SUPPLIER",
-
     DISTRIBUTOR: "DISTRIBUTOR",
-
     WHOLESALER: "WHOLESALER",
-
     RETAILER: "RETAILER",
-
     CUSTOMER: "CUSTOMER",
-
     COURIER: "COURIER"
 };
 
@@ -60,21 +48,13 @@ export const USER_ROLES = {
 
 export const PERMISSIONS = {
     VIEW_PRODUCTS: "VIEW_PRODUCTS",
-
     CREATE_PRODUCTS: "CREATE_PRODUCTS",
-
     EDIT_PRODUCTS: "EDIT_PRODUCTS",
-
     DELETE_PRODUCTS: "DELETE_PRODUCTS",
-
     MANAGE_USERS: "MANAGE_USERS",
-
     VIEW_REPORTS: "VIEW_REPORTS",
-
     MANAGE_ORDERS: "MANAGE_ORDERS",
-
     MANAGE_PAYMENTS: "MANAGE_PAYMENTS",
-
     MANAGE_INVENTORY: "MANAGE_INVENTORY"
 };
 
@@ -86,13 +66,9 @@ export const PERMISSIONS = {
 
 export const PRODUCT_STATUS = {
     ACTIVE: "ACTIVE",
-
     INACTIVE: "INACTIVE",
-
     OUT_OF_STOCK: "OUT_OF_STOCK",
-
     LOW_STOCK: "LOW_STOCK",
-
     DISCONTINUED: "DISCONTINUED"
 };
 
@@ -104,11 +80,8 @@ export const PRODUCT_STATUS = {
 
 export const STOCK_LEVEL = {
     NORMAL: "NORMAL",
-
     LOW: "LOW",
-
     CRITICAL: "CRITICAL",
-
     OUT: "OUT"
 };
 
@@ -248,24 +221,14 @@ export const STORAGE_KEYS = {
 
 export const ROUTES = {
     HOME: "/",
-
     LOGIN: "/login",
-
     REGISTER: "/register",
-
     PRODUCTS: "/products",
-
     PRODUCT_DETAILS: "/products/:id",
-
     CART: "/cart",
-
     CHECKOUT: "/checkout",
-
     ORDERS: "/orders",
-
     PROFILE: "/profile",
-
     SETTINGS: "/settings",
-
     ADMIN: "/admin"
 };

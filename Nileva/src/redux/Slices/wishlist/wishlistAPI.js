@@ -162,3 +162,78 @@ export const addRecentlyViewed = async (productId) => {
 export const getRecentlyViewed = async () => {
   return request(`${BASE_URL}/recently-viewed`);
 };
+
+/**
+ * wishlist-service
+│
+├── config
+│   ├── RestClientConfig.java
+│   ├── SecurityConfig.java
+│   └── WishlistProperties.java
+│
+├── controller
+│   └── WishlistController.java
+│
+├── service
+│   ├── WishlistService.java
+│   └── WishlistServiceImpl.java
+│
+├── client
+│   └── ProductClient.java
+│
+├── dto
+│   ├── request
+│   │   ├── AddWishlistItemRequest.java
+│   │   ├── SaveForLaterRequest.java
+│   │   ├── AlertUpdateRequest.java
+│   │   └── RecentlyViewedRequest.java
+│   │
+│   └── response
+│       ├── WishlistResponse.java
+│       ├── WishlistItemResponse.java
+│       ├── SavedItemResponse.java
+│       ├── RecentlyViewedResponse.java
+│       ├── ShopFollowResponse.java
+│       ├── BrandFollowResponse.java
+│       └── ProductResponse.java
+│
+├── entity
+│   ├── Wishlist.java
+│   ├── WishlistItem.java
+│   ├── SavedItem.java
+│   ├── FollowedShop.java
+│   ├── FollowedBrand.java
+│   └── RecentlyViewed.java
+│
+├── repository
+│   ├── WishlistRepository.java
+│   ├── WishlistItemRepository.java
+│   ├── SavedItemRepository.java
+│   ├── FollowedShopRepository.java
+│   ├── FollowedBrandRepository.java
+│   └── RecentlyViewedRepository.java
+│
+├── mapper
+│   └── WishlistMapper.java
+│
+├── exception
+│   ├── ResourceNotFoundException.java
+│   ├── DuplicateResourceException.java
+│   └── GlobalExceptionHandler.java
+│
+└── WishlistServiceApplication.java
+ */
+
+/**
+ * <dependency>
+    <groupId>org.tradepulse</groupId>
+    <artifactId>tradepulse-security-starter</artifactId>
+    <version>${tradepulse.version}</version>
+</dependency>
+
+<dependency>
+    <groupId>org.tradepulse</groupId>
+    <artifactId>tradepulse-common</artifactId>
+    <version>${tradepulse.version}</version>
+</dependency>
+ */

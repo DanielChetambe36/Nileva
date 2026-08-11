@@ -71,7 +71,7 @@ export const fetchRelatedProducts = createAsyncThunk(
     try {
       return await getRelatedProducts(productId);
     } catch (error) {
-      return rejectWithValue(error.message);
+      return rejectWithValue( error.message );
     }
   }
 );
@@ -82,7 +82,7 @@ export const fetchFrequentlyBoughtTogether = createAsyncThunk(
     try {
       return await getFrequentlyBoughtTogether(productId);
     } catch (error) {
-      return rejectWithValue(error.message);
+      return rejectWithValue( error.message);
     }
   }
 );

@@ -7,6 +7,26 @@ import apiClient from "../../../services/apiClient";
 */
 
 /**
+ * Place a new order
+ */
+export const createOrder = (orderData) =>
+    apiClient.post("/orders", orderData);
+
+/**
+ * Estimate order totals before placing order
+ */
+export const estimateOrder = (orderData) =>
+    apiClient.post("/orders/estimate", orderData);
+
+/**
+ * Validate checkout before placing order
+ */
+export const validateOrder = (orderData) =>
+    apiClient.post("/orders/validate", orderData);
+
+/**
+
+/**
  * Load all active orders
  */
 export const getOrders = () =>

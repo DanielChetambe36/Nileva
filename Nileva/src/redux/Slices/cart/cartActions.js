@@ -21,28 +21,28 @@ import {
 
 export const fetchCart = createAsyncThunk(
   "cart/fetchCart",
-  async (_, { rejectWithValue }) => {
+  async (_, thunkAPI) => {
     try {
       return await getCart();
     } catch (error) {
-      return rejectWithValue(error.message);
+      return thunkAPI.rejectWithValue(error.message);
     }
   }
 );
 
 /*
 |--------------------------------------------------------------------------
-| Save Cart
+| Sync Cart
 |--------------------------------------------------------------------------
 */
 
 export const syncCart = createAsyncThunk(
   "cart/syncCart",
-  async (cart, { rejectWithValue }) => {
+  async (cart, thunkAPI) => {
     try {
       return await saveCart(cart);
     } catch (error) {
-      return rejectWithValue(error.message);
+      return thunkAPI.rejectWithValue(error.message);
     }
   }
 );
@@ -55,11 +55,11 @@ export const syncCart = createAsyncThunk(
 
 export const addItemToServer = createAsyncThunk(
   "cart/addItemToServer",
-  async (item, { rejectWithValue }) => {
+  async (item, thunkAPI) => {
     try {
       return await addCartItem(item);
     } catch (error) {
-      return rejectWithValue(error.message);
+      return thunkAPI.rejectWithValue(error.message);
     }
   }
 );
@@ -72,17 +72,11 @@ export const addItemToServer = createAsyncThunk(
 
 export const updateServerItem = createAsyncThunk(
   "cart/updateServerItem",
-  async (
-    { cartItemId, quantity },
-    { rejectWithValue }
-  ) => {
+  async ({ cartItemId, quantity }, thunkAPI) => {
     try {
-      return await updateCartItem(
-        cartItemId,
-        quantity
-      );
+      return await updateCartItem(cartItemId, quantity);
     } catch (error) {
-      return rejectWithValue(error.message);
+      return thunkAPI.rejectWithValue(error.message);
     }
   }
 );
@@ -95,11 +89,11 @@ export const updateServerItem = createAsyncThunk(
 
 export const removeServerItem = createAsyncThunk(
   "cart/removeServerItem",
-  async (cartItemId, { rejectWithValue }) => {
+  async (cartItemId, thunkAPI) => {
     try {
       return await removeCartItem(cartItemId);
     } catch (error) {
-      return rejectWithValue(error.message);
+      return thunkAPI.rejectWithValue(error.message);
     }
   }
 );
@@ -110,72 +104,68 @@ export const removeServerItem = createAsyncThunk(
 |--------------------------------------------------------------------------
 */
 
-export const clearServerCartAction =
-  createAsyncThunk(
-    "cart/clearServerCart",
-    async (_, { rejectWithValue }) => {
-      try {
-        await clearServerCart();
-        return true;
-      } catch (error) {
-        return rejectWithValue(error.message);
-      }
+export const clearServerCartAction = createAsyncThunk(
+  "cart/clearServerCart",
+  async (_, thunkAPI) => {
+    try {
+      await clearServerCart();
+      return true;
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.message);
     }
-  );
+  }
+);
 
 /*
 |--------------------------------------------------------------------------
-| Coupon
+| Apply Coupon
 |--------------------------------------------------------------------------
 */
 
-export const applyCouponAction =
-  createAsyncThunk(
-    "cart/applyCoupon",
-    async (couponCode, { rejectWithValue }) => {
-      try {
-        return await applyCoupon(couponCode);
-      } catch (error) {
-        return rejectWithValue(error.message);
-      }
+export const applyCouponAction = createAsyncThunk(
+  "cart/applyCoupon",
+  async (couponCode, thunkAPI) => {
+    try {
+      return await applyCoupon(couponCode);
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.message);
     }
-  );
+  }
+);
 
 /*
 |--------------------------------------------------------------------------
-| Inventory Validation
+| Validate Inventory
 |--------------------------------------------------------------------------
 */
 
-export const validateCartInventory =
-  createAsyncThunk(
-    "cart/validateInventory",
-    async (_, { rejectWithValue }) => {
-      try {
-        return await validateInventory();
-      } catch (error) {
-        return rejectWithValue(error.message);
-      }
+export const validateCartInventory = createAsyncThunk(
+  "cart/validateInventory",
+  async (_, thunkAPI) => {
+    try {
+      return await validateInventory();
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.message);
     }
-  );
+  }
+);
 
 /*
 |--------------------------------------------------------------------------
-| Shipping Estimate
+| Estimate Shipping
 |--------------------------------------------------------------------------
 */
 
-export const estimateCartShipping =
-  createAsyncThunk(
-    "cart/estimateShipping",
-    async (addressId, { rejectWithValue }) => {
-      try {
-        return await estimateShipping(addressId);
-      } catch (error) {
-        return rejectWithValue(error.message);
-      }
+export const estimateCartShipping = createAsyncThunk(
+  "cart/estimateShipping",
+  async (addressId, thunkAPI) => {
+    try {
+      return await estimateShipping(addressId);
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.message);
     }
-  );
+  }
+);
 
 /*
 |--------------------------------------------------------------------------
@@ -183,14 +173,13 @@ export const estimateCartShipping =
 |--------------------------------------------------------------------------
 */
 
-export const mergeCart =
-  createAsyncThunk(
-    "cart/mergeCart",
-    async (guestCart, { rejectWithValue }) => {
-      try {
-        return await mergeGuestCart(guestCart);
-      } catch (error) {
-        return rejectWithValue(error.message);
-      }
+export const mergeCart = createAsyncThunk(
+  "cart/mergeCart",
+  async (guestCart, thunkAPI) => {
+    try {
+      return await mergeGuestCart(guestCart);
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.message);
     }
-  );
+  }
+);

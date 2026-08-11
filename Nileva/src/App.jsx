@@ -30,7 +30,6 @@ import SettingsPage from "./Pages/RetailDashBoard/RetailPages/SettingsPage/Setti
 import SupplierOffers from "./Pages/RetailDashBoard/RetailPages/SupplierOffers/SupplierOffers.jsx";
 import AdminPortal from "./Pages/Admin/AdminPortal.jsx";
 import ShopBrowsingPage from "./Pages/ShopBrowsing/ShopBrowsingPage.jsx";
-import ProtectedRoute from "./routes/ProtectedRoute.jsx";
 import "./App.css"
 function App() {
   return (
@@ -41,10 +40,10 @@ function App() {
           <Route path="/product/:id" element={<ProductDetailPage />} />
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/shop" element={<ShopPage />} />
-          <Route path="/notification" element={<ProtectedRoute> <MessagePage /> </ProtectedRoute>} />
-          <Route path="/wishlist" element={ <ProtectedRoute> <WishList/> </ProtectedRoute>} />
+          <Route path="/notification" element={ <MessagePage /> } />
+          <Route path="/wishlist" element={ <WishList/> } />
           <Route path="/cart" element={<CartPage />} />
-          <Route path="/orders" element={ <ProtectedRoute> <Orders /> </ProtectedRoute>} />
+          <Route path="/orders" element={ <Orders /> } />
           <Route path="/agent" element={<AIShopper />} />
           <Route path="/services" element={<ServicePage />} />
           <Route path="/deals" element={<DealsPage />} />

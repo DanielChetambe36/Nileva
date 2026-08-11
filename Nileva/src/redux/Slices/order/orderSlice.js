@@ -1,6 +1,9 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 import {
+    createOrderAction,
+    estimateOrderAction,
+    validateOrderAction,
     loadOrdersAction,
     loadOrderAction,
     loadOrderHistoryAction,
@@ -27,6 +30,21 @@ const initialState = {
     Orders
     ==========================================
     */
+    /*
+    ==========================================
+    Checkout
+    ==========================================
+    */
+
+    checkout: {
+
+    validation: null,
+
+    estimate: null,
+
+    createdOrder: null
+
+    },
 
     activeOrders: [],
 
@@ -88,13 +106,18 @@ const initialState = {
 
     orderStatus: "IDLE",
 
-    /*
-    ==========================================
-    Loading
-    ==========================================
-    */
+        /*
+        ==========================================
+        Loading
+        ==========================================
+        */
 
-    loading: {
+     loading: {
+        checkout: false,
+
+        validation: false,
+
+        estimation: false,
 
         orders: false,
 
@@ -119,6 +142,11 @@ const initialState = {
     */
 
     error: {
+        checkout: null,
+
+        validation: null,
+
+        estimation: null,
 
         orders: null,
 
@@ -145,6 +173,22 @@ const orderSlice = createSlice({
     initialState,
 
     reducers: {
+
+        clearCheckout(state) {
+
+                    state.checkout.validation = null;
+
+                    state.checkout.estimate = null;
+
+                    state.checkout.createdOrder = null;
+
+                },
+
+        clearSelectedOrder(state) {
+
+            state.selectedOrder = null;
+
+        },
 
         resetOrderState() {
 
@@ -179,8 +223,96 @@ const orderSlice = createSlice({
         Orders
         ==========================================
         */
+        /*******************************************
+         Checkout
+        ********************************************/
+
+        .addCase(createOrderAction.pending, (state) => {
+
+            state.loading.checkout = true;
+
+            state.error.checkout = null;
+
+        })
+
+        .addCase(createOrderAction.fulfilled, (state, action) => {
+
+            state.loading.checkout = false;
+
+            state.checkout.createdOrder = action.payload;
+
+            state.selectedOrder = action.payload;
+
+            state.orderStatus = action.payload.status;
+
+        })
+
+        .addCase(createOrderAction.rejected, (state, action) => {
+
+            state.loading.checkout = false;
+
+            state.error.checkout = action.payload;
+
+        })
+
+        .addCase(estimateOrderAction.pending, (state) => {
+
+            state.loading.estimation = true;
+
+        })
+
+        .addCase(estimateOrderAction.fulfilled, (state, action) => {
+
+            state.loading.estimation = false;
+
+            state.checkout.estimate = action.payload;
+
+        })
+
+        .addCase(estimateOrderAction.rejected, (state, action) => {
+
+            state.loading.estimation = false;
+
+            state.error.estimation = action.payload;
+
+        })
+
+        .addCase(validateOrderAction.pending, (state) => {
+
+            
+             state.loading.orders = true;
+
+             state.error.orders = null;
+
+        })
+
+        .addCase(validateOrderAction.fulfilled, (state, action) => {
+
+            state.loading.validation = false;
+
+            state.checkout.validation = action.payload;
+
+        })
+
+        .addCase(validateOrderAction.rejected, (state, action) => {
+
+            state.loading.validation = false;
+
+            state.error.validation = action.payload;
+
+        })
+
+        .addCase(loadOrdersAction.pending, (state) => {
+
+                state.loading.orders = true;
+
+                state.error.orders = null;
+
+         })
 
         .addCase(loadOrdersAction.fulfilled, (state, action) => {
+
+            state.loading.orders = false;
 
             state.activeOrders = action.payload;
 
@@ -191,6 +323,14 @@ const orderSlice = createSlice({
             state.selectedOrder = action.payload;
 
             state.orderStatus = action.payload.status;
+
+        })
+
+        .addCase(loadOrdersAction.rejected, (state, action) => {
+
+            state.loading.orders = false;
+
+            state.error.orders = action.payload;
 
         })
 
@@ -265,13 +405,25 @@ const orderSlice = createSlice({
 
         .addCase(confirmDeliveryAction.fulfilled, (state) => {
 
-            state.orderStatus = "COMPLETED";
+             state.orderStatus = "COMPLETED";
+
+            if (state.selectedOrder) {
+
+                state.selectedOrder.status = "COMPLETED";
+
+            }
 
         })
 
         .addCase(cancelOrderAction.fulfilled, (state) => {
 
-            state.orderStatus = "CANCELLED";
+             state.orderStatus = "CANCELLED";
+
+            if (state.selectedOrder) {
+
+                state.selectedOrder.status = "CANCELLED";
+
+            }
 
         })
 

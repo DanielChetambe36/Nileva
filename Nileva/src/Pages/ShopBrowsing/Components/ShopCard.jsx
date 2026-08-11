@@ -5,7 +5,6 @@ import "./ShopCard.css";
 const ShopCard = ({ shop }) => {
   return (
     <article className="shop-card">
-
       {/* Banner */}
       <div
         className="shop-banner"
@@ -80,7 +79,7 @@ const ShopCard = ({ shop }) => {
 
         {/* Stats */}
 
-        <div className="stats-grid">
+        <div className="stats-grid1">
 
           <div>
             <strong>{shop.products}</strong>

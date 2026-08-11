@@ -2,14 +2,9 @@ import { createAsyncThunk } from "@reduxjs/toolkit";
 import apiClient from "../../../services/apiClient";
 
 import {login,register,logout,refreshToken,forgotPassword,resetPassword,verifyEmail,resendVerification,
-    getProfile,updateProfile,changePassword,enableTwoFactor,disableTwoFactor,} from "../../../services/auth/authAPI";
+    getProfile,updateProfile,changePassword,enableTwoFactor,disableTwoFactor} from "../auth/authAPI";
 
-/*
-|--------------------------------------------------------------------------
-| Authentication
-|--------------------------------------------------------------------------
-*/
-
+/* Authentication */
 export const loginUser = createAsyncThunk( "auth/login",
     async (credentials, { rejectWithValue }) => {
         try {
@@ -41,12 +36,7 @@ export const logoutUser = createAsyncThunk( "auth/logout",
     }
 );
 
-/*
-|--------------------------------------------------------------------------
-| Token Management
-|--------------------------------------------------------------------------
-*/
-
+/* Token Management */
 export const refreshAccessToken = createAsyncThunk("auth/refreshToken",
     async (refresh, { rejectWithValue }) => {
         try {
@@ -57,12 +47,7 @@ export const refreshAccessToken = createAsyncThunk("auth/refreshToken",
     }
 );
 
-/*
-|--------------------------------------------------------------------------
-| Profile
-|--------------------------------------------------------------------------
-*/
-
+/* Profile */
 export const fetchProfile = createAsyncThunk( "auth/profile",
     async (_, { rejectWithValue }) => {
         try {
@@ -83,12 +68,7 @@ export const updateUserProfile = createAsyncThunk("auth/updateProfile",
     }
 );
 
-/*
-|--------------------------------------------------------------------------
-| Password
-|--------------------------------------------------------------------------
-*/
-
+/* Password */
 export const forgotPasswordAction = createAsyncThunk("auth/forgotPassword",
     async (email, { rejectWithValue }) => {
         try {
@@ -119,12 +99,7 @@ export const changePasswordAction = createAsyncThunk("auth/changePassword",
     }
 );
 
-/*
-|--------------------------------------------------------------------------
-| Email Verification
-|--------------------------------------------------------------------------
-*/
-
+/* Email Verification */
 export const verifyEmailAction = createAsyncThunk("auth/verifyEmail",
     async (token, { rejectWithValue }) => {
         try {
@@ -145,12 +120,7 @@ export const resendVerificationAction = createAsyncThunk("auth/resendVerificatio
     }
 );
 
-/*
-|--------------------------------------------------------------------------
-| Two Factor Authentication
-|--------------------------------------------------------------------------
-*/
-
+/* Two Factor Authentication */
 export const enableTwoFactorAction = createAsyncThunk("auth/enable2FA",
     async (_, { rejectWithValue }) => {
         try {

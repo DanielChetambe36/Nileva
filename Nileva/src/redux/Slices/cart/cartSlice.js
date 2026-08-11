@@ -50,18 +50,13 @@ const cartSlice = createSlice({
     */
     addItem(state, action) {
       const item = action.payload;
-
       let shop = findShop(state.shops, item.shopId);
-
       if (!shop) {
         shop = {
           shopId: item.shopId,
           shopName: item.shopName,
-
           items: [],
-
           subtotal: 0,
-
           totalItems: 0,
         };
 

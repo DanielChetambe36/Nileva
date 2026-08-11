@@ -14,119 +14,55 @@
 */
 
 const trackedActions = {
-
-    /*
-    ===========================
-    Product
-    ===========================
-    */
-
+    /* Product */
     "product/loadProducts": "PRODUCTS_VIEWED",
-
     "product/search": "PRODUCT_SEARCHED",
-
     "product/viewProduct": "PRODUCT_VIEWED",
 
-    /*
-    ===========================
-    Cart
-    ===========================
-    */
-
+    /* Cart */
     "cart/addToCart": "PRODUCT_ADDED_TO_CART",
-
     "cart/removeFromCart": "PRODUCT_REMOVED_FROM_CART",
 
-    /*
-    ===========================
-    Wishlist
-    ===========================
-    */
-
+    /* Wishlist */
     "wishlist/add": "PRODUCT_WISHLISTED",
-
     "wishlist/remove": "PRODUCT_REMOVED_FROM_WISHLIST",
 
-    /*
-    ===========================
-    Checkout
-    ===========================
-    */
-
+    /* Checkout */
     "checkout/start": "CHECKOUT_STARTED",
-
     "checkout/complete": "CHECKOUT_COMPLETED",
 
-    /*
-    ===========================
-    Payment
-    ===========================
-    */
-
+    /* Payment */
     "payment/process": "PAYMENT_STARTED",
-
     "payment/success": "PAYMENT_COMPLETED",
 
-    /*
-    ===========================
-    Orders
-    ===========================
-    */
-
+    /* Orders */
     "order/create": "ORDER_CREATED",
-
     "order/cancel": "ORDER_CANCELLED",
 
-    /*
-    ===========================
-    Authentication
-    ===========================
-    */
-
+    /* Authentication */
     "auth/login": "USER_LOGIN",
-
     "auth/logout": "USER_LOGOUT"
-
 };
 
 const analytics = (store) => (next) => (action) => {
-
     const result = next(action);
-
     const eventName = trackedActions[action.type];
-
     if (eventName) {
-
         const analyticsEvent = {
-
             event: eventName,
-
             action: action.type,
-
             payload: action.payload,
-
             timestamp: new Date().toISOString()
-
         };
 
-        console.log(
-            "Analytics Event:",
-            analyticsEvent
-        );
+        console.log( "Analytics Event:", analyticsEvent );
 
         /*
-        ======================================
         Future Integration
-        ======================================
-
         analyticsService.track(analyticsEvent);
-
         */
-
     }
-
     return result;
-
 };
 
 export default analytics;

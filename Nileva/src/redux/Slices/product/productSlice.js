@@ -1,270 +1,345 @@
+// src/redux/product/productSlice.js
+
 import { createSlice } from "@reduxjs/toolkit";
 
+import {
+  /* Producer */
+  createProduct,
+  updateProduct,
+  deleteProduct,
+  publishProduct,
+  archiveProduct,
+  uploadProductImages,
+  deleteProductImage,
+  fetchMyProducts,
+
+  /* Discovery */
+  fetchProducts,
+  fetchProductById,
+  searchProducts,
+  fetchFeaturedProducts,
+  fetchTrendingProducts,
+  fetchRecommendedProducts,
+  fetchNewArrivals,
+  fetchCategories,
+  fetchBrands,
+  fetchProductsByCategory,
+  fetchProductsByBrand,
+  fetchProductByBarcode,
+  fetchProductBySku,
+  fetchSimilarProducts,
+  fetchProductReviews,
+  fetchProductRating,
+  fetchProductSpecifications,
+  fetchProductImages,
+} from "./productActions";
+
 const initialState = {
-  // ============================
-  // Product Data
-  // ============================
+  /* General */
+  loading: false,
+  error: null,
+  success: false,
+
+  /* Product Collections */
   products: [],
+  myProducts: [],
   featuredProducts: [],
   trendingProducts: [],
   recommendedProducts: [],
-  recentlyViewed: [],
+  newArrivals: [],
+  searchResults: [],
+  categoryProducts: [],
+  brandProducts: [],
+  similarProducts: [],
 
-  // ============================
-  // Product Metadata
-  // ============================
+  /* Single Product */
+  selectedProduct: null,
+  barcodeProduct: null,
+  skuProduct: null,
+
+  /* Product Metadata */
   categories: [],
   brands: [],
 
-  // ============================
-  // Search
-  // ============================
-  search: "",
+  /* Product Details */
+  reviews: [],
+  rating: null,
+  specifications: [],
+  images: [],
 
-  // ============================
-  // Filters
-  // ============================
-  filters: {
-    category: "",
-    brand: "",
-    minPrice: 0,
-    maxPrice: 1000000,
-    rating: 0,
-    availability: "all",
-  },
-
-  // ============================
-  // Sorting
-  // ============================
-  sorting: {
-    field: "name",
-    direction: "asc",
-  },
-
-  // ============================
-  // Pagination
-  // ============================
-  pagination: {
-    currentPage: 1,
-    pageSize: 20,
-    totalPages: 1,
-    totalProducts: 0,
-  },
-
-  // ============================
-  // Loading
-  // ============================
-  loading: false,
-
-  // ============================
-  // Error
-  // ============================
-  error: null,
+  /* Pagination */
+  page: 0,
+  size: 20,
+  totalPages: 0,
+  totalElements: 0,
 };
 
 const productSlice = createSlice({
   name: "product",
-
   initialState,
 
   reducers: {
-    // ============================
-    // Loading
-    // ============================
-    setLoading(state, action) {
-      state.loading = action.payload;
+    clearProductError: (state) => {
+      state.error = null;
     },
 
-    setError(state, action) {
-      state.error = action.payload;
+    clearProductSuccess: (state) => {
+      state.success = false;
     },
 
-    // ============================
-    // Products
-    // ============================
-    setProducts(state, action) {
-      state.products = action.payload;
-      state.pagination.totalProducts = action.payload.length;
+    clearSelectedProduct: (state) => {
+      state.selectedProduct = null;
+      state.reviews = [];
+      state.rating = null;
+      state.specifications = [];
+      state.images = [];
     },
 
-    setFeaturedProducts(state, action) {
-      state.featuredProducts = action.payload;
-    },
+    resetProductState: () => initialState,
+  },
 
-    setTrendingProducts(state, action) {
-      state.trendingProducts = action.payload;
-    },
+  extraReducers: (builder) => {
+    builder
 
-    setRecommendedProducts(state, action) {
-      state.recommendedProducts = action.payload;
-    },
+      /* ======================================================
+         GENERIC PENDING
+      ====================================================== */
 
-    // ============================
-    // Metadata
-    // ============================
-    setCategories(state, action) {
-      state.categories = action.payload;
-    },
+      .addMatcher(
+        (action) => action.type.startsWith("product/") && action.type.endsWith("/pending"),
+        (state) => {
+          state.loading = true;
+          state.error = null;
+          state.success = false;
+        }
+      )
 
-    setBrands(state, action) {
-      state.brands = action.payload;
-    },
+      /* ======================================================
+         GENERIC REJECTED
+      ====================================================== */
 
-    // ============================
-    // Search
-    // ============================
-    setSearch(state, action) {
-      state.search = action.payload;
-      state.pagination.currentPage = 1;
-    },
+      .addMatcher(
+        (action) => action.type.startsWith("product/") && action.type.endsWith("/rejected"),
+        (state, action) => {
+          state.loading = false;
+          state.error = action.payload || action.error.message;
+        }
+      )
 
-    clearSearch(state) {
-      state.search = "";
-    },
+      /* ======================================================
+         CREATE PRODUCT
+      ====================================================== */
 
-    // ============================
-    // Filters
-    // ============================
-    updateFilters(state, action) {
-      state.filters = {
-        ...state.filters,
-        ...action.payload,
-      };
+      .addCase(createProduct.fulfilled, (state, action) => {
+        state.loading = false;
+        state.success = true;
+        state.myProducts.unshift(action.payload);
+      })
 
-      state.pagination.currentPage = 1;
-    },
+      /* ======================================================
+         UPDATE PRODUCT
+      ====================================================== */
 
-    clearFilters(state) {
-      state.filters = initialState.filters;
-    },
+      .addCase(updateProduct.fulfilled, (state, action) => {
+        state.loading = false;
+        state.success = true;
 
-    // ============================
-    // Sorting
-    // ============================
-    setSorting(state, action) {
-      state.sorting = action.payload;
-    },
+        const updated = action.payload;
 
-    // ============================
-    // Pagination
-    // ============================
-    setCurrentPage(state, action) {
-      state.pagination.currentPage = action.payload;
-    },
+        state.myProducts = state.myProducts.map((p) =>
+          p.id === updated.id ? updated : p
+        );
 
-    setPageSize(state, action) {
-      state.pagination.pageSize = action.payload;
-    },
+        state.products = state.products.map((p) =>
+          p.id === updated.id ? updated : p
+        );
 
-    setTotalPages(state, action) {
-      state.pagination.totalPages = action.payload;
-    },
+        if (state.selectedProduct?.id === updated.id) {
+          state.selectedProduct = updated;
+        }
+      })
 
-    // ============================
-    // Recently Viewed
-    // ============================
-    addRecentlyViewed(state, action) {
-      const product = action.payload;
+      /* ======================================================
+         DELETE PRODUCT
+      ====================================================== */
 
-      state.recentlyViewed = [
-        product,
-        ...state.recentlyViewed.filter(
-          (item) => item.id !== product.id
-        ),
-      ].slice(0, 20);
-    },
+      .addCase(deleteProduct.fulfilled, (state, action) => {
+        state.loading = false;
+        state.success = true;
 
-    clearRecentlyViewed(state) {
-      state.recentlyViewed = [];
-    },
+        const id = action.meta.arg;
 
-    // ============================
-    // Reset Entire Product State
-    // ============================
-    resetProductState() {
-      return initialState;
-    },
+        state.myProducts = state.myProducts.filter((p) => p.id !== id);
+        state.products = state.products.filter((p) => p.id !== id);
+      })
+
+      /* ======================================================
+         PUBLISH PRODUCT
+      ====================================================== */
+
+      .addCase(publishProduct.fulfilled, (state, action) => {
+        state.loading = false;
+        state.success = true;
+
+        const updated = action.payload;
+
+        state.myProducts = state.myProducts.map((p) =>
+          p.id === updated.id ? updated : p
+        );
+      })
+
+      /* ======================================================
+         ARCHIVE PRODUCT
+      ====================================================== */
+
+      .addCase(archiveProduct.fulfilled, (state, action) => {
+        state.loading = false;
+        state.success = true;
+
+        const updated = action.payload;
+
+        state.myProducts = state.myProducts.map((p) =>
+          p.id === updated.id ? updated : p
+        );
+      })
+
+      /* ======================================================
+         PRODUCT IMAGES
+      ====================================================== */
+
+      .addCase(uploadProductImages.fulfilled, (state, action) => {
+        state.loading = false;
+        state.success = true;
+        state.images = action.payload;
+      })
+
+      .addCase(deleteProductImage.fulfilled, (state, action) => {
+        state.loading = false;
+        state.success = true;
+        state.images = state.images.filter(
+          (img) => img.id !== action.meta.arg.imageId
+        );
+      })
+
+      /* ======================================================
+         MY PRODUCTS
+      ====================================================== */
+
+      .addCase(fetchMyProducts.fulfilled, (state, action) => {
+        state.loading = false;
+        state.myProducts = action.payload.content || action.payload;
+      })
+
+      /* ======================================================
+         PRODUCTS
+      ====================================================== */
+
+      .addCase(fetchProducts.fulfilled, (state, action) => {
+        state.loading = false;
+
+        if (action.payload.content) {
+          state.products = action.payload.content;
+          state.page = action.payload.number;
+          state.size = action.payload.size;
+          state.totalPages = action.payload.totalPages;
+          state.totalElements = action.payload.totalElements;
+        } else {
+          state.products = action.payload;
+        }
+      })
+
+      .addCase(fetchProductById.fulfilled, (state, action) => {
+        state.loading = false;
+        state.selectedProduct = action.payload;
+      })
+
+      .addCase(searchProducts.fulfilled, (state, action) => {
+        state.loading = false;
+        state.searchResults = action.payload;
+      })
+
+      .addCase(fetchFeaturedProducts.fulfilled, (state, action) => {
+        state.loading = false;
+        state.featuredProducts = action.payload;
+      })
+
+      .addCase(fetchTrendingProducts.fulfilled, (state, action) => {
+        state.loading = false;
+        state.trendingProducts = action.payload;
+      })
+
+      .addCase(fetchRecommendedProducts.fulfilled, (state, action) => {
+        state.loading = false;
+        state.recommendedProducts = action.payload;
+      })
+
+      .addCase(fetchNewArrivals.fulfilled, (state, action) => {
+        state.loading = false;
+        state.newArrivals = action.payload;
+      })
+
+      .addCase(fetchCategories.fulfilled, (state, action) => {
+        state.loading = false;
+        state.categories = action.payload;
+      })
+
+      .addCase(fetchBrands.fulfilled, (state, action) => {
+        state.loading = false;
+        state.brands = action.payload;
+      })
+
+      .addCase(fetchProductsByCategory.fulfilled, (state, action) => {
+        state.loading = false;
+        state.categoryProducts = action.payload;
+      })
+
+      .addCase(fetchProductsByBrand.fulfilled, (state, action) => {
+        state.loading = false;
+        state.brandProducts = action.payload;
+      })
+
+      .addCase(fetchProductByBarcode.fulfilled, (state, action) => {
+        state.loading = false;
+        state.barcodeProduct = action.payload;
+      })
+
+      .addCase(fetchProductBySku.fulfilled, (state, action) => {
+        state.loading = false;
+        state.skuProduct = action.payload;
+      })
+
+      .addCase(fetchSimilarProducts.fulfilled, (state, action) => {
+        state.loading = false;
+        state.similarProducts = action.payload;
+      })
+
+      .addCase(fetchProductReviews.fulfilled, (state, action) => {
+        state.loading = false;
+        state.reviews = action.payload;
+      })
+
+      .addCase(fetchProductRating.fulfilled, (state, action) => {
+        state.loading = false;
+        state.rating = action.payload;
+      })
+
+      .addCase(fetchProductSpecifications.fulfilled, (state, action) => {
+        state.loading = false;
+        state.specifications = action.payload;
+      })
+
+      .addCase(fetchProductImages.fulfilled, (state, action) => {
+        state.loading = false;
+        state.images = action.payload;
+      });
   },
 });
 
 export const {
-  setLoading,
-  setError,
-
-  setProducts,
-  setFeaturedProducts,
-  setTrendingProducts,
-  setRecommendedProducts,
-
-  setCategories,
-  setBrands,
-
-  setSearch,
-  clearSearch,
-
-  updateFilters,
-  clearFilters,
-
-  setSorting,
-
-  setCurrentPage,
-  setPageSize,
-  setTotalPages,
-
-  addRecentlyViewed,
-  clearRecentlyViewed,
-
+  clearProductError,
+  clearProductSuccess,
+  clearSelectedProduct,
   resetProductState,
 } = productSlice.actions;
 
 export default productSlice.reducer;
-
-/**
- * import { createSlice } from "@reduxjs/toolkit";
-
-import {
-  fetchProducts,
-  fetchCategories,
-  fetchBrands,
-  fetchFeaturedProducts,
-  fetchTrendingProducts,
-  fetchRecommendedProducts,
-  fetchSearchResults,
-} from "./productActions";
- */
-
-/**
- * import { useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
-
-import { fetchProducts } from "../redux/slices/product/productActions";
-
-import {
-  selectPaginatedProducts,
-  selectLoading,
-} from "../redux/slices/product/productSelectors";
-
-export default function Marketplace() {
-  const dispatch = useDispatch();
-
-  const products = useSelector(selectPaginatedProducts);
-
-  const loading = useSelector(selectLoading);
-
-  useEffect(() => {
-    dispatch(fetchProducts());
-  }, [dispatch]);
-
-  if (loading) {
-    return <h2>Loading...</h2>;
-  }
-
-  return (
-    <>
-      {products.map((product) => (
-        <div key={product.id}>{product.name}</div>
-      ))}
-    </>
-  );
-}
- */

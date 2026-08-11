@@ -34,7 +34,10 @@ const filterUsers = users.filter(user => {
       <div className="top-nav">
         <button className="active">Home</button>
         <button>User Management</button>
+        <button>Role Management</button>
+        <button>Shops Management</button>
         <button>Product Management</button>
+         <button>System Settings</button>
       </div>
     <section className="userSection">
       {/* Summary Cards */}

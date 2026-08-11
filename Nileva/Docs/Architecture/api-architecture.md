@@ -277,7 +277,7 @@ Example endpoints:
 ```text
 GET  /api/v1/shops
 GET  /api/v1/shops/{shopId}
-POST /api/v1/shops
+POST /api/v1/shops      
 PUT  /api/v1/shops/{shopId}
 ```
 

@@ -10,15 +10,34 @@ const selectOrderState = (state) => state.order;
 
 /*
 |--------------------------------------------------------------------------
+| Checkout
+|--------------------------------------------------------------------------
+*/
+
+export const selectCheckout = (state) =>
+    selectOrderState(state).checkout;
+
+export const selectCheckoutValidation = (state) =>
+    selectCheckout(state).validation;
+
+export const selectCheckoutEstimate = (state) =>
+    selectCheckout(state).estimate;
+
+export const selectCreatedOrder = (state) =>
+    selectCheckout(state).createdOrder;
+
+/*
+|--------------------------------------------------------------------------
 | Orders
 |--------------------------------------------------------------------------
 */
 
 export const selectActiveOrders = (state) =>
-    selectOrderState(state).activeOrders;
+    selectOrderState(state).activeOrders ?? [];
+    
 
 export const selectOrderHistory = (state) =>
-    selectOrderState(state).orderHistory;
+    selectOrderState(state).orderHistory ?? [];
 
 export const selectSelectedOrder = (state) =>
     selectOrderState(state).selectedOrder;
@@ -33,10 +52,10 @@ export const selectOrderStatus = (state) =>
 */
 
 export const selectFulfillmentGroups = (state) =>
-    selectOrderState(state).fulfillmentGroups;
+    selectOrderState(state).fulfillmentGroups ?? [];
 
 export const selectShipments = (state) =>
-    selectOrderState(state).shipments;
+    selectOrderState(state).shipments ?? [];
 
 export const selectCourier = (state) =>
     selectOrderState(state).courier;
@@ -51,13 +70,13 @@ export const selectTracking = (state) =>
     selectOrderState(state).tracking;
 
 export const selectTimeline = (state) =>
-    selectOrderState(state).timeline;
+    selectOrderState(state).timeline ?? [];
 
 export const selectLiveTracking = (state) =>
     selectOrderState(state).liveTracking;
 
 export const selectOrderEvents = (state) =>
-    selectOrderState(state).events;
+    selectOrderState(state).events ?? [];
 
 /*
 |--------------------------------------------------------------------------
@@ -256,3 +275,259 @@ createSelector(
 
     })
 );
+
+/**
+ * Dedicated Selectors
+ */
+export const selectOrdersLoading = (state) =>
+    selectOrderLoading(state).orders;
+
+export const selectCheckoutLoading = (state) =>
+    selectOrderLoading(state).checkout;
+
+export const selectValidationLoading = (state) =>
+    selectOrderLoading(state).validation;
+
+export const selectEstimateLoading = (state) =>
+    selectOrderLoading(state).estimation;
+
+export const selectTrackingLoading = (state) =>
+    selectOrderLoading(state).tracking;
+
+export const selectShipmentLoading = (state) =>
+    selectOrderLoading(state).shipment;
+
+/**
+ * Error Selectors
+ */
+export const selectCheckoutError = (state) =>
+    selectOrderErrors(state).checkout;
+
+export const selectValidationError = (state) =>
+    selectOrderErrors(state).validation;
+
+export const selectEstimateError = (state) =>
+    selectOrderErrors(state).estimation;
+
+export const selectOrdersError = (state) =>
+    selectOrderErrors(state).orders;
+
+export const selectTrackingError = (state) =>
+    selectOrderErrors(state).tracking;
+
+/**
+ * Checkout Selectors
+ */
+
+export const selectCheckoutTotal =
+createSelector(
+
+    [selectCheckoutEstimate],
+
+    (estimate) =>
+
+        estimate?.grandTotal ??
+
+        estimate?.total ??
+
+        0
+
+);
+
+export const selectCheckoutItemCount =
+createSelector(
+
+    [selectCheckoutEstimate],
+
+    (estimate) =>
+
+        estimate?.items?.reduce(
+
+            (sum, item) =>
+
+                sum + item.quantity,
+
+            0
+
+        ) ?? 0
+
+);
+
+export const selectActiveShipment =
+createSelector(
+
+    [selectShipments],
+
+    (shipments) =>
+
+        shipments.find(
+
+            shipment =>
+
+                shipment.status !== "DELIVERED"
+
+        ) ?? null
+
+);
+
+export const selectLatestOrderEvent =
+createSelector(
+
+    [selectOrderEvents],
+
+    (events) =>
+
+        events.length
+
+            ? events[events.length - 1]
+
+            : null
+
+);
+
+export const selectDeliveredShipments =
+createSelector(
+
+    [selectShipments],
+
+    (shipments) =>
+
+        shipments.filter(
+
+            shipment =>
+
+                shipment.status === "DELIVERED"
+
+        )
+
+);
+
+export const selectShipmentProgress =
+createSelector(
+
+    [selectShipments],
+
+    (shipments) => {
+
+        if (!shipments.length) {
+
+            return 0;
+
+        }
+
+        const delivered = shipments.filter(
+
+            shipment =>
+
+                shipment.status === "DELIVERED"
+
+        ).length;
+
+        return Math.round(
+
+            (delivered / shipments.length) * 100
+
+        );
+
+    }
+
+);
+
+export const selectTotalSpent =
+createSelector(
+
+    [selectOrderHistory],
+
+    (orders) =>
+
+        orders.reduce(
+
+            (sum, order) =>
+
+                sum + (order.total ?? 0),
+
+            0
+
+        )
+
+);
+
+export const selectAverageOrderValue =
+createSelector(
+
+    [selectOrderHistory],
+
+    (orders) => {
+
+        if (!orders.length) {
+
+            return 0;
+
+        }
+
+        const total = orders.reduce(
+
+            (sum, order) =>
+
+                sum + (order.total ?? 0),
+
+            0
+
+        );
+
+        return total / orders.length;
+
+    }
+
+);
+
+export const selectOrdersAwaitingReview =
+createSelector(
+
+    [selectOrderHistory],
+
+    (orders) =>
+
+        orders.filter(
+
+            order =>
+
+                order.status === "COMPLETED"
+
+                &&
+
+                !order.reviewSubmitted
+
+        )
+
+);
+
+export const selectIsMultiShopOrder =
+createSelector(
+
+    [selectSelectedOrder],
+
+    (order) => {
+
+        if (!order?.items) {
+
+            return false;
+
+        }
+
+        const shops = new Set(
+
+            order.items.map(
+
+                item => item.shopId
+
+            )
+
+        );
+
+        return shops.size > 1;
+
+    }
+
+);
+

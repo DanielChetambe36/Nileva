@@ -126,3 +126,48 @@ export const submitCheckout = (
         "/checkout/submit",
         checkoutPayload
     );
+
+    /**
+     * checkout-service
+│
+├── config
+│   ├── RestClientConfig.java
+│   ├── SecurityConfig.java
+│   └── CheckoutProperties.java
+│
+├── controller
+│   └── CheckoutController.java
+│
+├── service
+│   ├── CheckoutService.java
+│   └── CheckutServiceImpl.java
+│
+├── client
+│   ├── CartClient.java
+│   ├── UserClient.java
+│   ├── InventoryClient.java
+│   ├── CourierClient.java
+│   ├── PromotionClient.java
+│   ├── OrderClient.java
+│   └── BillingClient.java
+│
+├── dto
+│   ├── request
+│   └── response
+│
+├── exception
+│
+└── CheckoutServiceApplication.java
+     */
+
+/**
+ * Checkout
+    │
+    ├── Cart
+    ├── User
+    ├── Promotion
+    ├── Courier
+    ├── Reservation
+    ├── Payment
+    └── Order
+ */
