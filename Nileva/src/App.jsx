@@ -30,6 +30,7 @@ import SettingsPage from "./Pages/RetailDashBoard/RetailPages/SettingsPage/Setti
 import SupplierOffers from "./Pages/RetailDashBoard/RetailPages/SupplierOffers/SupplierOffers.jsx";
 import AdminPortal from "./Pages/Admin/AdminPortal.jsx";
 import ShopBrowsingPage from "./Pages/ShopBrowsing/ShopBrowsingPage.jsx";
+import ForgotPassword from "./Pages/LoginPage/ForgotPassword/ForgotPassword.jsx";
 import "./App.css"
 function App() {
   return (
@@ -59,7 +60,9 @@ function App() {
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/dashBoard" element={<RetailerDashboard />} />
           <Route path="/adminPortal" element={<AdminPortal />} />
-          <Route path="/browseShop" element={<ShopBrowsingPage />} />
+        <Route path="/browseShop" element={<ShopBrowsingPage />} />
+        <Route path="/forgot-password" element={<ForgotPassword />}
+/>
         </Routes>
     </BrowserRouter>
   );

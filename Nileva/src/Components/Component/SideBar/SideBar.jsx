@@ -1,6 +1,9 @@
 import "./SideBar.css"
-function SideBar({ sidebarOpen }){
-    return(
+import { useState } from "react";
+function SideBar({ sidebarOpen }) {
+
+    return (
+        <>
         <aside className= {`sidebar2 ${sidebarOpen ? "open" : ""}`}>
           <div className="navHeader">
           <div className="logo">
@@ -57,12 +60,9 @@ function SideBar({ sidebarOpen }){
                     <li><a href="/blog">🧾 Latest Articles</a></li>
                 </ul>
             </div>
-
-            <div class="menu-section">
-                <a href="/settings"><h4>Acount settings</h4></a>
             </div>
-            </div>
-      </aside>
+            </aside>
+    </>
     );
 }
 

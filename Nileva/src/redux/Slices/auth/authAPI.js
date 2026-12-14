@@ -10,7 +10,9 @@ export const refreshToken = (refreshToken) => apiClient.post("/auth/refresh", { 
 
 /* Password */
 export const forgotPassword = (email) => apiClient.post("/auth/forgot-password", { email });
-export const resetPassword = (payload) => apiClient.post( "/auth/reset-password", payload );
+export const resetPassword = (payload) => apiClient.post("/auth/reset-password", payload);
+export const verifyResetOtp = (payload) =>
+  apiClient.post("/auth/verify-reset-otp", payload);
 
 /* Email Verification */
 export const verifyEmail = (token) => apiClient.post("/auth/verify-email", { token });

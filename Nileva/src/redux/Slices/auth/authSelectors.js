@@ -13,6 +13,9 @@ export const selectRegisterLoading = (state) => state.auth.loading.register;
 
 export const selectLoginError = (state) => state.auth.error.login;
 export const selectRegisterError = (state) => state.auth.error.register;
+
+export const selectLogoutLoading = (state) =>
+    state.auth.loading.logout;
 /*
 |--------------------------------------------------------------------------
 | Authentication
@@ -35,7 +38,6 @@ export const selectTokenExpiry = (state) =>
 | User
 |--------------------------------------------------------------------------
 */
-
 export const selectCurrentUser = (state) =>
     selectAuthState(state).user;
 
@@ -84,11 +86,41 @@ export const selectAuthLoading = (state) =>
 export const selectAuthErrors = (state) =>
     selectAuthState(state).error;
 
+
+/*Profile Loading & Errors*/
+
+export const selectProfileLoading = (state) =>
+    selectAuthState(state).loading.profile;
+
+export const selectProfileError = (state) =>
+    selectAuthState(state).error.profile;
+
+export const selectProfileUpdateLoading = (state) =>
+    selectAuthState(state).loading.updateProfile;
+
+export const selectProfileUpdateError = (state) =>
+    selectAuthState(state).error.updateProfile;
+
 /*
+
+/*
+
 |--------------------------------------------------------------------------
 | Memoized Selectors
 |--------------------------------------------------------------------------
 */
+
+/**
+ * User First Name
+ */
+export const selectUserFirstName = createSelector(
+    [selectUserProfile],
+    (profile) => {
+        if (!profile) return "";
+
+        return profile.firstName || "";
+    }
+);
 
 /**
  * User Full Name
@@ -99,7 +131,10 @@ export const selectUserFullName = createSelector(
 
         if (!profile) return "";
 
-        return `${profile.firstName} ${profile.lastName}`;
+        return [
+            profile.firstName,
+            profile.lastName
+        ].filter(Boolean).join(" ");
     }
 );
 
@@ -112,10 +147,10 @@ export const selectUserInitials = createSelector(
 
         if (!profile) return "";
 
-        return (
-            profile.firstName.charAt(0) +
-            profile.lastName.charAt(0)
-        ).toUpperCase();
+        const first = profile.firstName?.charAt(0) || "";
+        const last = profile.lastName?.charAt(0) || "";
+
+        return `${first}${last}`.toUpperCase();
     }
 );
 

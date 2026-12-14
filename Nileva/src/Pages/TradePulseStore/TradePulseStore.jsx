@@ -12,10 +12,18 @@ import BulkOrderModal from "../../Components/Modals/BulkOrder/BulkOrderModel";
 import similarProducts from "../../data/similarProducts.js"
 import ShopGrid from "../ShopBrowsing/Components/ShopGrid.jsx";
 import shopOptions from "./shopOptions.jsx";
+import { useSelector } from "react-redux";
+import {
+    selectIsAuthenticated,
+    selectUserProfile
+} from "../../redux/slices/auth/authSelectors";
 
 
 function TradePulseStore() {
   const navigate = useNavigate();
+  const isAuthenticated = useSelector(selectIsAuthenticated);
+  const userProfile = useSelector(selectUserProfile);
+  const firstName = userProfile?.firstName || "User";
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedBrand, setSelectedBrand] = useState("All");
@@ -86,7 +94,15 @@ function TradePulseStore() {
           default:
             return 0;
         }
-      });
+    });
+  
+  const handleProfileNavigation = () => {
+    if (isAuthenticated) {
+        navigate("/profile");
+    } else {
+        navigate("/login");
+    }
+};
 
 useEffect(() => {
   setCurrentPage(1);
@@ -103,7 +119,7 @@ useEffect(() => {
         <button className="hamburger" onClick={toggleSidebar}>
           ☰  
         </button>
-        Trade<span>Pulse</span>
+        TP<span>ShopX</span>
         </div>
 
         <div className="search-bar">
@@ -119,12 +135,21 @@ useEffect(() => {
         </div>
 
         <div className="nav-links">
-          <p onClick={() => navigate("/login")}>Hello, User</p>
+          <p
+              style={{ cursor: "pointer" }}
+          >
+              Hello, {isAuthenticated && firstName ? firstName : "User"}
+          </p>
           <Link to="/orders"><p>Orders</p></Link>
           <Link to="/cart"><p>Cart 🛒</p></Link>
           <Link to="/wishlist"><p>Wishlist</p></Link>
           <Link to="/notification"><p>Notifications</p></Link>
-          <Link to = "/profile"><p>Profle 👤</p></Link>
+         <p
+              onClick={handleProfileNavigation}
+              style={{ cursor: "pointer" }}
+          >
+              Profile 👤
+          </p>
         </div>
 
       </header>

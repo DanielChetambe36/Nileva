@@ -1,7 +1,7 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import apiClient from "../../../services/apiClient";
 
-import {login,register,logout,refreshToken,forgotPassword,resetPassword,verifyEmail,resendVerification,
+import {login,register,logout,refreshToken,forgotPassword,verifyResetOtp,resetPassword,verifyEmail,resendVerification,
     getProfile,updateProfile,changePassword,enableTwoFactor,disableTwoFactor} from "../auth/authAPI";
 
 /* Authentication */
@@ -47,13 +47,32 @@ export const refreshAccessToken = createAsyncThunk("auth/refreshToken",
     }
 );
 
+export const verifyResetOtpAction = createAsyncThunk(
+    "auth/verifyResetOtp",
+    async (payload, { rejectWithValue }) => {
+        try {
+            return await verifyResetOtp(payload);
+        } catch (error) {
+            return rejectWithValue(
+                 error.response?.data?.message ||
+                error.message ||
+                "OTP verification failed."
+            );
+        }
+    }
+);
+
 /* Profile */
 export const fetchProfile = createAsyncThunk( "auth/profile",
     async (_, { rejectWithValue }) => {
         try {
             return await getProfile();
         } catch (error) {
-            return rejectWithValue(error.message);
+            return rejectWithValue(
+                error.response?.data?.message ||
+             error.message ||
+                "Something went wrong. Please try again."
+            );
         }
     }
 );
@@ -63,7 +82,11 @@ export const updateUserProfile = createAsyncThunk("auth/updateProfile",
         try {
             return await updateProfile(profile);
         } catch (error) {
-            return rejectWithValue(error.message);
+            return rejectWithValue(
+                 error.response?.data?.message ||
+                error.message ||
+                "Failed to update profile. Please try again."
+            );
         }
     }
 );

@@ -11,12 +11,12 @@ class ApiClient {
     const response = await fetch(
       `${this.baseURL}${endpoint}`,
       {
+        ...options,
         headers: {
           "Content-Type": "application/json",
           ...(token && { Authorization: `Bearer ${token}`, }),
           ...options.headers,
         },
-        ...options,
       }
     );
 
