@@ -1,0 +1,360 @@
+/* ===================================================
+   TradePulse Shop Browsing Page
+=================================================== */
+
+/* ---------- Variables ---------- */
+
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #dbeafe;
+
+  --secondary: #ff8c00;
+  --secondary-dark: #e67900;
+
+  --success: #16a34a;
+  --danger: #dc2626;
+
+  --text-primary: #1f2937;
+  --text-secondary: #6b7280;
+
+  --background: #f5f7fb;
+  --surface: #ffffff;
+
+  --border: #e5e7eb;
+
+  --shadow-sm: 0 6px 18px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 20px 45px rgba(15, 23, 42, 0.12);
+
+  --radius: 18px;
+}
+
+/* ---------- Page ---------- */
+
+.shopBrowsingPage {
+  min-height: 100vh;
+  background: var(--background);
+}
+
+/* ===================================================
+   HERO SECTION
+=================================================== */
+
+.shopsHero {
+  position: relative;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      rgba(30, 58, 138, .88),
+      rgba(30, 58, 138, .88)
+    ),
+    url("https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?auto=format&fit=crop&w=1600&q=80");
+
+  background-size: cover;
+  background-position: center;
+
+  padding: 90px 8%;
+}
+
+.shopsHero::before{
+  content:"";
+  position:absolute;
+  width:420px;
+  height:420px;
+  border-radius:50%;
+  background:rgba(255,255,255,.05);
+  top:-120px;
+  right:-120px;
+}
+
+.shopsHero::after{
+  content:"";
+  position:absolute;
+  width:250px;
+  height:250px;
+  border-radius:50%;
+  background:rgba(255,255,255,.05);
+  bottom:-70px;
+  left:-70px;
+}
+
+.heroContent{
+  position:relative;
+  z-index:2;
+  max-width:760px;
+}
+
+.heroContent h1{
+  color:#fff;
+  font-size:3rem;
+  margin-bottom:20px;
+  line-height:1.15;
+}
+
+.heroContent p{
+  color:rgba(255,255,255,.92);
+  font-size:1.1rem;
+  line-height:1.8;
+  margin-bottom:35px;
+  max-width:650px;
+}
+
+/* ===================================================
+   MAIN CONTENT
+=================================================== */
+
+.shopSection{
+  padding:50px 8%;
+}
+
+.sectionHeader{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:30px;
+}
+
+.sectionHeader h2{
+  color:var(--text-primary);
+  font-size:2rem;
+  margin:0;
+}
+
+.sectionHeader span{
+  color:var(--text-secondary);
+  font-weight:600;
+}
+
+/* ===================================================
+   OPTIONAL CATEGORY PILLS
+=================================================== */
+
+.categoryScroller{
+  display:flex;
+  gap:15px;
+  overflow-x:auto;
+  margin:35px 8%;
+  scrollbar-width:none;
+}
+
+.categoryScroller::-webkit-scrollbar{
+  display:none;
+}
+
+.categoryChip{
+  white-space:nowrap;
+  padding:12px 20px;
+  border-radius:999px;
+  background:white;
+  border:1px solid var(--border);
+  cursor:pointer;
+  transition:.25s;
+  font-weight:600;
+  color:var(--text-secondary);
+}
+
+.categoryChip:hover{
+  background:var(--primary);
+  color:white;
+}
+
+.categoryChip.active{
+  background:var(--secondary);
+  color:white;
+  border-color:var(--secondary);
+}
+
+/* ===================================================
+   FEATURE STRIP (Optional)
+=================================================== */
+
+.featureStrip{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:25px;
+  padding:40px 8%;
+}
+
+.featureCard{
+  background:white;
+  border-radius:18px;
+  padding:28px;
+  text-align:center;
+  box-shadow:var(--shadow-sm);
+}
+
+.featureCard h3{
+  margin-top:15px;
+  color:var(--text-primary);
+}
+
+.featureCard p{
+  color:var(--text-secondary);
+  margin-top:10px;
+  line-height:1.6;
+}
+
+/* ===================================================
+   NEWSLETTER (Optional)
+=================================================== */
+
+.shopNewsletter{
+  margin:70px 8%;
+  background:linear-gradient(135deg,#1e3a8a,#2748aa);
+  border-radius:25px;
+  color:white;
+  padding:60px;
+  text-align:center;
+}
+
+.shopNewsletter h2{
+  font-size:2rem;
+  margin-bottom:15px;
+}
+
+.shopNewsletter p{
+  opacity:.9;
+  margin-bottom:30px;
+}
+
+.shopNewsletter form{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.shopNewsletter input{
+  width:420px;
+  max-width:100%;
+  padding:16px 18px;
+  border:none;
+  border-radius:12px;
+  outline:none;
+}
+
+.shopNewsletter button{
+  background:var(--secondary);
+  color:white;
+  border:none;
+  padding:16px 28px;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+.shopNewsletter button:hover{
+  background:var(--secondary-dark);
+}
+
+/* ===================================================
+   RESPONSIVE
+=================================================== */
+
+@media(max-width:1200px){
+
+.heroContent h1{
+  font-size:2.6rem;
+}
+
+.featureStrip{
+  grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+@media(max-width:992px){
+
+.shopsHero{
+  padding:70px 6%;
+}
+
+.shopSection{
+  padding:40px 6%;
+}
+
+.sectionHeader{
+  flex-direction:column;
+  align-items:flex-start;
+  gap:10px;
+}
+
+.heroContent h1{
+  font-size:2.3rem;
+}
+
+.heroContent p{
+  font-size:1rem;
+}
+
+.shopNewsletter{
+  margin:60px 6%;
+  padding:45px;
+}
+
+}
+
+@media(max-width:768px){
+
+.shopsHero{
+  text-align:center;
+  padding:60px 20px;
+}
+
+.heroContent{
+  margin:auto;
+}
+
+.heroContent h1{
+  font-size:2rem;
+}
+
+.heroContent p{
+  font-size:.95rem;
+}
+
+.shopSection{
+  padding:30px 20px;
+}
+
+.featureStrip{
+  grid-template-columns:1fr;
+  padding:30px 20px;
+}
+
+.shopNewsletter{
+  margin:50px 20px;
+  padding:35px 20px;
+}
+
+.shopNewsletter h2{
+  font-size:1.6rem;
+}
+
+}
+
+@media(max-width:480px){
+
+.heroContent h1{
+  font-size:1.7rem;
+}
+
+.heroContent p{
+  font-size:.9rem;
+}
+
+.sectionHeader h2{
+  font-size:1.5rem;
+}
+
+.sectionHeader span{
+  font-size:.9rem;
+}
+
+.shopNewsletter input,
+.shopNewsletter button{
+  width:100%;
+}
+
+}

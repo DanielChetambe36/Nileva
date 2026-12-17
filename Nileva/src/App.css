@@ -1,0 +1,7 @@
+#main {
+  display: flex;
+  flex-direction: column;   /* 👈 THIS fixes vertical stacking */
+  width: 100%;
+  padding: 20px;
+  overflow-x: hidden;       /* 👈 prevents sideways scroll */
+}

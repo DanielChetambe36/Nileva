@@ -1,0 +1,95 @@
+.delivery-page {
+  padding: 20px;
+  background: #f5f7fb;
+  min-height: 100vh;
+}
+
+.page-header {
+  margin-bottom: 20px;
+}
+
+.delivery-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.stat-card span {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.delivery-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+
+.delivery-table-section,
+.tracking-panel,
+.courier-section {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table th,
+table td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+button {
+  padding: 8px 14px;
+  border: none;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.intransit {
+  color: orange;
+  font-weight: bold;
+}
+
+.delivered {
+  color: green;
+  font-weight: bold;
+}
+
+.pendingpickup {
+  color: red;
+  font-weight: bold;
+}
+
+.timeline {
+  margin-top: 20px;
+}
+
+.timeline div {
+  padding: 8px 0;
+}
+
+.courier-section {
+  margin-top: 20px;
+}
+
+@media(max-width:900px){
+
+  .delivery-grid{
+    grid-template-columns:1fr;
+  }
+
+}
