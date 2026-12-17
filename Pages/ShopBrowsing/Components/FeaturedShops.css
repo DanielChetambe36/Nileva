@@ -1,0 +1,161 @@
+.featured-shops{
+    margin:40px 0;
+}
+
+.section-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.section-header h2{
+    margin:0;
+    font-size:28px;
+    color:#1f2937;
+}
+
+.section-header p{
+    margin-top:5px;
+    color:#6b7280;
+}
+
+.view-all-btn{
+    border:none;
+    background:#1e3a8a;
+    color:white;
+    padding:12px 20px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.view-all-btn:hover{
+    background:#17306f;
+}
+
+.featured-scroll{
+    display:flex;
+    gap:25px;
+    overflow-x:auto;
+    padding-bottom:15px;
+    scrollbar-width:none;
+}
+
+.featured-scroll::-webkit-scrollbar{
+    display:none;
+}
+
+.featured-card{
+    min-width:340px;
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.featured-card:hover{
+    transform:translateY(-6px);
+}
+
+.featured-banner{
+    height:170px;
+    background-size:cover;
+    background-position:center;
+    position:relative;
+}
+
+.featured-badge{
+    position:absolute;
+    top:15px;
+    left:15px;
+    background:#ff8c00;
+    color:white;
+    padding:8px 15px;
+    border-radius:50px;
+    font-size:13px;
+    font-weight:600;
+}
+
+.featured-content{
+    padding:22px;
+}
+
+.featured-logo{
+    width:75px;
+    height:75px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid white;
+    margin-top:-60px;
+    background:white;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.featured-content h3{
+    margin-top:15px;
+    margin-bottom:8px;
+    font-size:22px;
+    color:#1f2937;
+}
+
+.category{
+    color:#6b7280;
+    margin-bottom:18px;
+}
+
+.shop-meta{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:20px;
+    font-size:14px;
+    color:#4b5563;
+}
+
+.featured-actions{
+    display:flex;
+    gap:12px;
+}
+
+.browse-btn{
+    flex:1;
+    background:#ff8c00;
+    color:white;
+    border:none;
+    padding:13px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.browse-btn:hover{
+    background:#e77b00;
+}
+
+.details-btn{
+    flex:1;
+    background:#eef2f7;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.details-btn:hover{
+    background:#dfe6ee;
+}
+
+@media(max-width:768px){
+
+.section-header{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:15px;
+}
+
+.featured-card{
+    min-width:290px;
+}
+
+}

@@ -1,0 +1,68 @@
+.permission-card{
+    background:#fff;
+    border:1px solid #e5e7eb;
+    border-radius:12px;
+    padding:24px;
+}
+
+.permission-header{
+    margin-bottom:20px;
+}
+
+.permission-header h3{
+    margin:0;
+    font-size:20px;
+    color:#1f2937;
+}
+
+.permission-header p{
+    margin-top:6px;
+    color:#6b7280;
+    font-size:14px;
+}
+
+.permission-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.permission-table thead{
+    background:#f8fafc;
+}
+
+.permission-table th{
+    padding:14px;
+    text-align:center;
+    border-bottom:1px solid #e5e7eb;
+    font-weight:600;
+    color:#374151;
+}
+
+.permission-table td{
+    padding:16px;
+    text-align:center;
+    border-bottom:1px solid #f1f5f9;
+}
+
+.module-name{
+    text-align:left !important;
+    font-weight:600;
+    color:#374151;
+}
+
+.permission{
+    font-size:18px;
+    font-weight:bold;
+}
+
+.permission.yes{
+    color:#16a34a;
+}
+
+.permission.no{
+    color:#dc2626;
+}
+
+.permission-table tbody tr:hover{
+    background:#f9fafb;
+}

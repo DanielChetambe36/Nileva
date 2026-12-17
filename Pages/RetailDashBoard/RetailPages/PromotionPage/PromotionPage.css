@@ -1,0 +1,78 @@
+.promotion-page{
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.stats-grid{
+  display:grid;
+  grid-template-columns:
+  repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.stat-card{
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+
+.toolbar{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+}
+
+.toolbar input{
+  flex:1;
+  padding:12px;
+}
+
+.create-btn{
+  padding:12px 20px;
+  cursor:pointer;
+}
+
+.promotion-table{
+  background:white;
+  border-radius:12px;
+  overflow:hidden;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+th,td{
+  padding:12px;
+  border-bottom:1px solid #eee;
+}
+
+.analytics-card,
+.insights-card{
+  background:white;
+  padding:20px;
+  border-radius:12px;
+}
+
+.modal-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.5);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.modal{
+  background:white;
+  padding:25px;
+  width:400px;
+  border-radius:12px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}

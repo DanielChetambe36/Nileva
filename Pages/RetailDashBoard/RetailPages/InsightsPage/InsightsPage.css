@@ -1,0 +1,78 @@
+.insights-page {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: #f5f7fb;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.08);
+}
+
+.insights-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.health-grid {
+  display: grid;
+  grid-template-columns:
+  repeat(auto-fit,minmax(220px,1fr));
+  gap: 15px;
+}
+
+.metric-card h2 {
+  margin: 10px 0;
+}
+
+.metric-card span {
+  color: green;
+  font-weight: bold;
+}
+
+.insight-item {
+  padding: 12px;
+  margin-top: 10px;
+  background: #eef4ff;
+  border-radius: 8px;
+}
+
+.stats-row {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table th,
+table td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+}
+
+@media(max-width:768px) {
+
+  .insights-header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .stats-row {
+    flex-direction: column;
+    gap: 15px;
+  }
+}

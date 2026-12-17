@@ -1,0 +1,89 @@
+.modalOverlay{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.5);
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:999;
+}
+
+.employeeModal{
+width:900px;
+max-height:90vh;
+overflow:auto;
+background:white;
+border-radius:12px;
+display:flex;
+flex-direction:column;
+}
+
+.modalHeader{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px;
+border-bottom:1px solid #eee;
+}
+
+.modalHeader button{
+border:none;
+background:none;
+cursor:pointer;
+}
+
+.modalBody{
+padding:25px;
+display:flex;
+flex-direction:column;
+gap:30px;
+}
+
+.grid2{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:18px;
+}
+
+.grid2 input,
+.grid2 select,
+textarea{
+padding:12px;
+border:1px solid #ddd;
+border-radius:8px;
+font-size:15px;
+width:100%;
+box-sizing:border-box;
+}
+
+.checkboxes{
+display:flex;
+flex-direction:column;
+gap:10px;
+margin-top:20px;
+}
+
+.modalFooter{
+display:flex;
+justify-content:flex-end;
+gap:15px;
+padding:20px;
+border-top:1px solid #eee;
+}
+
+.cancelBtn{
+padding:10px 18px;
+border:1px solid #ccc;
+background:white;
+cursor:pointer;
+border-radius:8px;
+}
+
+.saveBtn{
+padding:10px 20px;
+border:none;
+background:#2563eb;
+color:white;
+cursor:pointer;
+border-radius:8px;
+}

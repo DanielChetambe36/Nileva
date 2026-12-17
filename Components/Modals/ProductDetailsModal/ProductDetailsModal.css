@@ -1,0 +1,345 @@
+/* ===========================
+   OVERLAY
+=========================== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: rgba(0, 0, 0, 0.55);
+
+  z-index: 9999;
+
+  padding: 1rem;
+}
+
+/* ===========================
+   MODAL
+=========================== */
+
+.details-modal {
+  width: 100%;
+  max-width: 800px;
+
+  background: var(--card-bg, #ffffff);
+
+  border-radius: 16px;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.15);
+
+  animation: modalFadeIn 0.25s ease;
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 1rem 1.5rem;
+
+  background: var(--primary-color, #1e3a5f);
+
+  color: white;
+}
+
+.modal-header h2 {
+  margin: 0;
+
+  font-size: 1.25rem;
+
+  font-weight: 600;
+}
+
+.close-btn {
+  border: none;
+
+  background: transparent;
+
+  color: white;
+
+  cursor: pointer;
+
+  font-size: 1.8rem;
+
+  transition: 0.3s ease;
+}
+
+.close-btn:hover {
+  transform: scale(1.1);
+}
+
+/* ===========================
+   CONTENT
+=========================== */
+
+.modal-content {
+  padding: 1.5rem;
+
+  max-height: 75vh;
+
+  overflow-y: auto;
+}
+
+/* ===========================
+   PRODUCT IMAGE
+=========================== */
+
+.modal-content img {
+  width: 100%;
+  height: 280px;
+
+  object-fit: contain;
+
+  border-radius: 12px;
+
+  background: #f8fafc;
+
+  margin-bottom: 1.5rem;
+}
+
+/* ===========================
+   PRODUCT TITLE
+=========================== */
+
+.modal-content h3 {
+  margin-bottom: 1rem;
+
+  color: #111827;
+
+  font-size: 1.5rem;
+
+  font-weight: 700;
+}
+
+/* ===========================
+   INFO ROWS
+=========================== */
+
+.modal-content p {
+  margin: 0.75rem 0;
+
+  color: #4b5563;
+
+  line-height: 1.5;
+}
+
+.modal-content strong {
+  color: #111827;
+
+  margin-right: 0.35rem;
+}
+
+/* ===========================
+   DESCRIPTION
+=========================== */
+
+.description {
+  margin-top: 1.5rem;
+
+  padding: 1rem;
+
+  background: #f8fafc;
+
+  border-radius: 12px;
+
+  border-left: 4px solid
+    var(--secondary-color, #2e7d32);
+}
+
+.description h4 {
+  margin-bottom: 0.75rem;
+
+  color: #111827;
+}
+
+.description p {
+  margin: 0;
+
+  color: #4b5563;
+}
+
+/* ===========================
+   INFO GRID
+=========================== */
+
+.product-info-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(220px, 1fr));
+
+  gap: 1rem;
+
+  margin-top: 1rem;
+}
+
+.info-card {
+  padding: 1rem;
+
+  border-radius: 10px;
+
+  background: #f8fafc;
+
+  border: 1px solid #e5e7eb;
+}
+
+.info-card h5 {
+  margin-bottom: 0.5rem;
+
+  color: #111827;
+}
+
+.info-card p {
+  margin: 0;
+
+  color: #4b5563;
+}
+
+/* ===========================
+   PRICE BOX
+=========================== */
+
+.price-box {
+  margin-top: 1rem;
+
+  padding: 1rem;
+
+  border-radius: 12px;
+
+  background: #eff6ff;
+
+  color: #1e40af;
+
+  font-size: 1rem;
+
+  font-weight: 600;
+}
+
+/* ===========================
+   STOCK BOX
+=========================== */
+
+.stock-box {
+  margin-top: 1rem;
+
+  padding: 1rem;
+
+  border-radius: 12px;
+
+  background: #ecfdf5;
+
+  color: #166534;
+
+  font-weight: 600;
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+
+  padding: 1rem 1.5rem;
+
+  border-top: 1px solid #e5e7eb;
+
+  background: #f8fafc;
+}
+
+.close-modal-btn {
+  padding: 0.85rem 1.5rem;
+
+  border: none;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  background:
+    var(--accent-color, #f97316);
+
+  color: white;
+
+  font-weight: 600;
+
+  transition: 0.3s;
+}
+
+.close-modal-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* ===========================
+   SCROLLBAR
+=========================== */
+
+.modal-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+
+  border-radius: 999px;
+}
+
+/* ===========================
+   ANIMATION
+=========================== */
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media (max-width: 768px) {
+
+  .details-modal {
+    max-width: 100%;
+  }
+
+  .modal-content {
+    padding: 1rem;
+  }
+
+  .modal-content img {
+    height: 220px;
+  }
+
+  .modal-content h3 {
+    font-size: 1.25rem;
+  }
+
+  .modal-footer {
+    padding: 1rem;
+  }
+
+  .close-modal-btn {
+    width: 100%;
+  }
+
+}

@@ -1,0 +1,91 @@
+.receipt-overlay {
+  position: fixed;
+  inset: 0;
+
+  background:
+    rgba(0,0,0,0.5);
+
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  z-index: 9999;
+}
+
+.receipt-modal {
+  background: white;
+
+  width: 850px;
+
+  max-width: 95%;
+
+  border-radius: 12px;
+
+  padding: 25px;
+
+  position: relative;
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,.25);
+}
+
+.close-btn {
+  position: absolute;
+
+  right: 20px;
+  top: 20px;
+
+  border: none;
+
+  background: none;
+
+  font-size: 28px;
+
+  cursor: pointer;
+}
+
+.receipt-modal h1 {
+  margin-bottom: 10px;
+}
+
+.receipt-modal h2 {
+  margin-bottom: 20px;
+}
+
+.receipt-modal table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.receipt-modal th {
+  background: #1f9dd9;
+  color: white;
+}
+
+.receipt-modal th,
+.receipt-modal td {
+  padding: 12px;
+  border: 1px solid #ddd;
+}
+
+.totals {
+  margin-top: 20px;
+}
+
+.print-btn {
+  margin-top: 20px;
+
+  background: #22c55e;
+
+  color: white;
+
+  border: none;
+
+  padding: 12px 20px;
+
+  border-radius: 6px;
+
+  cursor: pointer;
+}

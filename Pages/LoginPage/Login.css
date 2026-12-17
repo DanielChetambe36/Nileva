@@ -1,0 +1,337 @@
+/* Reset */
+* {
+    margin: 0px;
+    padding: 10;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container {
+    max-width: 60%;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    overflow: hidden;
+}
+
+.form-container {
+    padding: 40px;
+}
+
+.form-toggle {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.form-toggle button {
+    flex: 1;
+    padding: 10px;
+    cursor: pointer;
+    border: none;
+    background: #bbb9b9;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.form {
+    display: none;
+    flex-direction: column;
+}
+
+.form.active {
+    display: flex;
+}
+
+.form h2 {
+    margin-bottom: 20px;
+    color: #034569;
+    text-align: center;
+}
+
+.form input {
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid #c8c5c5;
+    outline: none;
+    font-size: 14px;
+}
+
+.form button {
+    padding: 12px;
+    border: none;
+    background: #82ade1;
+    color:  #034569;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+    margin-bottom: 10px;
+}
+
+.form button:hover {
+    background: #5198df;
+}
+
+.message {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.message span {
+    color: #4a82c7;
+    cursor: pointer;
+    font-weight: bold;
+}
+.store{
+    margin-bottom: 5px;
+}
+
+/* BRANDING */
+
+.auth-brand {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.brand-logo {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 12px;
+    background: #123b55;
+    color: #ffffff;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 6px 16px rgba(18, 59, 85, 0.16);
+}
+
+.brand-logo span {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.auth-brand h1 {
+    margin: 0;
+    color: #123b55;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.auth-brand p {
+    margin: 7px 0 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* FORGOT PASSWORD */
+.forgot-password {
+    display: flex;
+    justify-content: flex-end;
+    margin: 5px 0 15px;
+}
+
+.forgot-password a {
+    font-size: 13px;
+    font-weight: 600;
+    color: #2563a6;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.forgot-password a:hover {
+    color: #123b55;
+    text-decoration: underline;
+}
+/* FOOTER */
+
+.auth-footer {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.auth-footer p {
+    color: #8491a0;
+    font-size: 12px;
+    margin: 0 0 6px;
+}
+
+.auth-footer span {
+    color: #123b55;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* INPUT GROUP */
+
+.input-group {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-group label {
+    color: #263747;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    min-height: 47px;
+    padding: 12px 14px;
+    border: 1px solid #dce3ea;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #263747;
+    font-size: 14px;
+    outline: none;
+    font-family: inherit;
+    transition: all 0.25s ease;
+}
+
+.input-group input::placeholder {
+    color: #a0aab5;
+    font-size: 13px;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    border-color: #123b55;
+    box-shadow: 0 0 0 3px rgba(18, 59, 85, 0.08);
+}
+
+.input-group select {
+    cursor: pointer;
+}
+
+/* PASSWORD FIELD */
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    padding-right: 65px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #2563a6;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.password-toggle:hover {
+    color: #123b55;
+}   
+
+/* FORGOT PASSWORD */
+
+.forgot-password {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -8px;
+}
+
+.forgot-password span {
+    font-size: 13px;
+    font-weight: 600;
+    color: #2563a6;
+    cursor: default;
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media screen and (max-width: 480px) {
+    .auth-page {
+        padding: 25px 14px;
+        align-items: center;
+    }
+
+    .auth-wrapper {
+        max-width: 100%;
+    }
+
+    .auth-brand {
+        margin-bottom: 22px;
+    }
+
+    .brand-logo {
+        width: 50px;
+        height: 50px;
+        border-radius: 13px;
+    }
+
+    .auth-brand h1 {
+        font-size: 26px;
+    }
+
+    .auth-brand p {
+        font-size: 12px;
+    }
+
+    .auth-card {
+        padding: 20px 17px;
+        border-radius: 14px;
+    }
+
+    .auth-tabs {
+        margin-bottom: 23px;
+    }
+
+    .form-heading h2 {
+        font-size: 22px;
+    }
+
+    .form-heading p {
+        font-size: 13px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .input-group input,
+    .input-group select {
+        min-height: 46px;
+    }
+
+    .auth-footer {
+        margin-top: 20px;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE SCREENS
+========================================= */
+
+@media screen and (max-width: 350px) {
+    .auth-card {
+        padding: 17px 13px;
+    }
+
+    .auth-tab {
+        font-size: 12px;
+    }
+
+    .form-heading h2 {
+        font-size: 20px;
+    }
+}

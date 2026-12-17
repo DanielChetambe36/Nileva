@@ -1,0 +1,153 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f5f7fa;
+    color: #333;
+}
+
+.header3 {
+    background: #0a2540;
+    color: white;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header3-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.search-bar {
+    padding: 6px;
+    border-radius: 5px;
+    border: none;
+}
+
+button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.help-btn, .back-btn {
+    background: #1d4ed8;
+    color: white;
+}
+
+section {
+    background: white;
+    margin: 20px;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.summary-grid {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.summery{
+    margin-bottom: 40px;
+}
+
+.product-item {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.product-item img {
+    border-radius: 8px;
+}
+
+.paid {
+    color: green;
+    font-weight: bold;
+}
+
+/* Timeline */
+.timeline {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.step {
+    flex: 1;
+    text-align: center;
+    padding: 10px;
+    font-size: 14px;
+    color: gray;
+}
+
+.step.active {
+    color: #1d4ed8;
+    font-weight: bold;
+}
+
+.progress-bar {
+    background: #ddd;
+    height: 6px;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 6px;
+    width: 20%;
+    background: #1d4ed8;
+    transition: width 0.5s ease;
+}
+
+/* Live tracking */
+.tracking-container {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.map-placeholder {
+    flex: 2;
+    background: #e2e8f0;
+    padding: 40px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.delivery-info {
+    flex: 1;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .tracking-container {
+        flex-direction: column;
+    }
+    .summary-grid {
+        flex-direction: column;
+    }
+}
+.div3{
+    flex: 1;
+    background: white;
+    padding: 15px;
+    max-height: 200px; /* set the height you want */
+    overflow-y: auto;  /* enables vertical scroll */
+    scroll-behavior: smooth;
+    margin-top: -30px;
+}
+.div3::-webkit-scrollbar{
+    width:8px;
+}
+.div3::-webkit-scrollbar-thumb{
+    background-color: rgba(0,0,0,0.2);
+    border-radius: 4px;
+}
+.div3::-webkit-scrollbar-track{
+     background: #f5f6fa;
+}

@@ -1,0 +1,588 @@
+/* =========================================
+   TRADEPULSE STORE & BUSINESS SETTINGS
+========================================= */
+
+:root{
+    --tp-primary:#2563eb;
+    --tp-primary-hover:#1d4ed8;
+    --tp-success:#16a34a;
+    --tp-danger:#dc2626;
+    --tp-warning:#f59e0b;
+
+    --tp-bg:#f5f7fb;
+    --tp-card:#ffffff;
+
+    --tp-text:#1f2937;
+    --tp-muted:#6b7280;
+
+    --tp-border:#e5e7eb;
+
+    --tp-radius:14px;
+
+    --tp-shadow:
+        0 2px 6px rgba(0,0,0,.05);
+
+    --tp-shadow-hover:
+        0 8px 20px rgba(0,0,0,.08);
+}
+
+
+/* =========================================
+   PAGE
+========================================= */
+
+body{
+    background:var(--tp-bg);
+}
+
+.settings-page{
+    display:flex;
+    height:100vh;
+    overflow:hidden;
+    background:var(--tp-bg);
+}
+
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.settings-sidebar{
+
+    width:280px;
+
+    background:#fff;
+
+    border-right:1px solid var(--tp-border);
+
+    display:flex;
+
+    flex-direction:column;
+
+    overflow-y:auto;
+
+}
+
+.settings-sidebar::-webkit-scrollbar{
+
+    width:7px;
+
+}
+
+.settings-sidebar::-webkit-scrollbar-thumb{
+
+    background:#d1d5db;
+
+    border-radius:20px;
+
+}
+
+.settings-logo{
+
+    padding:25px;
+
+    border-bottom:1px solid var(--tp-border);
+
+}
+
+.settings-logo h5{
+
+    margin-bottom:3px;
+
+    font-weight:700;
+
+}
+
+.settings-logo small{
+
+    color:var(--tp-muted);
+
+}
+
+.settings-menu{
+
+    padding:15px;
+
+}
+
+.settings-menu button{
+
+    border:none;
+
+    width:100%;
+
+    text-align:left;
+
+    background:transparent;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    margin-bottom:8px;
+
+    transition:.25s;
+
+}
+
+.settings-menu button:hover{
+
+    background:#eef4ff;
+
+}
+
+.settings-menu button.active{
+
+    background:var(--tp-primary);
+
+    color:#fff;
+
+}
+
+.settings-menu button.active small{
+
+    color:#fff;
+
+}
+
+.settings-menu button div{
+
+    font-weight:600;
+
+}
+
+.settings-menu small{
+
+    color:var(--tp-muted);
+
+}
+
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.settings-content{
+
+    flex:1;
+
+    overflow-y:auto;
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.settings-header{
+
+    background:#fff;
+
+    padding:25px;
+
+    border-bottom:1px solid var(--tp-border);
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.settings-header h3{
+
+    margin:0;
+
+    font-weight:700;
+
+}
+
+.settings-header p{
+
+    color:var(--tp-muted);
+
+    margin-top:5px;
+
+}
+
+.settings-header-actions{
+
+    display:flex;
+
+    gap:12px;
+
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.btn-save{
+
+    background:var(--tp-primary);
+
+    color:white;
+
+    border:none;
+
+    padding:10px 20px;
+
+    border-radius:10px;
+
+    transition:.25s;
+
+}
+
+.btn-save:hover{
+
+    background:var(--tp-primary-hover);
+
+}
+
+.btn-cancel{
+
+    background:white;
+
+    border:1px solid var(--tp-border);
+
+    padding:10px 20px;
+
+    border-radius:10px;
+
+}
+
+.btn-cancel:hover{
+
+    background:#f3f4f6;
+
+}
+
+
+/* =========================================
+   SEARCH BAR
+========================================= */
+
+.settings-search{
+
+    background:white;
+
+    padding:20px;
+
+    border-bottom:1px solid var(--tp-border);
+
+}
+
+.settings-search input{
+
+    border-radius:12px;
+
+    padding:12px 18px;
+
+    border:1px solid var(--tp-border);
+
+}
+
+.settings-search input:focus{
+
+    border-color:var(--tp-primary);
+
+    box-shadow:none;
+
+}
+
+
+/* =========================================
+   BODY
+========================================= */
+
+.settings-body{
+
+    padding:25px;
+
+}
+
+
+/* =========================================
+   SUMMARY CARDS
+========================================= */
+
+.summary-card{
+
+    background:white;
+
+    border:none;
+
+    border-radius:var(--tp-radius);
+
+    box-shadow:var(--tp-shadow);
+
+    transition:.25s;
+
+}
+
+.summary-card:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:var(--tp-shadow-hover);
+
+}
+
+.summary-card .card-body{
+
+    padding:22px;
+
+}
+
+.summary-card small{
+
+    color:var(--tp-muted);
+
+}
+
+.summary-card h5{
+
+    margin-top:10px;
+
+    font-weight:700;
+
+}
+
+
+/* =========================================
+   CONTENT CARD
+========================================= */
+
+.settings-card{
+
+    background:white;
+
+    border:none;
+
+    border-radius:var(--tp-radius);
+
+    box-shadow:var(--tp-shadow);
+
+}
+
+.settings-card .card-body{
+
+    padding:30px;
+
+}
+
+
+/* =========================================
+   FORM
+========================================= */
+
+.settings-card label{
+
+    font-weight:600;
+
+    margin-bottom:6px;
+
+}
+
+.settings-card .form-control{
+
+    border-radius:10px;
+
+    min-height:45px;
+
+    border:1px solid var(--tp-border);
+
+}
+
+.settings-card .form-control:focus{
+
+    box-shadow:none;
+
+    border-color:var(--tp-primary);
+
+}
+
+.settings-card .form-select{
+
+    min-height:45px;
+
+    border-radius:10px;
+
+}
+
+
+/* =========================================
+   QUICK ACTIONS
+========================================= */
+
+.quick-actions{
+
+    display:flex;
+
+    gap:15px;
+
+    flex-wrap:wrap;
+
+    margin-bottom:25px;
+
+}
+
+.quick-action{
+
+    background:white;
+
+    border:1px solid var(--tp-border);
+
+    padding:18px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.quick-action:hover{
+
+    background:var(--tp-primary);
+
+    color:white;
+
+}
+
+
+/* =========================================
+   STATUS BADGES
+========================================= */
+
+.status-active{
+
+    background:#dcfce7;
+
+    color:#166534;
+
+}
+
+.status-warning{
+
+    background:#fef3c7;
+
+    color:#92400e;
+
+}
+
+.status-danger{
+
+    background:#fee2e2;
+
+    color:#991b1b;
+
+}
+
+.status-badge{
+
+    padding:5px 10px;
+
+    border-radius:20px;
+
+    font-size:.8rem;
+
+}
+
+
+/* =========================================
+   FOOTER SAVE BAR
+========================================= */
+
+.settings-footer{
+
+    position:sticky;
+
+    bottom:0;
+
+    background:white;
+
+    padding:20px;
+
+    border-top:1px solid var(--tp-border);
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width:992px){
+
+    .settings-sidebar{
+
+        width:230px;
+
+    }
+
+}
+
+@media (max-width:768px){
+
+    .settings-page{
+
+        flex-direction:column;
+
+    }
+
+    .settings-sidebar{
+
+        width:100%;
+
+        height:auto;
+
+        border-right:none;
+
+        border-bottom:1px solid var(--tp-border);
+
+    }
+
+    .settings-header{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:15px;
+
+    }
+
+    .settings-header-actions{
+
+        width:100%;
+
+    }
+
+    .settings-header-actions button{
+
+        flex:1;
+
+    }
+
+    .quick-actions{
+
+        flex-direction:column;
+
+    }
+
+}
