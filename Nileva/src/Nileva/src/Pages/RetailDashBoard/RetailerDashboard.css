@@ -1,0 +1,127 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* Header */
+.headertop {
+    position: fixed;
+    top: 0;
+    left: 200px;
+    right: 0;
+    height: 60px;
+    background-color: #2c3e50;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    z-index: 1000;
+}
+
+.retailer-dashboard{
+    display:flex;
+    height:100vh;
+    background:#dedfe0;
+}
+
+.sidebar3{
+    width:200px;
+    background-color: #34495e;
+    color:white;
+    padding:10px;
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+    justify-content: left;
+    align-items: left;
+    margin-left: 0px;
+    height: 100vh;
+    position:static;
+    scroll-behavior: smooth;
+}
+
+.sidebar3 nav{
+    top:0;
+    left: 0;
+    height: 100vh;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    padding-left: 0px;
+    background-color: #34495e;
+    gap: 0px;
+    overflow-x: hidden;
+}
+.sidebar3 nav::-webkit-scrollbar{
+    width: 8px;
+}
+
+.sidebar3 nav::-webkit-scrollbar-thumb{
+    background-color: rgba(249, 194, 101, 0.938);
+    border-radius: 10px;
+}
+
+.sidebar3 nav::-webkit-scrollbar-track{
+    background: #fdfbfb;
+}
+
+.sidebar3 nav ul {
+    list-style: none;
+}
+
+.sidebar3 nav ul li {
+    margin: 5px 0;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.sidebar3 nav ul li button {
+    color:aliceblue;
+    transition: 0.3s;
+    font-size: 1rem;
+    background-color: #46596c;
+    width: 300px;
+}
+
+.sidebar3 nav ul li button.active,
+.sidebar3 nav ul li button:hover {
+    background-color: #1abc9c;
+}
+.main-content{
+    flex:1;
+    padding:20px;
+    overflow-y: auto;
+    margin-top: 0;
+    padding-top: 80px;
+}
+
+.selection{
+    width:auto;
+    margin-right: 20px;
+    margin-bottom: 40px;
+}
+
+.product-infos{
+    margin-top: -30px;
+}
+
+.options{
+    display: flex;
+    flex-direction: row;
+} 
+
+.container label{
+    font-size: 20px;
+    font-weight: 500;
+    color: black;
+}
+
+.container button{
+    background: rgb(245, 194, 98);
+    color: rgb(2, 34, 2);
+}
+
+
+
+

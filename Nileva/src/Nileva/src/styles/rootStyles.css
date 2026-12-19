@@ -1,0 +1,131 @@
+
+/**
+ * ==========================================================
+ * TradePulse Design System
+ * Color Tokens
+ * ==========================================================
+ *
+ * COLOR HIERARCHY
+ *
+ * Primary (Navy)
+ * - Navigation
+ * - Headers
+ * - Sidebar
+ * - Links
+ * - Charts
+ *
+ * Secondary (Forest Green)
+ * - Success states
+ * - Growth metrics
+ * - Verified sellers
+ * - Analytics highlights
+ *
+ * Action (Orange)
+ * - CTA buttons
+ * - Promotions
+ * - Checkout
+ * - Create Order
+ * - Add Product
+ *
+ * Neutral Colors
+ * - Page backgrounds
+ * - Cards
+ * - Containers
+ * - Borders
+ * - Text
+ *
+ * ==========================================================
+ */
+
+:root {
+
+  /* =======================================================
+     PRIMARY - NAVY BLUE
+     Used for navigation, branding and structure
+     ======================================================= */
+
+  --navy-900: #0F172A; /* Sidebar, Header */
+  --navy-700: #1E3A5F; /* Hover States */
+  --navy-500: #2563EB; /* Links */
+  --navy-100: #DBEAFE; /* Light backgrounds */
+
+
+  /* =======================================================
+     SECONDARY - FOREST GREEN
+     Used for growth, success and analytics
+     ======================================================= */
+
+  --green-900: #166534; /* Success badges */
+  --green-700: #22C55E; /* Charts & indicators */
+  --green-500: #4ADE80; /* Secondary highlights */
+  --green-100: #DCFCE7; /* Success backgrounds */
+
+
+  /* =======================================================
+     ACTION - ORANGE
+     Used for CTAs and important actions
+     ======================================================= */
+
+  --orange-900: #EA580C; /* CTA hover */
+  --orange-700: #F97316; /* Primary CTA */
+  --orange-500: #FB923C; /* Secondary CTA */
+  --orange-100: #FFEDD5; /* CTA background */
+
+
+  /* =======================================================
+     PAGE & SURFACE COLORS
+     ======================================================= */
+
+  --background: #F8FAFC; /* Application background */
+  --surface: #FFFFFF; /* Cards, Modals, Containers */
+  --surface-alt: #F1F5F9; /* Secondary panels */
+
+
+  /* =======================================================
+     BORDER COLORS
+     ======================================================= */
+
+  --border-light: #E2E8F0;
+  --border-medium: #CBD5E1;
+  --border-dark: #94A3B8;
+
+
+  /* =======================================================
+     TEXT COLORS
+     ======================================================= */
+
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --text-inverse: #FFFFFF;
+
+
+  /* =======================================================
+     STATUS COLORS
+     ======================================================= */
+
+  --success: #22C55E;
+  --warning: #F59E0B;
+  --danger: #EF4444;
+  --info: #2563EB;
+
+
+  /* =======================================================
+     SHADOWS
+     ======================================================= */
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 6px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 10px 15px rgba(15, 23, 42, 0.10);
+
+
+  /* =======================================================
+     BORDER RADIUS
+     ======================================================= */
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+}

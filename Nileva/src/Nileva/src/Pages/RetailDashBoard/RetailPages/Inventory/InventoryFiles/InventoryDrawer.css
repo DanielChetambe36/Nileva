@@ -1,0 +1,503 @@
+/* ================================
+   Overlay
+================================ */
+
+.inventory-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.45);
+    display: flex;
+    justify-content: flex-end;
+    z-index: 999;
+}
+
+/* ================================
+   Drawer
+================================ */
+
+.inventory-drawer {
+    width: 760px;
+    max-width: 100%;
+    height: 100vh;
+    background: #ffffff;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -5px 0 20px rgba(0,0,0,.15);
+}
+
+/* Scrollbar */
+
+.inventory-drawer::-webkit-scrollbar{
+    width:8px;
+}
+
+.inventory-drawer::-webkit-scrollbar-thumb{
+    background:#c7c7c7;
+    border-radius:20px;
+}
+
+/* ================================
+   Header
+================================ */
+
+.drawer-header{
+    position: sticky;
+    top:0;
+    z-index:10;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    background:white;
+    padding:20px 30px;
+
+    border-bottom:1px solid #ececec;
+}
+
+.drawer-header h2{
+    margin:0;
+    font-size:24px;
+    color:#222;
+}
+
+.close-btn{
+
+    width:42px;
+    height:42px;
+
+    border:none;
+    border-radius:50%;
+
+    background:#f3f3f3;
+    cursor:pointer;
+
+    font-size:18px;
+    transition:.3s;
+}
+
+.close-btn:hover{
+
+    background:#e74c3c;
+    color:white;
+
+}
+
+/* ================================
+   Product
+================================ */
+
+.product-summary{
+
+    display:flex;
+    gap:25px;
+
+    padding:30px;
+
+    border-bottom:1px solid #ececec;
+
+}
+
+.product-summary img{
+
+    width:140px;
+    height:140px;
+
+    object-fit:cover;
+
+    border-radius:12px;
+    border:1px solid #ddd;
+
+}
+
+.product-summary h3{
+
+    margin-bottom:12px;
+    font-size:26px;
+
+}
+
+.product-summary p{
+
+    margin:8px 0;
+    color:#555;
+
+}
+
+.status{
+
+    display:inline-block;
+
+    margin-top:15px;
+
+    padding:7px 18px;
+
+    border-radius:30px;
+
+    color:white;
+    font-weight:600;
+    font-size:14px;
+
+}
+
+.instock{
+
+    background:#2ecc71;
+
+}
+
+.outstock{
+
+    background:#e74c3c;
+
+}
+
+/* ================================
+   Sections
+================================ */
+
+section{
+
+    padding:30px;
+    border-bottom:1px solid #ececec;
+
+}
+
+section h3{
+
+    margin-bottom:20px;
+    color:#2c3e50;
+
+}
+
+/* ================================
+   Form
+================================ */
+
+.form-grid{
+
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+
+}
+
+label{
+
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+
+    font-weight:600;
+    color:#555;
+
+}
+
+input,
+select,
+textarea{
+
+    padding:12px 14px;
+
+    border:1px solid #d6d6d6;
+    border-radius:8px;
+
+    font-size:15px;
+
+    transition:.25s;
+
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+
+    outline:none;
+
+    border-color:#3b82f6;
+
+    box-shadow:0 0 0 4px rgba(59,130,246,.15);
+
+}
+
+textarea{
+
+    resize:vertical;
+    margin-top:20px;
+
+}
+
+/* ================================
+   Statistics
+================================ */
+
+.stats{
+
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+
+}
+
+.stats div{
+
+    background:#f8f9fb;
+
+    border-radius:12px;
+
+    padding:20px;
+
+    text-align:center;
+
+}
+
+.stats h4{
+
+    margin-bottom:10px;
+    color:#555;
+
+}
+
+.stats p{
+
+    margin:0;
+
+    font-size:22px;
+    font-weight:700;
+
+    color:#2563eb;
+
+}
+
+/* ================================
+   Section Header
+================================ */
+
+.section-title{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:20px;
+
+}
+
+.section-title button{
+
+    background:#2563eb;
+    color:white;
+
+    border:none;
+
+    padding:10px 18px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+}
+
+/* ================================
+   Tables
+================================ */
+
+table{
+
+    width:100%;
+    border-collapse:collapse;
+
+}
+
+thead{
+
+    background:#f4f6f9;
+
+}
+
+th{
+
+    padding:14px;
+    text-align:left;
+    color:#555;
+    font-size:14px;
+
+}
+
+td{
+
+    padding:14px;
+    border-bottom:1px solid #ececec;
+
+}
+
+tbody tr:hover{
+
+    background:#fafafa;
+
+}
+
+/* ================================
+   Table Buttons
+================================ */
+
+.select-btn{
+
+    border:none;
+
+    background:#10b981;
+
+    color:white;
+
+    padding:8px 16px;
+
+    border-radius:6px;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.select-btn:hover{
+
+    background:#059669;
+
+}
+
+/* ================================
+   Footer
+================================ */
+
+.drawer-footer{
+
+    position:sticky;
+    bottom:0;
+
+    display:flex;
+    justify-content:flex-end;
+    gap:15px;
+
+    padding:20px 30px;
+
+    background:white;
+
+    border-top:1px solid #ececec;
+
+}
+
+/* ================================
+   Buttons
+================================ */
+
+.cancel-btn{
+
+    background:#f3f4f6;
+    color:#333;
+
+}
+
+.save-btn{
+
+    background:#2563eb;
+    color:white;
+
+}
+
+.restock-btn{
+
+    background:#10b981;
+    color:white;
+
+}
+
+.cancel-btn,
+.save-btn,
+.restock-btn{
+
+    border:none;
+
+    padding:12px 24px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    font-size:15px;
+    font-weight:600;
+
+    transition:.25s;
+
+}
+
+.cancel-btn:hover{
+
+    background:#ddd;
+
+}
+
+.save-btn:hover{
+
+    background:#1d4ed8;
+
+}
+
+.restock-btn:hover{
+
+    background:#059669;
+
+}
+
+/* ================================
+   Responsive
+================================ */
+
+@media (max-width:900px){
+
+.inventory-drawer{
+
+    width:100%;
+
+}
+
+.form-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+.stats{
+
+    grid-template-columns:1fr;
+
+}
+
+.product-summary{
+
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+
+}
+
+.drawer-footer{
+
+    flex-direction:column;
+
+}
+
+.drawer-footer button{
+
+    width:100%;
+
+}
+
+table{
+
+    display:block;
+    overflow-x:auto;
+
+}
+
+}

@@ -1,4 +1,9 @@
-import { BrowserRouter as Router, Routes, Route, BrowserRouter } from "react-router-dom";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate
+} from "react-router-dom";
 import Homepage from "./Pages/HomePage/Homepage.jsx";
 import CategoriesPage from "./Pages/Categories/CategoriesPage.jsx";
 import BrandsPage from "./Pages/BrandsPage/BrandsPage.jsx";
@@ -37,7 +42,7 @@ function App() {
     <BrowserRouter>
         <Routes>
           <Route path="/" element={ <TradePulseStore/> } />
-          <Route path="/acount" element={<TradePulseStore />} />
+          <Route path="/account" element={<TradePulseStore />} />
           <Route path="/product/:id" element={<ProductDetailPage />} />
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/shop" element={<ShopPage />} />
@@ -53,7 +58,7 @@ function App() {
           <Route path="/home" element={<SupplierOffers />} />
           <Route path="/orderPage" element={<OrderTrack />} />
           <Route path="/login" element={<Login />} />
-          <Route path="/profile" element={<TradePulseProfile />}></Route>
+          <Route path="/profile" element={<TradePulseProfile></TradePulseProfile>}></Route>
           <Route path="/editProfile" element={<EditProfile />} />
           <Route path="/help" element={<HelpPage />} />
           <Route path="/analytics" element={<ReportsPage />} />

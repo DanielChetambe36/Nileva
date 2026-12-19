@@ -5,7 +5,6 @@ import {
   registerShopAPI,
   loginShopAPI,
   logoutShopAPI,
-  refreshShopTokenAPI,
 
   // Profile
   fetchShopProfileAPI,
@@ -64,19 +63,6 @@ export const logoutShop = createAsyncThunk(
     } catch (error) {
       return rejectWithValue(
         error.response?.data?.message || "Failed to logout"
-      );
-    }
-  }
-);
-
-export const refreshShopToken = createAsyncThunk(
-  "shops/refreshShopToken",
-  async (refreshToken, { rejectWithValue }) => {
-    try {
-      return await refreshShopTokenAPI(refreshToken);
-    } catch (error) {
-      return rejectWithValue(
-        error.response?.data?.message || "Failed to refresh token"
       );
     }
   }

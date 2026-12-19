@@ -44,20 +44,37 @@ const initialState = {
     }
 };
 
+const extractRoleFromToken = (token) => {
+    try {
+        if (!token) return null;
+
+        const payload = JSON.parse(atob(token.split(".")[1]));
+
+        return payload.role?.toUpperCase() || null;
+    } catch (error) {
+        console.error("Failed to extract role from JWT:", error);
+        return null;
+    }
+};
+
 const authSlice = createSlice({
     name: "auth",
     initialState,
     reducers: {
-        logout: () => initialState,
+        logout: () => {
+        clearStoredTokens();
+        return initialState;
+    },
         clearAuthErrors(state) {
             Object.keys(state.error).forEach(key => {
                 state.error[key] = null;
             });
         },
 
-        clearSession() {
-            return initialState;
-        },
+         clearSession: () => {
+        clearStoredTokens();
+        return initialState;
+    },
 
         updatePreferences(state, action) {
             state.preferences = {
@@ -97,23 +114,46 @@ const authSlice = createSlice({
                 state.error.login = null;
             })
 
-            .addCase(loginUser.fulfilled, (state, action) => {
+           .addCase(loginUser.fulfilled, (state, action) => {
+                const response = action.payload;
+
                 state.loading.login = false;
                 state.isAuthenticated = true;
-                state.accessToken = action.payload.accessToken;
-                state.refreshToken = action.payload.refreshToken;
-                state.expiresAt = action.payload.expiresAt;
-                state.user = action.payload.user;
-                state.profile = action.payload.profile;
-                state.roles = action.payload.roles || [];
-                state.activeRole = action.payload.activeRole;
-                state.permissions = action.payload.permissions || [];
+                state.error.login = null;
+
+                state.accessToken = response.accessToken;
+                state.refreshToken = response.refreshToken;
+                state.expiresAt = response.expiresAt ?? null;
+
+                state.user = response.user ?? null;
+                state.profile = response.profile ?? null;
+
+                const tokenRole = extractRoleFromToken(response.accessToken);
+
+               const activeRole = (
+                response.activeRole ||
+                response.role ||
+                response.user?.role ||
+                response.profile?.role ||
+                tokenRole
+                )?.toUpperCase() || null;
+
+                state.activeRole = activeRole;
+
+               state.roles = activeRole ? [activeRole] : [];
+
+                state.permissions = response.permissions || [];
             })
 
             .addCase(loginUser.rejected, (state, action) => {
-                state.loading.login = false;
-                state.error.login = action.payload;
-            })
+                    state.loading.login = false;
+                    state.error.login =
+                        action.payload ||
+                        action.error.message ||
+                        "Login failed. Please try again.";
+
+                    state.isAuthenticated = false;
+                })
 
             /*
             ======================================
@@ -214,8 +254,12 @@ PROFILE
 
 .addCase(fetchProfile.rejected, (state, action) => {
     state.loading.profile = false;
+    state.profile = null;
+
     state.error.profile =
-        action.payload || action.error.message;
+        action.payload?.message ||
+        action.error?.message ||
+        "Unable to load profile.";
 })
 
 // UPDATE PROFILE
@@ -240,10 +284,13 @@ PROFILE
             REFRESH TOKEN
             ======================================
             */
-            .addCase(refreshAccessToken.fulfilled, (state, action) => {
-                state.accessToken = action.payload.accessToken;
-                state.refreshToken = action.payload.refreshToken;
-                state.expiresAt = action.payload.expiresAt;
+           .addCase(refreshAccessToken.fulfilled, (state, action) => {
+                const response = action.payload;
+
+                state.accessToken = response.accessToken;
+                state.refreshToken = response.refreshToken;
+               state.expiresAt = response.expiresAt ?? null;
+               state.isAuthenticated = Boolean(response.accessToken);
             })
 
             /*
@@ -285,6 +332,7 @@ PROFILE
             })
 
             .addCase(logoutUser.fulfilled, () => {
+                clearStoredTokens();
                 return initialState;
             })
 
@@ -292,15 +340,13 @@ PROFILE
                 const logoutError =
                     action.payload || action.error.message || "Logout failed";
 
-                // Clear the local authentication session even if
-                // the backend logout request fails.
                 return {
                     ...initialState,
                     error: {
                         ...initialState.error,
                         logout: logoutError
                     }
-                }
+                };
             });
           }
 });

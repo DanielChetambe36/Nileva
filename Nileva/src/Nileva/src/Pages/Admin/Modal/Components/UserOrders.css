@@ -1,0 +1,96 @@
+/* UserOrders.css */
+* { margin: 0; padding: 0; box-sizing: border-box;}
+.user-orders {width: 100%;padding: 20px;background: #f4f6f9;border-radius: 10px;}
+
+/* Toolbar */
+.orders-toolbar {display: flex;justify-content: space-between;align-items: center;margin-bottom: 20px;flex-wrap: wrap;gap: 15px;}
+.orders-toolbar h2 {color: #2c3e50;font-size: 24px;}
+.orders-toolbar input {width: 380px;max-width: 100%;padding: 12px 16px;border: 1px solid #ced4da;border-radius: 8px;outline: none;font-size: 14px;transition: .3s;}
+.orders-toolbar input:focus {border-color: #0d6efd;box-shadow: 0 0 5px rgba(13,110,253,.3);}
+
+/* Table Container */
+.orders-table {background: white;border-radius: 10px;overflow: auto;box-shadow: 0 4px 12px rgba(0,0,0,.08);}
+
+/* Table */
+.orders-table table {width: 100%;min-width: 1500px;border-collapse: collapse;}
+.orders-table thead {background: #0d6efd;color: white;position: sticky;top: 0;z-index: 5;}
+.orders-table th {padding: 15px;text-align: left;font-size: 14px;white-space: nowrap;}
+.orders-table td {padding: 14px;border-bottom: 1px solid #ececec;font-size: 14px;color: #444;white-space: nowrap;}
+.orders-table tbody tr:nth-child(even) {background: #fafafa;}
+.orders-table tbody tr:hover {background: #eef5ff;}
+
+/* Status Badges */
+.status { padding: 6px 12px; border-radius: 30px; color: white; font-size: 12px; font-weight: 600; display: inline-block;}
+
+/* Order Status */
+.delivered {background: #28a745;}
+.pending { background: #ffc107; color: #222;}
+.processing {background: #17a2b8;}
+.shipped {background: #6610f2;}
+.cancelled {background: #dc3545;}
+.returned {background: #6c757d;}
+
+/* Payment Status */
+.paid {background: #28a745;}
+.refunded {background: #6f42c1;}
+
+/* Delivery Status */
+.transit {background: #0dcaf0;}
+.waiting {background: #fd7e14;}
+.preparing {background: #20c997;}
+
+/* Action Button */
+.orders-table button {padding: 8px 18px;background: #0d6efd;color: white;border: none;border-radius: 6px;cursor: pointer;transition: .3s;font-size: 13px;}
+.orders-table button:hover {background: #0b5ed7;}
+
+/* Scrollbar */
+.orders-table::-webkit-scrollbar { height: 10px; width: 10px;}
+.orders-table::-webkit-scrollbar-thumb {background: #b8b8b8;border-radius: 20px;}
+.orders-table::-webkit-scrollbar-track {background: #ececec;}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .orders-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .orders-toolbar input {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .user-orders {
+        padding: 10px;
+    }
+
+    .orders-toolbar h2 {
+        font-size: 20px;
+    }
+
+    .orders-table table {
+        min-width: 1200px;
+    }
+}
+
+@media (max-width: 576px) {
+    .orders-toolbar h2 {
+        font-size: 18px;
+    }
+
+    .orders-toolbar input {
+        font-size: 13px;
+    }
+
+    .orders-table th,
+    .orders-table td {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .orders-table button {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+}

@@ -5,7 +5,6 @@ import {
   registerShop,
   loginShop,
   logoutShop,
-  refreshShopToken,
 
   // Profile
   fetchShopProfile,
@@ -33,7 +32,6 @@ const initialState = {
   /*  AUTH */
   isAuthenticated: false,
   accessToken: null,
-  refreshToken: null,
 
   /* PROFILE */
   profile: null,
@@ -160,9 +158,6 @@ const shopSlice = createSlice({
         state.profile = null;
       })
 
-      .addCase(refreshShopToken.fulfilled, (state, action) => {
-        state.accessToken = action.payload.accessToken;
-      });
 
     /* PROFILE */
     builder

@@ -1,70 +1,115 @@
+
 const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:8081/api";
+    import.meta.env.VITE_API_BASE_URL || "http://localhost:8080/api";
+
+let store = null;
+
+export const injectStore = (_store) => {
+    store = _store;
+};
 
 class ApiClient {
-  constructor() { this.baseURL = API_BASE_URL; }
+    constructor() {
+        this.baseURL = API_BASE_URL;
+    }
 
-  getToken() { return localStorage.getItem("accessToken"); }
+    // Read the latest access token directly from Redux.
+    getToken() {
+        return store?.getState()?.auth?.accessToken ?? null;
+    }
 
-  async request(endpoint, options = {}) {
-    const token = this.getToken();
-    const response = await fetch(
-      `${this.baseURL}${endpoint}`,
-      {
-        ...options,
-        headers: {
-          "Content-Type": "application/json",
-          ...(token && { Authorization: `Bearer ${token}`, }),
-          ...options.headers,
-        },
-      }
+    async request(endpoint, options = {}) {
+        const token = this.getToken();
+
+        const headers = {
+            "Content-Type": "application/json",
+            ...options.headers,
+        };
+
+        if (token) {
+            headers.Authorization = `Bearer ${token}`;
+        }
+
+        const response = await fetch(`${this.baseURL}${endpoint}`, {
+            ...options,
+            headers,
+        });
+
+        // Handle unsuccessful responses.
+        if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+
+    const error = new Error(
+        errorData.message ||
+        errorData.error ||
+        `Request failed with status ${response.status}`
     );
 
-    if (!response.ok) {
-      const error =
-        await response.json().catch(() => ({}));
-      throw new Error(
-        error.message || "Request failed."
-      );
-    }
+    // Preserve HTTP status for Redux
+    error.status = response.status;
 
-    if (response.status === 204) {
-      return null;
-    }
-
-    return response.json();
-  }
-
-  get(endpoint) {
-    return this.request(endpoint);
-  }
-
-  post(endpoint, body) {
-    return this.request(endpoint, {
-      method: "POST",
-      body: JSON.stringify(body),
-    });
-  }
-
-  put(endpoint, body) {
-    return this.request(endpoint, {
-      method: "PUT",
-      body: JSON.stringify(body),
-    });
-  }
-
-  patch(endpoint, body) {
-    return this.request(endpoint, {
-      method: "PATCH",
-      body: JSON.stringify(body),
-    });
-  }
-
-  delete(endpoint) { 
-    return this.request(endpoint, {
-      method: "DELETE",
-    });
-  }
+    throw error;
 }
 
-export default new ApiClient();
+        // Handle empty responses.
+        if (response.status === 204) {
+            return null;
+        }
+
+        // Parse response.
+        const contentType = response.headers.get("content-type");
+
+        if (contentType?.includes("application/json")) {
+            return await response.json();
+        }
+
+        return await response.text();
+    }
+
+    // GET
+    get(endpoint, options = {}) {
+        return this.request(endpoint, {
+            ...options,
+            method: "GET",
+        });
+    }
+
+    // POST
+    post(endpoint, body, options = {}) {
+        return this.request(endpoint, {
+            ...options,
+            method: "POST",
+            body: JSON.stringify(body),
+        });
+    }
+
+    // PUT
+    put(endpoint, body, options = {}) {
+        return this.request(endpoint, {
+            ...options,
+            method: "PUT",
+            body: JSON.stringify(body),
+        });
+    }
+
+    // PATCH
+    patch(endpoint, body, options = {}) {
+        return this.request(endpoint, {
+            ...options,
+            method: "PATCH",
+            body: JSON.stringify(body),
+        });
+    }
+
+    // DELETE
+    delete(endpoint, options = {}) {
+        return this.request(endpoint, {
+            ...options,
+            method: "DELETE",
+        });
+    }
+}
+
+const apiClient = new ApiClient();
+
+export default apiClient;

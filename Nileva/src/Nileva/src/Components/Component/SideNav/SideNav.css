@@ -1,0 +1,41 @@
+.aside{
+    background-color:aqua; 
+    margin-right: 5px;
+    margin-left: -18px;
+    margin-top: -3px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(6px);
+    top:5px;
+    z-index: 30;
+    position: fixed;
+    height: 60vh;
+}
+
+.nav ul {
+    display: flex;
+    align-items: left;
+    justify-content: space-between;
+    padding: 2px 8%;
+    padding-left: 2px;
+    flex-direction: column;
+    list-style: none;
+    background-color: aquamarine;
+    margin-left: 0px;
+}
+
+.nav ul li a {
+    color: #0d0101;
+    text-decoration: none;
+    padding: 6px 10px;
+    font-size: 14px;
+    font-weight: 500;
+    display:flex;
+    flex-direction: column;
+}
+
+.nav ul li a:hover {
+    text-decoration: none;
+    background-color: #4386d2;
+    border-radius: 10px;
+    padding: 10px;
+}

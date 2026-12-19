@@ -126,14 +126,15 @@ export const selectUserFirstName = createSelector(
  * User Full Name
  */
 export const selectUserFullName = createSelector(
-    [selectUserProfile],
-    (profile) => {
+    [selectUserProfile, selectCurrentUser],
+    (profile, user) => {
+        const source = profile || user;
 
-        if (!profile) return "";
+        if (!source) return "";
 
         return [
-            profile.firstName,
-            profile.lastName
+            source.firstName,
+            source.lastName
         ].filter(Boolean).join(" ");
     }
 );

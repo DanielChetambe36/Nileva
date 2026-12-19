@@ -19,15 +19,6 @@ export const logoutShopAPI = async () => {
   return response.data;
 };
 
-/* Refresh Access Token */
-export const refreshShopTokenAPI = async (refreshToken) => {
-  const response = await apiClient.post("/shops/auth/refresh", {
-    refreshToken,
-  });
-
-  return response.data;
-};
-
 /* SHOP PROFILE */
 /* Get Current Shop Profile */
 export const fetchShopProfileAPI = async () => {

@@ -1,0 +1,237 @@
+/* ==========================================
+   DangerZone.css
+========================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+.danger-zone {
+  width: 100%;
+  min-height: 100vh;
+  padding: 30px;
+  background: #f5f7fb;
+}
+
+/* ==========================
+   Header
+========================== */
+
+.page-header {
+  margin-bottom: 25px;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  color: #b91c1c;
+}
+
+.page-header p {
+  margin-top: 8px;
+  color: #6b7280;
+  font-size: 15px;
+}
+
+/* ==========================
+   Warning Banner
+========================== */
+
+.warning-banner {
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  border-left: 6px solid #dc2626;
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-bottom: 30px;
+}
+
+.warning-banner h3 {
+  margin: 0 0 10px;
+  color: #b91c1c;
+  font-size: 20px;
+}
+
+.warning-banner p {
+  margin: 0;
+  color: #7f1d1d;
+  line-height: 1.6;
+}
+
+/* ==========================
+   Cards
+========================== */
+
+.danger-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-left: 5px solid #dc2626;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.danger-card h2 {
+  margin: 0 0 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e5e7eb;
+  color: #991b1b;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.danger-card p {
+  margin-bottom: 18px;
+  color: #4b5563;
+  line-height: 1.6;
+}
+
+/* ==========================
+   Grid
+========================== */
+
+.danger-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+/* ==========================
+   Buttons
+========================== */
+
+/* Secondary */
+
+.secondary-btn {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.secondary-btn:hover {
+  background: #1d4ed8;
+}
+
+/* Warning */
+
+.warning-btn {
+  background: #f59e0b;
+  color: #ffffff;
+}
+
+.warning-btn:hover {
+  background: #d97706;
+}
+
+/* Danger */
+
+.danger-btn {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.danger-btn:hover {
+  background: #b91c1c;
+}
+
+/* Disabled */
+
+button:disabled {
+  background: #d1d5db;
+  color: #6b7280;
+  cursor: not-allowed;
+}
+
+/* ==========================
+   Permanent Delete Section
+========================== */
+
+.permanent {
+  background: #fff5f5;
+  border: 2px solid #dc2626;
+}
+
+.permanent input {
+  width: 100%;
+  margin-bottom: 20px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.permanent input:focus {
+  outline: none;
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+}
+
+/* ==========================
+   Hover Animation
+========================== */
+
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* ==========================
+   Responsive
+========================== */
+
+@media (max-width: 992px) {
+  .danger-zone {
+    padding: 20px;
+  }
+
+  .danger-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .danger-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-header h1 {
+    font-size: 26px;
+  }
+
+  .danger-card {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .danger-zone {
+    padding: 15px;
+  }
+
+  .warning-banner {
+    padding: 15px;
+  }
+
+  .warning-banner h3 {
+    font-size: 18px;
+  }
+
+  .page-header h1 {
+    font-size: 24px;
+  }
+
+  .danger-card h2 {
+    font-size: 19px;
+  }
+
+  button {
+    font-size: 13px;
+    padding: 12px;
+  }
+}

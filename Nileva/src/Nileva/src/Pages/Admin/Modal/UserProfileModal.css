@@ -1,0 +1,26 @@
+/*UserProfileModal.css*/
+
+.profile-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;justify-content:center;align-items:center;z-index:999;}
+ /*profile Modal*/
+.profile-modal{width:90%;max-width:1300px;height:88vh;background:white;border-radius:12px;display:flex;flex-direction:column;overflow:hidden; animation:popup .25s;}
+
+@keyframes popup{
+     from{transform:scale(.9);opacity:0;}
+     to{transform:scale(1);opacity:1;}}
+
+ /*profile header*/
+.profile-header{display:flex;justify-content:space-between;align-items:center;padding:20px;border-bottom:1px solid #ddd;}
+.back-btn,.close-btn{padding:10px 20px;border:none;cursor:pointer;background:#0d6efd;color:white;border-radius:6px;}
+.profile-top{display:flex;justify-content:space-between;padding:30px;}
+.left-info{display:flex;gap:25px;align-items:center;}
+.avatar{width:120px;height:120px;border-radius:50%;background:#0d6efd;color:white;display:flex;justify-content:center;align-items:center;font-size:48px;font-weight:bold;}
+.right-info{display:flex;flex-direction:column;gap:15px;}
+.right-info button{padding:12px 20px;border:none;border-radius:6px;background:#f2f2f2;cursor:pointer;}
+.status-btn{background:#28a745 !important;color:white;}
+.profile-tabs{display:flex;gap:15px;padding:0 30px 20px;}
+.profile-tabs button{padding:12px 25px;border:none;background:#ececec;cursor:pointer;border-radius:6px;}
+.active-tab{background:#0d6efd !important;color:white;}
+.profile-content{flex:1;margin:0 30px 30px;border:1px solid #ddd;padding:25px;overflow:auto;}
+.profile-content table{width:100%;border-collapse:collapse;}
+.profile-content td{padding:15px;border-bottom:1px solid #eee;}
+.profile-content td:first-child{font-weight:bold;width:220px;}

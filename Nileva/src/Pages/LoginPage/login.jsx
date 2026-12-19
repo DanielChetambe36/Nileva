@@ -3,7 +3,7 @@ import "./Login.css";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { loginUser, registerUser } from "../../redux/slices/auth/authActions";
-import { selectIsAuthenticated, selectAuthLoading, selectActiveRole, selectAuthErrors } from "../../redux/slices/auth/authSelectors";
+import { selectIsAuthenticated, selectAuthLoading, selectActiveRole,selectLoginError,selectCurrentUser, selectAuthErrors } from "../../redux/slices/auth/authSelectors";
 import {  Link } from "react-router-dom";
 
 function LoginPage() {
@@ -13,17 +13,27 @@ const navigate = useNavigate();
 
 const isAuthenticated = useSelector(selectIsAuthenticated);
 const loading = useSelector(selectAuthLoading).login;
-const error = useSelector(selectAuthErrors).login;
+const error = useSelector(selectLoginError);
 const registerLoading = useSelector(selectAuthLoading).register;
 const registerError = useSelector(selectAuthErrors).register;
-const activeRole = useSelector(selectActiveRole);
+  const activeRole = useSelector(selectActiveRole);
+  const currentUser = useSelector(selectCurrentUser);
+
+  console.log("AUTH DEBUG:", {
+    isAuthenticated,
+    activeRole,
+    currentUser: useSelector(state => state.auth.user)
+});
+  
   const [activeForm, setActiveForm] = useState("login");
   
   const [showLoginPassword, setShowLoginPassword] = useState(false);
   const [showRegisterPassword, setShowRegisterPassword] = useState(false);
+
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const [registerMessage, setRegisterMessage] = useState("");
+  const [loginMessage, setLoginMessage] = useState("");
 
 
   const [loginData, setLoginData] = useState({
@@ -37,8 +47,7 @@ const activeRole = useSelector(selectActiveRole);
     lastName: "",
     email: "",
     phone:"",
-    password: "",
-    confirmPassword: "",
+    password: ""
   });
 
   // HANDLE INPUTS
@@ -57,90 +66,137 @@ const activeRole = useSelector(selectActiveRole);
   }
 
   // REGISTER
-  const handleRegisterSubmit = async(e) => {
+  
+const handleRegisterSubmit = async (e) => {
     e.preventDefault();
 
-      if (registerData.password !== registerData.confirmPassword) {
-           alert("Passwords do not match.");
-      return;
-    }
-       if (registerData.password.length < 8) {
-      setRegisterMessage("Password must contain at least 8 characters.");
-      return;
+    setRegisterMessage("");
+
+    if (registerData.password.length < 8) {
+        setRegisterMessage("Password must contain at least 8 characters.");
+        return;
     }
 
-      const user = {
-      role: registerData.role,
-      firstName: registerData.firstName.trim(),
-      lastName: registerData.last_name.trim(),
-      email: registerData.email.trim(),
-      phone: registerData.phone.trim(),
-      password: registerData.password.trim(),
-    };      
+    const user = {
+        role: registerData.role,
+        firstName: registerData.firstName.trim(),
+        lastName: registerData.lastName.trim(),
+        email: registerData.email.trim(),
+        phone: registerData.phone.trim(),
+        password: registerData.password,
+    };
 
-      try {
+    try {
+        // Register user through Redux
         await dispatch(registerUser(user)).unwrap();
-        setRegisterData({
-        role: "",
-        firstName: "",
-        lastName: "",
-        email: "",
-        phone: "",
-        password: "",
-        confirmPassword: ""
-        });
-        
-        setRegisterMessage("");
-          alert("Registration successful!");
-          setActiveForm("login");
-      } catch (err) {
-          console.error("Registration failed:",err);
-      }
-    }
 
-  // LOGIN
- const handleLoginSubmit = async (e) => {
+        // Clear form after successful registration
+        setRegisterData({
+            role: "",
+            firstName: "",
+            lastName: "",
+            email: "",
+            phone: "",
+            password: ""
+        });
+
+        setRegisterMessage("");
+
+        alert("Registration successful!");
+
+        // Switch to login form
+        setActiveForm("login");
+
+    } catch (err) {
+        console.error("Registration failed:", err);
+
+        setRegisterMessage(
+            typeof err === "string"
+                ? err
+                : err?.message || "Registration failed. Please try again."
+        );
+    }
+};
+
+
+ // LOGIN
+const handleLoginSubmit = async (e) => {
     e.preventDefault();
 
-   try {
-     await dispatch(loginUser(loginData)).unwrap();
-    setLoginData ({
-        email: "",
-        password: "",
-    });
-      alert("Login successful!");
-   } catch (err) {
-    console.error("Login failed:",err);
-   }
+    setLoginMessage("");
+
+    try {
+        // Request notification permission
+        if ("Notification" in window &&
+            Notification.permission === "default") {
+
+            await Notification.requestPermission();
+        }
+
+        // Authenticate user through Redux
+        await dispatch(loginUser(loginData)).unwrap();
+
+        // Clear form after successful login
+        setLoginData({
+            email: "",
+            password: "",
+        });
+
+        // Display desktop notification
+        if (
+            "Notification" in window &&
+            Notification.permission === "granted"
+        ) {
+            new Notification("TradePulse ShopX", {
+                body: "Login successful! Welcome back to TradePulse.",
+                icon: "/logo.png",
+                tag: "tradepulse-login"
+            });
+        }
+
+    } catch (err) {
+        console.error("Login failed:", err);
+
+        setLoginMessage(
+            typeof err === "string"
+                ? err
+                : err?.message || "Login failed. Please check your credentials."
+        );
+    }
 };
 
     // ROLE BASED REDIRECT
-   useEffect(() => {
+useEffect(() => {
+  if (!isAuthenticated) return;
 
-     if (!isAuthenticated) return;
-     
-     const role = String(activeRole || "").toLowerCase();
+  const role = String(
+    activeRole || currentUser?.role || ""
+  ).toUpperCase();
 
-    switch (role) {
+  if (!role) return;
 
-        case "customer":
-            navigate("/acount");
-            break;
+  switch (role) {
+    case "CUSTOMER":
+      navigate("/account", { replace: true });
+      break;
 
-        case "retailer":
-            navigate("/dashboard");
-            break;
+    case "RETAILER":
+      navigate("/dashboard", { replace: true });
+      break;
 
-        case "courier":
-            navigate("/courier");
-            break;
+    case "COURIER":
+      navigate("/courier", { replace: true });
+      break;
 
-        default:
-            navigate("/acount");
-    }
+    case "SUPPLIER":
+    case "WHOLESALER":
+      navigate("/dashboard", { replace: true });
+      break;
 
-  }, [isAuthenticated, activeRole, navigate]);
-
+    default:
+      console.error("Unknown user role:", role);
+  }
+}, [isAuthenticated, activeRole, currentUser, navigate]);
   return (
     <div className="container">
 
@@ -211,6 +267,15 @@ const activeRole = useSelector(selectActiveRole);
            <button type="submit" disabled={loading}>
               {loading ? "Logging in..." : "Login"}
             </button>
+
+            {(error || loginMessage) && (
+                <div className="error-message">
+                    {loginMessage ||
+                        (typeof error === "string"
+                            ? error
+                            : JSON.stringify(error))}
+                </div>
+            )}
             
              {/* FORGOT PASSWORD */}
              <div className="forgot-password">
@@ -352,36 +417,20 @@ const activeRole = useSelector(selectActiveRole);
 
             </div>
             
-            {/* PASSWORD */}
-              <div className="input-group">
-                <label htmlFor="register-ConfirnPassword">
-                  Confirm Password
-                </label>
-
-                <div className="password-wrapper">
-                  <input
-                    id="register-ConfimPassword"
-                    type={showRegisterPassword ? "text" : "password"}
-                    name="ConfirmPassword"
-                    placeholder="Confirm Your password (minimum 8 characters)"
-                    value={registerData.confirmPassword}
-                    onChange={handleRegisterChange}
-                    autoComplete="new-password"
-                    required
-                    minLength={8}
-                  />
-                </div>
-
-              </div>
             
            <button disabled={registerLoading}>
               {registerLoading ? "Registering..." : "Submit"}
           </button>
-          {registerError && (
-              <div className="error-message">
-                  {registerError}
-              </div>
-          )}
+          
+        {(registerError || registerMessage) && (
+            <div className="error-message">
+                {registerMessage ||
+                    (typeof registerError === "string"
+                        ? registerError
+                        : registerError?.message || "Registration failed. Please try again.")}
+            </div>
+        )}
+
             <p className="message">
               Already have an account?
               <span onClick={() => setActiveForm("login")}>

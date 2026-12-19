@@ -1,0 +1,164 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6f9;
+    color: #333;
+}
+
+/* HEADER */
+.header2 {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    background: #1e88e5;
+    color: white;
+}
+
+.header2 h1 {
+    flex: 1;
+    text-align: center;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 18px;
+}
+
+/* SEARCH */
+.search-container {
+    padding: 10px;
+}
+
+.search-container input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+/* SETTINGS */
+.settings-container {
+    padding-bottom: 80px;
+}
+
+.settings-section {
+    background: white;
+    margin: 10px;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.settings-section h2 {
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: #1e88e5;
+}
+
+.setting-item,
+.toggle-item {
+    padding: 12px;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.setting-item:first-of-type {
+    border-top: none;
+}
+
+.danger {
+    color: red;
+}
+
+.logout {
+    color: #1e88e5;
+}
+
+/* TOGGLE SWITCH */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 20px;
+}
+
+.switch input {
+    display: none;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    background-color: #ccc;
+    border-radius: 20px;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    transition: .3s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 2px;
+    bottom: 2px;
+    background: white;
+    border-radius: 50%;
+    transition: .3s;
+}
+
+input:checked + .slider {
+    background-color: #1e88e5;
+}
+
+input:checked + .slider:before {
+    transform: translateX(20px);
+}
+
+/* BOTTOM NAV */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    display: flex;
+    background: white;
+    border-top: 1px solid #ddd;
+}
+
+.bottom-nav div {
+    flex: 1;
+    text-align: center;
+    padding: 12px;
+    font-size: 14px;
+}
+
+.bottom-nav .active {
+    color: #1e88e5;
+    font-weight: bold;
+}
+
+/* DARK MODE */
+.dark-mode {
+    background: #121212;
+    color: white;
+}
+
+.dark-mode .settings-section {
+    background: #1e1e1e;
+}
+
+.dark-mode .header {
+    background: #000;
+}

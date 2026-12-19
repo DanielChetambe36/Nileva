@@ -1,5 +1,5 @@
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import "./TradePulseProfile.css";
 
 import { useNavigate } from "react-router-dom";
@@ -82,11 +82,21 @@ function TradePulseProfile() {
        FETCH PROFILE
     ========================= */
 
-    useEffect(() => {
-        if (!profile) {
-            dispatch(fetchProfile());
-        }
-    }, [dispatch, profile]);
+   /* =========================
+   FETCH PROFILE & AUTH CHECK
+========================= */
+
+useEffect(() => {
+
+    if (!profile) {
+        dispatch(fetchProfile())
+            .unwrap()
+            .catch((error) => {
+                console.error("Unable to fetch user profile:", error);
+            });
+    }
+
+}, [dispatch, profile]);
 
     /* =========================
        NOTIFICATIONS
@@ -136,8 +146,24 @@ function TradePulseProfile() {
     }
 
     if (!profile) {
-        return null;
-    }
+            return (
+                <div className="profile-container">
+                    <div className="profile-main">
+                        <h2>Profile unavailable</h2>
+
+                        <p>
+                            We couldn't retrieve your profile information.
+                            Please try again.
+                        </p>
+
+                        <button onClick={() => dispatch(fetchProfile())}>
+                            Try Again
+                        </button>
+                    </div>
+                </div>
+            );
+        }
+    
 
     return (
         <>

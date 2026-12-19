@@ -1,0 +1,71 @@
+.supplier-page{
+  display:flex;
+  flex-direction:column;
+  gap:0px;
+  padding:10px;
+}
+
+.supplier-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.stat-card,
+.chart-card,
+.table-card,
+.analytics-card{
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 2px 10px rgba(0,0,0,.08);
+}
+
+.supplier-filters{
+  display:flex;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.supplier-filters input,
+.supplier-filters select{
+  padding:10px;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+th,td{
+  padding:12px;
+  text-align:left;
+  border-bottom:1px solid #eee;
+}
+
+.action-buttons{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+button{
+  padding:10px 15px;
+  cursor:pointer;
+}
+
+@media(max-width:768px){
+
+  .supplier-header{
+    flex-direction:column;
+    gap:10px;
+    align-items:flex-start;
+  }
+
+}
